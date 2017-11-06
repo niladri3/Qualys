@@ -1,18 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
+
   <groupId>com.qualys.service</groupId>
-  <artifactId>nac-common</artifactId>
+  <artifactId>nac-common</artifactId><version>${application.version}-${release.number}</version>
   <packaging>jar</packaging>
-  <version>1.0-SNAPSHOT</version>
-  <name>nac-common</name>
+  <name>NAC: Common</name>
   <url>http://maven.apache.org</url>
+
+  <properties>
+    <!-- Application Properties -->
+    <application.version>1.0.0.0</application.version>
+    <release.number>SNAPSHOT</release.number>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <java.version>1.8</java.version>
+
+    <libraries-common>1.0.0.0-3</libraries-common>
+    <!-- Achilles & Cassandra Properties -->
+    <achilles.version>5.2.1</achilles.version>
+    <cassandra.driver>3.1.0</cassandra.driver>
+
+    <!-- Kafka Properties -->
+    <libraries-kafka.version>2.0.0.0-3</libraries-kafka.version>
+
+    <!-- Other Third Party Software Properties -->
+    <lombok.version>1.16.8</lombok.version>
+
+    <!-- Qualys Libraries Properties -->
+    <libraries-elasticsearch-version>1.0.0.0-4</libraries-elasticsearch-version>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>central</id>
+      <name>Qualys Internal Repo</name>
+      <url>http://xrepo.dev.qualys.com:8081/nexus/content/groups/qualys-dev-all</url>
+    </repository>
+  </repositories>
+
+  <distributionManagement>
+    <repository>
+      <id>qualys-local-releases</id>
+      <name>Qualys Releases</name>
+      <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysTrusted/</url>
+    </repository>
+    <snapshotRepository>
+      <id>qualys-local-snapshots</id>
+      <name>Qualys Snapshots</name>
+      <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysSnapshot/</url>
+    </snapshotRepository>
+  </distributionManagement>
+
   <dependencies>
+
+    <dependency>
+      <groupId>com.qualys.common</groupId>
+      <artifactId>libraries-common</artifactId>
+      <version>${libraries-common}</version>
+    </dependency>
+    <!-- Cassandra Dependencies -->
+    <dependency>
+      <groupId>info.archinnov</groupId>
+      <artifactId>achilles-core</artifactId>
+      <version>${achilles.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.datastax.cassandra</groupId>
+      <artifactId>cassandra-driver-core</artifactId>
+      <version>${cassandra.driver}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>io.netty</groupId>
+          <artifactId>netty-handler</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+
+    <!-- Kafka Dependencies -->
+    <dependency>
+      <groupId>com.qualys.platform</groupId>
+      <artifactId>libraries-kafka</artifactId>
+      <version>${libraries-kafka.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-log4j12</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+
+    <!-- Qualys Dependencies -->
+    <dependency>
+      <groupId>com.qualys.common</groupId>
+      <artifactId>libraries-elasticsearch</artifactId>
+      <version>${libraries-elasticsearch-version}</version>
+    </dependency>
+
+    <!-- Other Dependencies -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>provided</scope>
+    </dependency>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>3.8.1</version>
       <scope>test</scope>
     </dependency>
+
   </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <compilerVersion>${java.version}</compilerVersion>
+          <source>${java.version}</source>
+          <target>${java.version}</target>
+          <useIncrementalCompilation>false</useIncrementalCompilation>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
 </project>

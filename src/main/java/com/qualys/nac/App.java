@@ -1,4 +1,4 @@
-package com.qualys.service;
+package com.qualys.nac;
 
 /**
  * Hello world!

@@ -1,4 +1,4 @@
-package com.qualys.service;
+package com.qualys.nac;
 
 import junit.framework.Test;
 import junit.framework.TestCase;
