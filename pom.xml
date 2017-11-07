@@ -27,9 +27,6 @@
 
     <!-- Other Third Party Software Properties -->
     <lombok.version>1.16.8</lombok.version>
-
-    <!-- Qualys Libraries Properties -->
-    <libraries-elasticsearch-version>1.0.0.0-4</libraries-elasticsearch-version>
   </properties>
 
   <repositories>
@@ -89,13 +86,6 @@
           <artifactId>slf4j-log4j12</artifactId>
         </exclusion>
       </exclusions>
-    </dependency>
-
-    <!-- Qualys Dependencies -->
-    <dependency>
-      <groupId>com.qualys.common</groupId>
-      <artifactId>libraries-elasticsearch</artifactId>
-      <version>${libraries-elasticsearch-version}</version>
     </dependency>
 
     <!-- Other Dependencies -->
