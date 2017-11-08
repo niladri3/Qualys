@@ -32,6 +32,9 @@ public class NacConstants {
 
     public static int ESTIMATED_STAGING_PAYLOAD_SIZE = 10 * 1024;;
 
+    //Kafka Topics
+    public static String NAC_ASSET_DISCOVERY_TOPIC_NAME = "nac-asset-discovery-topic-producer";
+
     //AssetData Service constants
     public static final String CUSTOMER_STRING = "customerUuId";
     public static final String AGENT_STRING = "agentId";
