@@ -2,7 +2,7 @@ package com.qualys.nac.util;
 
 import java.util.UUID;
 
-public class NacConstants {
+public class NACConstants {
     //Serialization
     public static final String LZMA = "lzma";
     public static final String XZ = "xz";

@@ -11,7 +11,7 @@ import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 
 @Service
-public class NacKafkaService {
+public class NACKafkaService {
 
     @Autowired
     LoggingService loggingService;
