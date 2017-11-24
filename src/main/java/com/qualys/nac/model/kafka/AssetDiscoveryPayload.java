@@ -12,5 +12,6 @@ public class AssetDiscoveryPayload implements Serializable {
     private UUID customerUUID;
     private UUID leUUID;
     private Date timestamp;
+    private String ip;
 }
 
