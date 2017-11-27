@@ -9,90 +9,120 @@
   <name>NAC: Common</name>
   <url>http://maven.apache.org</url>
 
-  <properties>
-    <!-- Application Properties -->
-    <application.version>1.0.0.0</application.version>
-    <release.number>SNAPSHOT</release.number>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <java.version>1.8</java.version>
+    <properties>
+        <application.version>1.0.0</application.version>
+        <release.number>SNAPSHOT</release.number>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>1.8</java.version>
+        <maven.compiler.version>3.6.1</maven.compiler.version>
+        <lombok.version>1.16.14</lombok.version>
+        <jackson.version>2.8.7</jackson.version>
+        <achilles.version>5.1.0</achilles.version>
+        <cassandra.driver>3.1.0</cassandra.driver>
+        <libraries-kafka.version>2.1.0.0-2</libraries-kafka.version>
+        <libraries-common>1.0.0.0-3</libraries-common>
+        <springboot-actuator-version>1.5.4.RELEASE</springboot-actuator-version>
+        <libraries-dynomite.version>1.4</libraries-dynomite.version>
+        <io.dropwizar.version>3.1.2</io.dropwizar.version>
+    </properties>
 
-    <springboot-actuator-version>1.5.4.RELEASE</springboot-actuator-version>
+    <repositories>
+        <repository>
+            <id>central</id>
+            <name>Qualys Internal Repo</name>
+            <url>http://nexus.intranet.qualys.com/nexus/content/groups/qualys-dev-all</url>
+        </repository>
+    </repositories>
 
-    <libraries-common>1.0.0.0-3</libraries-common>
-    <!-- Achilles & Cassandra Properties -->
-    <achilles.version>5.2.1</achilles.version>
-    <cassandra.driver>3.1.0</cassandra.driver>
+    <distributionManagement>
+        <repository>
+            <id>qualys-local-releases</id>
+            <name>Qualys Releases</name>
+            <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysTrusted/</url>
+        </repository>
+        <snapshotRepository>
+            <id>qualys-local-snapshots</id>
+            <name>Qualys Snapshots</name>
+            <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysSnapshot/</url>
+        </snapshotRepository>
+    </distributionManagement>
 
-    <!-- Kafka Properties -->
-    <libraries-kafka.version>2.1.0.0-2</libraries-kafka.version>
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+        </dependency>
 
-    <!-- Other Third Party Software Properties -->
-    <lombok.version>1.16.8</lombok.version>
-  </properties>
+        <!--  Cassandra -->
+        <dependency>
+            <groupId>com.datastax.cassandra</groupId>
+            <artifactId>cassandra-driver-core</artifactId>
+            <version>${cassandra.driver}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>io.netty</groupId>
+                    <artifactId>netty-handler</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.datastax.cassandra</groupId>
+            <artifactId>cassandra-driver-extras</artifactId>
+            <version>${cassandra.driver}</version>
+        </dependency>
 
-  <repositories>
-    <repository>
-      <id>central</id>
-      <name>Qualys Internal Repo</name>
-      <url>http://xrepo.dev.qualys.com:8081/nexus/content/groups/qualys-dev-all</url>
-    </repository>
-  </repositories>
 
-  <distributionManagement>
-    <repository>
-      <id>qualys-local-releases</id>
-      <name>Qualys Releases</name>
-      <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysTrusted/</url>
-    </repository>
-    <snapshotRepository>
-      <id>qualys-local-snapshots</id>
-      <name>Qualys Snapshots</name>
-      <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysSnapshot/</url>
-    </snapshotRepository>
-  </distributionManagement>
+        <dependency>
+            <groupId>info.archinnov</groupId>
+            <artifactId>achilles-core</artifactId>
+            <version>${achilles.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>info.archinnov</groupId>
+            <artifactId>achilles-junit</artifactId>
+            <version>${achilles.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>slf4j-log4j12</artifactId>
+                    <groupId>org.slf4j</groupId>
+                </exclusion>
+            </exclusions>
+            <scope>test</scope>
+        </dependency>
 
-  <dependencies>
+        <dependency>
+            <groupId>com.qualys.common</groupId>
+            <artifactId>libraries-common</artifactId>
+            <version>${libraries-common}</version>
+        </dependency>
 
-    <dependency>
-      <groupId>com.qualys.common</groupId>
-      <artifactId>libraries-common</artifactId>
-      <version>${libraries-common}</version>
-    </dependency>
+        <dependency>
+            <groupId>com.qualys.platform</groupId>
+            <artifactId>libraries-kafka</artifactId>
+            <version>${libraries-kafka.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
 
-    <!-- Kafka Dependencies -->
-    <dependency>
-      <groupId>com.qualys.platform</groupId>
-      <artifactId>libraries-kafka</artifactId>
-      <version>${libraries-kafka.version}</version>
-      <exclusions>
-        <exclusion>
-          <groupId>org.slf4j</groupId>
-          <artifactId>slf4j-log4j12</artifactId>
-        </exclusion>
-      </exclusions>
-    </dependency>
+        <!-- https://mvnrepository.com/artifact/org.bouncycastle/bcpkix-jdk15on -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcpkix-jdk15on</artifactId>
+            <version>1.57</version>
+        </dependency>
 
-    <!-- Other Dependencies -->
-    <dependency>
-      <groupId>org.projectlombok</groupId>
-      <artifactId>lombok</artifactId>
-      <version>${lombok.version}</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-actuator</artifactId>
-      <version>${springboot-actuator-version}</version>
-    </dependency>
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.12</version>
-      <scope>provided</scope>
-    </dependency>
-
-  </dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+            <version>${springboot-actuator-version}</version>
+        </dependency>
+    </dependencies>
 
   <build>
     <plugins>

@@ -3,6 +3,16 @@ package com.qualys.nac.util;
 import java.util.UUID;
 
 public class NACConstants {
+
+    //Logging Constants
+    public static final String CUSTOMER_ID = "customerId";
+    public static final String CUSTOMER_UUID = "customerUUId";
+    public static final String LE_ID = "leId";
+    public static final String LE_UUID = "leUUId";
+
+    public static final String CertificateDataKey = "certificateDataKey";
+    public static final String CertificateDataPayload = "certificateDataPayload";
+
     //Serialization
     public static final String LZMA = "lzma";
     public static final String XZ = "xz";
@@ -52,11 +62,6 @@ public class NACConstants {
     public static String FILE_PREFIX = "File_";
 
     public static final UUID QUALYS_CUSTOMER_ID = new UUID(0, 0);
-
-    //Logging Constants
-    public static final String CUSTOMER_ID = "customerId";
-    public static final String AGENT_ID = "agentId";
-    public static final String CORRELATION_ID = "correlationId";
 
     public static String DESERIALIZATION_ERROR = "Unable to deserialize agent payload";
     public static String AGENT_PAYLOAD_NUM_EVENTS = "Agent payload having {} events";
