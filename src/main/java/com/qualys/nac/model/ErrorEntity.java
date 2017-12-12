@@ -6,16 +6,12 @@ import info.archinnov.achilles.annotations.*;
 import java.util.Date;
 import java.util.UUID;
 
-@Table(table = "error")
+@Table(keyspace = "qualys_nac", table = "error")
 @Data
 public class ErrorEntity {
     @PartitionKey(value = 1)
-    @Column("customer_id")
-    private UUID customerUUID;
-
-    @PartitionKey(value = 2)
-    @Column("asset_id")
-    private UUID leUUID;
+    @Column("le_id")
+    private long leId;
 
     @Column("type")
     @ClusteringColumn(value = 1)
@@ -46,8 +42,7 @@ public class ErrorEntity {
     @Override
     public String toString() {
         return "ErrorEntity{" +
-                "customerUUId=" + customerUUID +
-                ", leUUId=" + leUUID +
+                ", leId=" + leId +
                 ", type='" + type + '\'' +
                 ", errorTimeUUId=" + errorTimeUUID +
                 ", error_time=" + error_time +

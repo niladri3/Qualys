@@ -14,13 +14,9 @@ import java.util.UUID;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AssetDiscovery implements Serializable {
-    @Column("customer_uuid")
+    @Column("le_id")
     @PartitionKey(value = 1)
-    private UUID customerUUID;
-
-    @Column("le_uuid")
-    @PartitionKey(value = 2)
-    private UUID leUUID;
+    private long leId;
 
     @Column("le_asset_id")
     @ClusteringColumn
@@ -46,8 +42,7 @@ public class AssetDiscovery implements Serializable {
     @Override
     public String toString() {
         return "AssetDiscoveryEntity{" +
-                "customerUUId=" + customerUUID +
-                ", leUUID='" + leUUID + '\'' +
+                "leId=" + leId + '\'' +
                 ", leAssetId=" + leAssetId +
                 ", ip=" + ip +
                 ", mac=" + mac +
