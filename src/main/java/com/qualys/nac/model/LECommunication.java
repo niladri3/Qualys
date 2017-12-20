@@ -6,6 +6,6 @@ import lombok.Data;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class LECommunication {
-    private long leId;
+    private String leId;
     private String message;
 }

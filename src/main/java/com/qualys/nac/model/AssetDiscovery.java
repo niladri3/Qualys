@@ -16,7 +16,7 @@ import java.util.UUID;
 public class AssetDiscovery implements Serializable {
     @Column("le_id")
     @PartitionKey(value = 1)
-    private long leId;
+    private String leId;
 
     @Column("le_asset_id")
     @ClusteringColumn
