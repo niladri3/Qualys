@@ -11,7 +11,7 @@ import java.util.UUID;
 public class ErrorEntity {
     @PartitionKey(value = 1)
     @Column("le_id")
-    private long leId;
+    private String leId;
 
     @Column("type")
     @ClusteringColumn(value = 1)
