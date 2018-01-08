@@ -29,13 +29,13 @@ public class AssetDiscovery implements Serializable {
     private String ip;
 
     @Column("created")
-    private Date createdOn;
+    private Long createdOn;
 
     @Column("updated")
-    private Date updatedOn;
+    private Long updatedOn;
 
     @Column("discovered")
-    private Date discoveredOn;
+    private Long discoveredOn;
 
     @Override
     public String toString() {
