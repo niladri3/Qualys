@@ -25,10 +25,8 @@ public class AssetDiscovery implements Serializable {
     @Column("mac")
     private String mac;
 
-
     @Column("ip")
     private String ip;
-
 
     @Column("created")
     private Date createdOn;
