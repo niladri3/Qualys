@@ -1,14 +1,11 @@
 package com.qualys.nac.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import info.archinnov.achilles.annotations.ClusteringColumn;
-import info.archinnov.achilles.annotations.Column;
-import info.archinnov.achilles.annotations.PartitionKey;
-import info.archinnov.achilles.annotations.Table;
+import info.archinnov.achilles.annotations.*;
+import info.archinnov.achilles.annotations.Enumerated.*;
 import lombok.Data;
 import java.io.Serializable;
-import java.util.Date;
-import java.util.UUID;
+import java.util.List;
 
 @Table(keyspace = "qualys_nac", table = "asset_discovery")
 @Data
@@ -22,32 +19,77 @@ public class AssetDiscovery implements Serializable {
     @ClusteringColumn
     private String leAssetId;
 
-    @Column("mac")
-    private String mac;
+    @Column("name")
+    private String name;
 
-    @Column("ip")
-    private String ip;
+    @Column("address")
+    private String address;
+
+    @Column("macAddress")
+    private String macAddress;
 
     @Column("created")
-    private Long createdOn;
+    private Long created;
 
     @Column("updated")
-    private Long updatedOn;
+    private Long updated;
 
     @Column("discovered")
-    private Long discoveredOn;
+    private Long discovered;
+
+    @Enumerated
+    @Column("discovery_method")
+    private DISCOVERY_METHOD discoveryMethod;
+
+    @Enumerated
+    @Column("asset_type")
+    private ASSET_TYPE assetType;
+
+    @Column("last_logged_on_user")
+    private String lastLoggedOnUser;
+
+    @Column("dns_name")
+    private String dnsName;
+
+    @Column("net_bios_name")
+    private String netBiosName;
+
+    @Column("operating_system")
+    private String operatingSystem;
+
+    @Column
+    @EmptyCollectionIfNull
+    private List<@Codec(NetworkInterfaceCodec.class) NetworkInterface> networkInterfaceList;
 
     @Override
     public String toString() {
-        return "AssetDiscoveryEntity{" +
+        return "AssetDiscovery{" +
                 "leId=" + leId + '\'' +
                 ", leAssetId=" + leAssetId +
-                ", ip=" + ip +
-                ", mac=" + mac +
-                ", createdOn=" + createdOn +
-                ", updatedOn=" + updatedOn +
-                ", discoveredOn=" + discoveredOn +
+                ", address=" + address +
+                ", macAddress=" + macAddress +
+                ", createdOn=" + created +
+                ", updatedOn=" + updated +
+                ", discoveredOn=" + discovered +
                 '}';
+    }
+
+    public enum DISCOVERY_METHOD {
+        DISCOVERY_METHOD_UNKNOWN,
+        QAGENT,
+        DNSNAME,
+        NETBIOS,
+        IP,
+        INSTANCE_ID
+    }
+
+    public enum ASSET_TYPE {
+        ASSET_TYPE_UNKNOWN,
+        HOST,
+        SCANNER,
+        WAS,
+        WAF,
+        LE
     }
 }
 
