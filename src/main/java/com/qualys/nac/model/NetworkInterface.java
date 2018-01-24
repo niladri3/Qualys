@@ -8,8 +8,16 @@ import lombok.Data;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class NetworkInterface {
+
     private String name;
+
     private String address;
+
     private String macAddress;
+
     private String gatewayAddress;
+
+    private String subnetMask;
+
+    private String dnsAddress;
 }
