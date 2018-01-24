@@ -25,7 +25,6 @@
         <libraries-common>1.0.0.0-3</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <springboot-actuator-version>1.5.4.RELEASE</springboot-actuator-version>
-        <consul.version>1.1.2.RELEASE</consul.version>
     </properties>
 
     <repositories>
@@ -126,17 +125,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
             <version>${springboot-actuator-version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-consul-all</artifactId>
-            <version>${consul.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-consul-discovery</artifactId>
-            <version>${consul.version}</version>
         </dependency>
 
     </dependencies>
