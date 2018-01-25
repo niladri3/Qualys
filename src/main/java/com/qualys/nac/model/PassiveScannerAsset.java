@@ -37,6 +37,4 @@ public class PassiveScannerAsset {
 
     private List<Certificate> certificates;
 
-    private List<Traffic> traffic;
-
 }
