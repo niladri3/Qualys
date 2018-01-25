@@ -23,6 +23,8 @@ public class PassiveScannerAsset {
 
     private String address;
 
+    private String macAddress;
+
     private String dnsName;
 
     private String netBiosName;
