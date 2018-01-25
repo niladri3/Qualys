@@ -13,13 +13,17 @@ public class PassiveScannerAsset {
 
     private String leAssetId;
 
-    private String assetId;
+    private Long assetId;
 
-    private String customerId;
+    private String assetUuid;
+
+    private Long customerId;
+
+    private String customerUuid;
 
     private String address;
 
-    private String dnsHostName;
+    private String dnsName;
 
     private String netBiosName;
 
