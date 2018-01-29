@@ -2,7 +2,6 @@ package com.qualys.nac.model;
 
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import info.archinnov.achilles.type.codec.Codec;
 import lombok.Data;
 
 @Data

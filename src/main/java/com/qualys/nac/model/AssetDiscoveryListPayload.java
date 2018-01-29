@@ -8,7 +8,7 @@ import java.util.List;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AssetDiscoveryListPayload implements Serializable {
+public class AssetDiscoveryListPayload {
     private String leId;
     private List<AssetDiscovery> assetDiscoveryList;
 }
