@@ -29,7 +29,7 @@ public class PassiveScannerAsset {
 
     private String netBiosName;
 
-    private String operatingSystem;
+    private OperatingSystem operatingSystem;
 
     private System system;
 
@@ -42,5 +42,9 @@ public class PassiveScannerAsset {
     private List<Service> services;
 
     private List<Certificate> certificates;
+
+    private Long firstSeen;
+
+    private Long lastSeen;
 
 }

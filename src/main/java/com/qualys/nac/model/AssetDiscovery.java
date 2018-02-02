@@ -35,8 +35,6 @@ public class AssetDiscovery {
 
     private List<AssetPortAttribute> destPorts;
 
-    private System system;
-
     private AssetMacAttribute macOnWire;
 
     private AssetMacAttribute macInArpReq;
@@ -90,5 +88,7 @@ public class AssetDiscovery {
     private AssetStringAttribute snmpSystemID;
 
     private Long discovered;
+
+    private Long lastSeen;
 }
 
