@@ -46,6 +46,7 @@ public class NACConstants {
     public static String NAC_ASSET_DISCOVERY_TOPIC_NAME = "nac-asset-discovery-topic-producer";
     public static String NAC_LE_COMMUNICATION_TOPIC_NAME = "nac-le-communication-topic-producer";
     public static String NAC_PASSIVE_SCANNER_TOPIC_NAME = "nac-passive-scanner-topic-producer";
+    public static String NAC_OS_CLASSIFY_TOPIC_NAME = "nac-os-classify-topic-producer";
 
     //AssetData Service constants
     public static final String CUSTOMER_STRING = "customerUuId";
