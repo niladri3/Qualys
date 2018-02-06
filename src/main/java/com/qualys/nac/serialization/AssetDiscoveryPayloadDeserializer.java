@@ -1,13 +1,13 @@
 package com.qualys.nac.serialization;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.qualys.nac.model.AssetDiscoveryListPayload;
+import com.qualys.nac.model.AssetDiscoveryPayload;
 import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Deserializer;
 import java.util.Map;
 
-public class AssetDiscoveryListPayloadDeserializer implements Deserializer<AssetDiscoveryListPayload> {
+public class AssetDiscoveryPayloadDeserializer implements Deserializer<AssetDiscoveryPayload> {
 
     private ObjectMapper jacksonObjectMapper;
 
@@ -17,9 +17,9 @@ public class AssetDiscoveryListPayloadDeserializer implements Deserializer<Asset
     }
 
     @Override
-    public AssetDiscoveryListPayload deserialize(String topic, byte[] payloadBytes) {
+    public AssetDiscoveryPayload deserialize(String topic, byte[] payloadBytes) {
         try {
-            return jacksonObjectMapper.readValue(payloadBytes, AssetDiscoveryListPayload.class);
+            return jacksonObjectMapper.readValue(payloadBytes, AssetDiscoveryPayload.class);
         } catch (Exception e1) {
             throw new SerializationException(topic);
         }
