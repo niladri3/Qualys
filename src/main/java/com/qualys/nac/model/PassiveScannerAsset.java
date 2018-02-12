@@ -25,23 +25,25 @@ public class PassiveScannerAsset {
 
     private String macAddress;
 
-    private String dnsName;
-
-    private String netBiosName;
+    private String hostname;
 
     private OperatingSystem operatingSystem;
 
-    private System system;
+    private List<AssetStringAttribute> httpUserAgents;
 
-    private List<Port> openPorts;
+    private List<AssetStringAttribute> httpServerAgents;
 
-    private List<Port> accessedPorts;
+    private List<Port> sourcePorts;
 
-    private List<NetworkInterface> networkInterfaces;
+    private List<Port> destPorts;
 
-    private List<Service> services;
+    private Boolean isDHCPRelay;
 
-    private List<Certificate> certificates;
+    private Boolean isDHCPServer;
+
+    private Boolean isRouter;
+
+    private Boolean isDNSServer;
 
     private Long firstSeen;
 

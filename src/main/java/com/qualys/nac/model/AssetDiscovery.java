@@ -15,77 +15,83 @@ public class AssetDiscovery {
 
     private String address;
 
-    private String lastLoggedOnUser;
+    private Boolean isDHCPRelay;
 
-    private String dnsName;
+    private Boolean isDHCPServer;
 
-    private String netBiosName;
+    private Boolean isRouter;
 
-    private List<Port> openPorts;
+    private Boolean isDNSServer;
 
-    private List<Port> accessedPorts;
+    //TCP IP fingerprints
 
-    private List<NetworkInterface> networkInterfaces;
+    private List<AssetStringAttribute> ipTcpUdpSignatures;
 
-    private List<Service> services;
+    //HTTP User/Server Agent Strings
 
-    private List<Certificate> certificates;
+    private List<AssetStringAttribute> httpUserAgents;
 
-    private List<AssetPortAttribute> sourcePorts;
+    private List<AssetStringAttribute> httpServerAgents;
 
-    private List<AssetPortAttribute> destPorts;
+    //TLS fingerprints
 
-    private AssetMacAttribute macOnWire;
+    private List<AssetStringAttribute> sslSignatures;
 
-    private AssetMacAttribute macInArpReq;
+    //DHCP fingerprints
 
-    private AssetMacAttribute macInDhcpResp;
+    private AssetStringAttribute dhcpReqOptionsSeq;
 
-    private AssetMacAttribute macInNetbiosResp;
+    private AssetStringAttribute dhcpReqOpt55Params;
 
-    private AssetIntAttribute ttl;
+    //Source / Destination Ports
 
-    private AssetIntAttribute iniWinSize;
+    private List<Port> sourcePorts;
 
-    private AssetIntAttribute synPktSize;
+    private List<Port> destPorts;
 
-    private AssetIntAttribute sackOK;
+    //MAC Address
 
-    private AssetIntAttribute nop;
+    private AssetStringAttribute macAddressSrc;
 
-    private AssetIntAttribute df;
+    private AssetStringAttribute macAddressDest;
 
-    private AssetIntAttribute tcpTimestamp;
+    private AssetStringAttribute macAddressArpReq;
 
-    private AssetStringAttribute dhcpOptions;
+    private AssetStringAttribute macAddressDhcpResp;
 
-    private AssetStringAttribute dhcpParam55;
+    private AssetStringAttribute macAddressNetbiosResp;
 
-    private AssetStringAttribute dhcpHostnameInReq;
+    //Hostname
 
-    private AssetStringAttribute dhcpClientFqdn;
+    private AssetStringAttribute hostnameDHCP;
 
-    private AssetStringAttribute dhcpVendorClass;
+    private AssetStringAttribute hostnameDHCPClientFQDN;
 
-    private AssetStringAttribute dhcpRespOptions;
+    private AssetStringAttribute hostnameNetbios;
 
-    private AssetStringAttribute dhcpSubnetMask;
+    private AssetStringAttribute hostnameDNSPtr;
 
-    private AssetStringAttribute dhcpRouter;
+    private AssetStringAttribute hostnameDNSA;
 
-    private AssetStringAttribute dhcpDomainname;
+    private AssetStringAttribute krbsLastUser;
 
-    private AssetStringAttribute dhcpPtrHostname;
+    //Subnet Mask
 
-    private AssetStringAttribute dhcpAHostname;
+    private AssetStringAttribute subnetMastDHCPResp;
 
-    private AssetStringAttribute nbnsHostname;
+    //Domain Name
 
-    private List<AssetStringAttribute> httpUserAgent;
+    private AssetStringAttribute domainnameDHCPResp;
 
+    //Vendor Class
+
+    private AssetStringAttribute vendorClassDHCPReq;
+
+    //Router DHCP Response
+    private AssetStringAttribute routerDHCPResp;
+
+    //DHCP Relay
     private AssetStringAttribute dhcpRelay;
-
-    private AssetStringAttribute snmpSystemID;
 
     private Long discovered;
 
