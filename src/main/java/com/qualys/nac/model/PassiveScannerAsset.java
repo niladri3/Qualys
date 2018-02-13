@@ -27,7 +27,7 @@ public class PassiveScannerAsset {
 
     private String hostname;
 
-    private OperatingSystem operatingSystem;
+    private List<OperatingSystem> operatingSystems;
 
     private List<AssetStringAttribute> httpUserAgents;
 
