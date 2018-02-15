@@ -51,9 +51,9 @@ public class AssetDiscovery {
 
     //MAC Address
 
-    private AssetStringAttribute macAddressSrc;
+    private List<AssetStringAttribute> macAddressSrc;
 
-    private AssetStringAttribute macAddressDest;
+    private List<AssetStringAttribute> macAddressDest;
 
     private AssetStringAttribute macAddressArpReq;
 
