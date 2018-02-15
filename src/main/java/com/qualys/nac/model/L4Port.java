@@ -7,11 +7,11 @@ import java.util.List;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class Port {
+public class L4Port {
 
     private int value;
 
-    private String l4Proto;
+    private String protocol;
 
     private int count;
 
@@ -21,5 +21,5 @@ public class Port {
 
     private Long timestamp;
 
-    private List<Port> destinationPorts;
+    private List<L4Port> destinationPorts;
 }

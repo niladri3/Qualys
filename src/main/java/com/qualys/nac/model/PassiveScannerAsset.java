@@ -33,9 +33,9 @@ public class PassiveScannerAsset {
 
     private List<AssetStringAttribute> httpServerAgents;
 
-    private List<Port> sourcePorts;
+    private List<L4Port> sourcePorts;
 
-    private List<Port> destPorts;
+    private List<L4Port> destPorts;
 
     private Boolean isDHCPRelay;
 

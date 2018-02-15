@@ -45,9 +45,9 @@ public class AssetDiscovery {
 
     //Source / Destination Ports
 
-    private List<Port> sourcePorts;
+    private List<L4Port> sourcePorts;
 
-    private List<Port> destPorts;
+    private List<L4Port> destPorts;
 
     //MAC Address
 
