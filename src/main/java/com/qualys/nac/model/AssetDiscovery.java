@@ -9,8 +9,6 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AssetDiscovery {
 
-    private String leId;
-
     private String leAssetId;
 
     private String address;
