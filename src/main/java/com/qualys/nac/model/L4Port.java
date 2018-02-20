@@ -21,5 +21,5 @@ public class L4Port {
 
     private Long timestamp;
 
-    private List<L4Port> destinationPorts;
+    private List<PeerIP> peerIp;
 }
