@@ -1,13 +1,12 @@
 package com.qualys.nac.model;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
-import java.io.Serializable;
 import java.util.List;
 
 @Data
-@JsonInclude(JsonInclude.Include.NON_NULL)
 public class AssetDiscovery {
+
+    private EventType eventType;
 
     private String leAssetId;
 
@@ -20,6 +19,14 @@ public class AssetDiscovery {
     private Boolean isRouter;
 
     private Boolean isDNSServer;
+
+    private Long rxPkts;
+
+    private Long txPkts;
+
+    private Long rxBytes;
+
+    private Long txBytes;
 
     //TCP IP fingerprints
 
@@ -91,8 +98,10 @@ public class AssetDiscovery {
     //DHCP Relay
     private AssetStringAttribute dhcpRelay;
 
-    private Long discovered;
+    private Double discovered;
 
-    private Long lastSeen;
+    private Double timestamp;
+
+    private Double lastScantime;
 }
 

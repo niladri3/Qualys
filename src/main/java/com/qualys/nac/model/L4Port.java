@@ -19,7 +19,15 @@ public class L4Port {
 
     private Long bytes;
 
-    private Long timestamp;
+    private Double timestamp;
+
+    private Long rxPkts;
+
+    private Long txPkts;
+
+    private Long rxBytes;
+
+    private Long txBytes;
 
     private List<PeerIP> peerIp;
 }

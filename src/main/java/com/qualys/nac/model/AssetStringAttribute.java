@@ -9,6 +9,6 @@ public class AssetStringAttribute {
 
     private String value;
     private Long count;
-    private Long timestamp;
+    private Double timestamp;
 
 }

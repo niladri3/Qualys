@@ -1,12 +1,14 @@
 package com.qualys.nac.model;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.Data;
+import lombok.*;
 
 import java.util.List;
 
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+@Builder
 @Data
-@JsonInclude(JsonInclude.Include.NON_NULL)
 public class PassiveScannerAsset {
 
     private String leId;
@@ -27,6 +29,14 @@ public class PassiveScannerAsset {
 
     private String hostname;
 
+    private Long rxPkts;
+
+    private Long txPkts;
+
+    private Long rxBytes;
+
+    private Long txBytes;
+
     private List<OperatingSystem> operatingSystems;
 
     private List<AssetStringAttribute> httpUserAgents;
@@ -45,8 +55,8 @@ public class PassiveScannerAsset {
 
     private Boolean isDNSServer;
 
-    private Long firstSeen;
+    private Double firstSeen;
 
-    private Long lastSeen;
+    private Double lastSeen;
 
 }
