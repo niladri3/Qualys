@@ -11,6 +11,8 @@ import java.util.List;
 @Data
 public class PassiveScannerAsset {
 
+    private EventType eventType;
+
     private String leId;
 
     private String leAssetId;
@@ -58,5 +60,7 @@ public class PassiveScannerAsset {
     private Double firstSeen;
 
     private Double lastSeen;
+
+    private String lastLoggedOnUser;
 
 }
