@@ -61,6 +61,6 @@ public class PassiveScannerAsset {
 
     private Double lastSeen;
 
-    private String lastLoggedOnUser;
+    private AssetStringAttribute lastLoggedOnUser;
 
 }
