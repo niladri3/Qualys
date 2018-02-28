@@ -44,7 +44,7 @@ public class AssetDiscovery {
 
     //DHCP fingerprints
 
-    private AssetStringAttribute dhcpReqOptionsSeq;
+    private List<AssetStringAttribute> dhcpReqOptionsSeq;
 
     private AssetStringAttribute dhcpReqOpt55Params;
 
