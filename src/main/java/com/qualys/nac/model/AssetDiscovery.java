@@ -78,7 +78,7 @@ public class AssetDiscovery {
 
     private List<AssetStringAttribute> hostnameDNSA;
 
-    private AssetStringAttribute krbsLastUser;
+    private List<AssetStringAttribute> krbsLastUser;
 
     //Subnet Mask
 
