@@ -74,9 +74,9 @@ public class AssetDiscovery {
 
     private AssetStringAttribute hostnameNetbios;
 
-    private AssetStringAttribute hostnameDNSPtr;
+    private List<AssetStringAttribute> hostnameDNSPtr;
 
-    private AssetStringAttribute hostnameDNSA;
+    private List<AssetStringAttribute> hostnameDNSA;
 
     private AssetStringAttribute krbsLastUser;
 
