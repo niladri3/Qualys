@@ -1,6 +1,8 @@
 package com.qualys.nac.model;
 
 import lombok.Data;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
@@ -98,10 +100,10 @@ public class AssetDiscovery {
     //DHCP Relay
     private AssetStringAttribute dhcpRelay;
 
-    private Double discovered;
+    private Long discovered;
 
-    private Double timestamp;
+    private Long timestamp;
 
-    private Double lastScantime;
+    private Long lastScantime;
 }
 

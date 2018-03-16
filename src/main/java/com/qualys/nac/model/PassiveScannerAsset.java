@@ -57,9 +57,9 @@ public class PassiveScannerAsset {
 
     private Boolean isDNSServer;
 
-    private Double firstSeen;
+    private Long firstSeen;
 
-    private Double lastSeen;
+    private Long lastSeen;
 
     private AssetStringAttribute lastLoggedOnUser;
 
