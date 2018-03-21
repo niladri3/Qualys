@@ -16,5 +16,11 @@ public class NACConstants {
     //Kafka Topics
     public static String NAC_ASSET_DISCOVERY_TOPIC_NAME = "nac-asset-discovery-topic-producer";
     public static String NAC_PASSIVE_SCANNER_TOPIC_NAME = "nac-passive-scanner-topic-producer";
-    public static String NAC_OS_CLASSIFY_TOPIC_NAME = "nac-os-classify-topic-producer";
+    public static String NAC_TCP_TOPIC_NAME = "nac-tcp-topic-producer";
+    public static String NAC_TLS_TOPIC_NAME = "nac-tls-topic-producer";
+    public static String NAC_HTTPUSER_TOPIC_NAME = "nac-httpuser-topic-producer";
+    public static String NAC_DHCP_TOPIC_NAME = "nac-dhcp-topic-producer";
+    public static String NAC_ALL_TOPIC_NAME = "nac-all-topic-producer";
+
+
 }

@@ -6,7 +6,6 @@ import lombok.Data;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OperatingSystem {
-
     private String name;
-    private Confidence confidence;
+    private Double score;
 }
