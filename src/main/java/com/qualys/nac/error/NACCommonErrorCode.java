@@ -18,4 +18,5 @@ public class NACCommonErrorCode extends ErrorCode{
     public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_MAP = new NACCommonErrorCode("1172", "Unable to convert to map");
     public static NACCommonErrorCode UNABLE_TO_PUBLISH_KAFKA_MESSAGE = new NACCommonErrorCode("1183","Unable to publish kafka message");
     public static NACCommonErrorCode UNABLE_TO_PARSE_JSON_FILE = new NACCommonErrorCode("1184", "Unable to parse the json file");
+    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON = new NACCommonErrorCode("1191", "Unable to parse the json");
 }
