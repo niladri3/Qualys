@@ -31,6 +31,8 @@ public class PassiveScannerAsset {
 
     private String hostname;
 
+    private String netbiosName;
+
     private Long rxPkts;
 
     private Long txPkts;
