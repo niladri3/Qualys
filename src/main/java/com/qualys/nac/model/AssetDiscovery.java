@@ -1,9 +1,7 @@
 package com.qualys.nac.model;
 
 import lombok.Data;
-
-import java.math.BigDecimal;
-import java.util.List;
+import java.util.Set;
 
 @Data
 public class AssetDiscovery {
@@ -32,35 +30,35 @@ public class AssetDiscovery {
 
     //TCP IP fingerprints
 
-    private List<AssetStringAttribute> ipTcpUdpSignatures;
+    private Set<AssetStringAttribute> ipTcpUdpSignatures;
 
     //HTTP User/Server Agent Strings
 
-    private List<AssetStringAttribute> httpUserAgents;
+    private Set<AssetStringAttribute> httpUserAgents;
 
-    private List<AssetStringAttribute> httpServerAgents;
+    private Set<AssetStringAttribute> httpServerAgents;
 
     //TLS fingerprints
 
-    private List<AssetStringAttribute> sslSignatures;
+    private Set<AssetStringAttribute> sslSignatures;
 
     //DHCP fingerprints
 
-    private List<AssetStringAttribute> dhcpReqOptionsSeq;
+    private Set<AssetStringAttribute> dhcpReqOptionsSeq;
 
     private AssetStringAttribute dhcpReqOpt55Params;
 
     //Source / Destination Ports
 
-    private List<L4Port> sourcePorts;
+    private Set<L4Port> sourcePorts;
 
-    private List<L4Port> destPorts;
+    private Set<L4Port> destPorts;
 
     //MAC Address
 
-    private List<AssetStringAttribute> macAddressSrc;
+    private Set<AssetStringAttribute> macAddressSrc;
 
-    private List<AssetStringAttribute> macAddressDest;
+    private Set<AssetStringAttribute> macAddressDest;
 
     private AssetStringAttribute macAddressArpReq;
 
@@ -76,11 +74,11 @@ public class AssetDiscovery {
 
     private AssetStringAttribute hostnameNetbios;
 
-    private List<AssetStringAttribute> hostnameDNSPtr;
+    private Set<AssetStringAttribute> hostnameDNSPtr;
 
-    private List<AssetStringAttribute> hostnameDNSA;
+    private Set<AssetStringAttribute> hostnameDNSA;
 
-    private List<AssetStringAttribute> krbsLastUser;
+    private Set<AssetStringAttribute> krbsLastUser;
 
     //Subnet Mask
 

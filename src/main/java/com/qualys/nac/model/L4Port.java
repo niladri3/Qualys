@@ -2,8 +2,7 @@ package com.qualys.nac.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
-
-import java.util.List;
+import java.util.Set;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -29,5 +28,24 @@ public class L4Port {
 
     private Long txBytes;
 
-    private List<PeerIP> peerIp;
+    private Set<PeerIP> peerIp;
+
+    @Override
+    public boolean equals(Object o) {
+
+        if (o == this) return true;
+        if (!(o instanceof PeerIP)) {
+            return false;
+        }
+
+        L4Port l4Port = (L4Port) o;
+
+        return (l4Port.value == value &&
+                l4Port.protocol == protocol);
+    }
+
+    @Override
+    public int hashCode() {
+        return protocol.hashCode() + value;
+    }
 }

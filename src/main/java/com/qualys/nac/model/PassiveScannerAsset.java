@@ -1,8 +1,7 @@
 package com.qualys.nac.model;
 
 import lombok.*;
-
-import java.util.List;
+import java.util.Set;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -41,15 +40,15 @@ public class PassiveScannerAsset {
 
     private Long txBytes;
 
-    private List<OperatingSystem> operatingSystems;
+    private Set<OperatingSystem> operatingSystems;
 
-    private List<AssetStringAttribute> httpUserAgents;
+    private Set<AssetStringAttribute> httpUserAgents;
 
-    private List<AssetStringAttribute> httpServerAgents;
+    private Set<AssetStringAttribute> httpServerAgents;
 
-    private List<L4Port> sourcePorts;
+    private Set<L4Port> sourcePorts;
 
-    private List<L4Port> destPorts;
+    private Set<L4Port> destPorts;
 
     private Boolean isDHCPRelay;
 
@@ -63,6 +62,6 @@ public class PassiveScannerAsset {
 
     private Long lastSeen;
 
-    private List<AssetStringAttribute> users;
+    private Set<AssetStringAttribute> users;
 
 }

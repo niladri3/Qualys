@@ -8,4 +8,21 @@ import lombok.Data;
 public class OperatingSystem {
     private String name;
     private Double score;
+
+    @Override
+    public boolean equals(Object o) {
+
+        if (o == this) return true;
+        if (!(o instanceof PeerIP)) {
+            return false;
+        }
+
+        OperatingSystem operatingSystem = (OperatingSystem) o;
+        return (operatingSystem.name.equals(name));
+    }
+
+    @Override
+    public int hashCode() {
+        return name.hashCode();
+    }
 }
