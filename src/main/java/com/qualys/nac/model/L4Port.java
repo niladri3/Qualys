@@ -18,7 +18,7 @@ public class L4Port {
 
     private Long bytes;
 
-    private Double timestamp;
+    private Long timestamp;
 
     private Long rxPkts;
 

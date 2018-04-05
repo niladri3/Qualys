@@ -15,7 +15,7 @@ public class PeerIP {
 
     private Long bytes;
 
-    private Double timestamp;
+    private Long timestamp;
 
     private Long lastSeen;
 
