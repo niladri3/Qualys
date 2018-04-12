@@ -41,7 +41,7 @@ public class L4Port {
         L4Port l4Port = (L4Port) o;
 
         return (l4Port.value == value &&
-                l4Port.protocol == protocol);
+                l4Port.protocol.equals(protocol));
     }
 
     @Override
