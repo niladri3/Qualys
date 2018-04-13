@@ -34,7 +34,7 @@ public class L4Port {
     public boolean equals(Object o) {
 
         if (o == this) return true;
-        if (!(o instanceof PeerIP)) {
+        if (!(o instanceof L4Port)) {
             return false;
         }
 
