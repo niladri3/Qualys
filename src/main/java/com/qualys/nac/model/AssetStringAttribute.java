@@ -25,11 +25,12 @@ public class AssetStringAttribute {
 
         AssetStringAttribute assetStringAttribute = (AssetStringAttribute) o;
 
-        return assetStringAttribute.value.equals(value);
+        return ((assetStringAttribute.value.equals(value) &&
+                assetStringAttribute.timestamp.equals(timestamp)));
     }
 
     @Override
     public int hashCode() {
-        return value.hashCode();
+        return value.hashCode() + timestamp.intValue();
     }
 }
