@@ -82,7 +82,7 @@ public class AssetDiscovery {
 
     //Subnet Mask
 
-    private AssetStringAttribute subnetMastDHCPResp;
+    private AssetStringAttribute subnetMaskDHCPResp;
 
     //Domain Name
 
