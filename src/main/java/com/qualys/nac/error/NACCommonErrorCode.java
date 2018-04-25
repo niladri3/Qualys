@@ -11,6 +11,11 @@ public class NACCommonErrorCode extends ErrorCode{
     }
 
     public static NACCommonErrorCode INPUT_CANNOT_BE_NULL_OR_BLANK = new NACCommonErrorCode("1144", "Input for {} cannot be null or blank");
+    public static NACCommonErrorCode ASSET_DISCOVERY_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1145",
+            "No Scanner ID and asset data to publish to Kafka.");
+    public static NACCommonErrorCode LEID_CANNOT_BE_NULL = new NACCommonErrorCode("1146",
+            "No Scanner ID provided in asset-discovery payload, can't publish to Kafka.");
+    public static NACCommonErrorCode ASSET_DATA_CAN_NOT_BE_NULL = new NACCommonErrorCode("1147","No asset data to publish to Kafka.");
 
     public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_JSON = new NACCommonErrorCode("1169", "Unable to convert to json string");
     public static NACCommonErrorCode UNABLE_TO_CONVERT_JSON_STRING_TO_LIST = new NACCommonErrorCode("1170", "Unable to convert to json string");
