@@ -9,9 +9,7 @@ import lombok.*;
 @ToString
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AssetStringAttribute {
-
-    private String value;
+public class AssetAttribute {
     private Long count;
     private Long timestamp;
 
@@ -19,18 +17,18 @@ public class AssetStringAttribute {
     public boolean equals(Object o) {
 
         if (o == this) return true;
-        if (!(o instanceof AssetStringAttribute)) {
+        if (!(o instanceof AssetAttribute)) {
             return false;
         }
 
-        AssetStringAttribute assetStringAttribute = (AssetStringAttribute) o;
+        AssetAttribute assetAttribute = (AssetAttribute) o;
 
-        return ((assetStringAttribute.value.equals(value) &&
-                assetStringAttribute.timestamp.equals(timestamp)));
+        return ((assetAttribute.count.equals(count) &&
+                assetAttribute.timestamp.equals(timestamp)));
     }
 
     @Override
     public int hashCode() {
-        return value.hashCode() + timestamp.intValue();
+        return count.intValue() + timestamp.intValue();
     }
 }

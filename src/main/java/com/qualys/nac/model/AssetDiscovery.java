@@ -1,6 +1,8 @@
 package com.qualys.nac.model;
 
 import lombok.Data;
+
+import java.util.Map;
 import java.util.Set;
 
 @Data
@@ -14,59 +16,38 @@ public class AssetDiscovery {
 
     //TCP IP fingerprints
 
-    private Set<AssetStringAttribute> ipTcpUdpSignatures;
+    private Map<String, AssetAttribute> ipTcpUdpSignatures;
 
     //HTTP User/Server Agent Strings
 
-    private Set<AssetStringAttribute> httpUserAgents;
+    private Map<String, AssetAttribute> httpUserAgents;
 
-    private Set<AssetStringAttribute> httpServerAgents;
+    private Map<String, AssetAttribute> httpServerAgents;
 
     //TLS fingerprints
 
-    private Set<AssetStringAttribute> sslSignatures;
+    private Map<String, AssetAttribute> sslSignatures;
 
     //DHCP fingerprints
 
-    private Set<AssetStringAttribute> dhcpReqOptionsSeq;
+    private Map<String, AssetAttribute> dhcpReqOptionsSeq;
 
-    private AssetStringAttribute dhcpReqOpt55Params;
-
-    //MAC Address
-
-    private Set<AssetStringAttribute> macAddressSrc;
-
-    private Set<AssetStringAttribute> macAddressDest;
-
-    private AssetStringAttribute macAddressArpReq;
-
-    private AssetStringAttribute macAddressDhcpResp;
-
-    private AssetStringAttribute macAddressNetbiosResp;
+    private Map<String, AssetAttribute> dhcpReqOpt55Params;
 
     //Hostname
-
-    private AssetStringAttribute hostnameDHCP;
-
-    private AssetStringAttribute hostnameDHCPClientFQDN;
-
-    private AssetStringAttribute hostnameNetbios;
-
-    private Set<AssetStringAttribute> hostnameDNSPtr;
-
-    private Set<AssetStringAttribute> hostnameDNSA;
+    private String hostname;
 
     //Users
 
-    private Set<AssetStringAttribute> krbsLastUser;
+    private Map<String, AssetAttribute> krbsLastUser;
 
     //Domain Name
 
-    private AssetStringAttribute domainnameDHCPResp;
+    private Map<String, AssetAttribute> domainnameDHCPResp;
 
     //Vendor Class
 
-    private AssetStringAttribute vendorClassDHCPReq;
+    private Map<String, AssetAttribute> vendorClassDHCPReq;
 
     private Long discovered;
 
