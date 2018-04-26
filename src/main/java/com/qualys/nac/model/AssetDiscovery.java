@@ -13,6 +13,10 @@ public class AssetDiscovery {
 
     private String address;
 
+    private String macAddress;
+
+    private String hostname;
+
     //TCP IP fingerprints
 
     private Map<String, AssetAttribute> ipTcpUdpSignatures;
@@ -32,9 +36,6 @@ public class AssetDiscovery {
     private Map<String, AssetAttribute> dhcpReqOptionsSeq;
 
     private Map<String, AssetAttribute> dhcpReqOpt55Params;
-
-    //Hostname
-    private String hostname;
 
     //Users
 
