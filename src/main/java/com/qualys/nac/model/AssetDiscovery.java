@@ -3,7 +3,6 @@ package com.qualys.nac.model;
 import lombok.Data;
 
 import java.util.Map;
-import java.util.Set;
 
 @Data
 public class AssetDiscovery {
@@ -48,6 +47,10 @@ public class AssetDiscovery {
     //Vendor Class
 
     private Map<String, AssetAttribute> vendorClassDHCPReq;
+
+    //Network Interfaces
+
+    private Map<String, NetworkInterface> networkInterfaces;
 
     private Long discovered;
 
