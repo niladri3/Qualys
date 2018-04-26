@@ -12,22 +12,6 @@ public class AssetDiscovery {
 
     private String address;
 
-    private Boolean isDHCPRelay;
-
-    private Boolean isDHCPServer;
-
-    private Boolean isRouter;
-
-    private Boolean isDNSServer;
-
-    private Long rxPkts;
-
-    private Long txPkts;
-
-    private Long rxBytes;
-
-    private Long txBytes;
-
     //TCP IP fingerprints
 
     private Set<AssetStringAttribute> ipTcpUdpSignatures;
@@ -47,12 +31,6 @@ public class AssetDiscovery {
     private Set<AssetStringAttribute> dhcpReqOptionsSeq;
 
     private AssetStringAttribute dhcpReqOpt55Params;
-
-    //Source / Destination Ports
-
-    private Set<L4Port> sourcePorts;
-
-    private Set<L4Port> destPorts;
 
     //MAC Address
 
@@ -78,11 +56,9 @@ public class AssetDiscovery {
 
     private Set<AssetStringAttribute> hostnameDNSA;
 
+    //Users
+
     private Set<AssetStringAttribute> krbsLastUser;
-
-    //Subnet Mask
-
-    private AssetStringAttribute subnetMaskDHCPResp;
 
     //Domain Name
 
@@ -92,16 +68,8 @@ public class AssetDiscovery {
 
     private AssetStringAttribute vendorClassDHCPReq;
 
-    //Router DHCP Response
-    private AssetStringAttribute routerDHCPResp;
-
-    //DHCP Relay
-    private AssetStringAttribute dhcpRelay;
-
     private Long discovered;
 
-    private Long timestamp;
-
-    private Long lastScantime;
+    private Long lastSeen;
 }
 
