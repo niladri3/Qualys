@@ -12,8 +12,9 @@ import java.util.Map;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class NetworkInterface {
+    private String address;
+    private String macAddress;
     private Boolean seenByArp;
     private Boolean seenByDHCP;
     private Long timestamp;
-    private Map<String, AssetAttribute> addresses;
 }

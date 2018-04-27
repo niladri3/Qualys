@@ -40,6 +40,8 @@ public class PassiveScannerAsset {
 
     private Map<String, AssetAttribute> httpServerAgents;
 
+    private Map<String, NetworkInterface> networkInterfaces;
+
     private Long firstSeen;
 
     private Long lastSeen;
