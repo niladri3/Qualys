@@ -56,5 +56,23 @@ public class AssetDiscovery {
     private Long discovered;
 
     private Long lastSeen;
+
+    @Override
+    public boolean equals(Object o) {
+
+        if (o == this) return true;
+        if (!(o instanceof AssetDiscovery)) {
+            return false;
+        }
+
+        AssetDiscovery assetDiscovery = (AssetDiscovery) o;
+
+        return (assetDiscovery.getLeAssetId().equals(leAssetId));
+    }
+
+    @Override
+    public int hashCode() {
+        return leAssetId.hashCode();
+    }
 }
 
