@@ -11,5 +11,7 @@ import java.util.UUID;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PassiveScannerAssetPayload implements Serializable     {
     private UUID id;
+    private String customerUuid;
+    private String leId;
     private List<PassiveScannerAsset> passiveScannerAssets;
 }

@@ -17,8 +17,6 @@ public class AssetDiscoveryPayload {
 
     private String customerUuid;
 
-    private Long customerId;
-
     private List<AssetDiscovery> assetDiscoveries;
 }
 

@@ -16,8 +16,5 @@ public class TrafficFlowPayload {
 
     private String customerUuid;
 
-    private Long customerId;
-
     private List<TrafficFlow> trafficFlows;
 }
-

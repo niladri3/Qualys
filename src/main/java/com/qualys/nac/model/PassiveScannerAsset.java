@@ -22,8 +22,6 @@ public class PassiveScannerAsset {
 
     private String assetUuid;
 
-    private Long customerId;
-
     private String customerUuid;
 
     private String address;
