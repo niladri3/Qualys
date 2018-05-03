@@ -10,23 +10,33 @@ public class NACCommonErrorCode extends ErrorCode{
         super(errorCode, message);
     }
 
-    public static NACCommonErrorCode INPUT_CANNOT_BE_NULL_OR_BLANK = new NACCommonErrorCode("1144", "Input for {} cannot be null or blank");
-    public static NACCommonErrorCode ASSET_DISCOVERY_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1145",
-            "No Scanner ID and asset data to publish to Kafka.");
-    public static NACCommonErrorCode LEID_CANNOT_BE_NULL = new NACCommonErrorCode("1146",
+    /*************************************************************************
+     * REST END Point or Topic Processor Exceptions STARTS Here [1101 - 1200]
+     *************************************************************************/
+    public static NACCommonErrorCode INPUT_CANNOT_BE_NULL_OR_BLANK = new NACCommonErrorCode("1101", "Input for {} cannot be null or blank");
+    public static NACCommonErrorCode ASSET_DISCOVERY_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1102", "Invalid input - Asset Discovery Payload cannot be null or empty.");
+    public static NACCommonErrorCode ASSET_DISCOVERIES_CANNOT_BE_NULL = new NACCommonErrorCode("1103", "Invalid input - AssetDiscoveries cannot be null or empty.");
+    public static NACCommonErrorCode TRAFFIC_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1104", "Invalid input - Traffic Payload cannot be null or empty.");
+    public static NACCommonErrorCode TRAFFIC_FLOWS_CANNOT_BE_NULL = new NACCommonErrorCode("1105", "Invalid input - TrafficFlows cannot be null or empty.");
+
+
+    /*************************************************************************
+     * JSON processing Exceptions starts here [1000-1100]
+     *************************************************************************/
+    public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_JSON = new NACCommonErrorCode("1000", "Unable to convert to json string");
+    public static NACCommonErrorCode UNABLE_TO_CONVERT_JSON_STRING_TO_LIST = new NACCommonErrorCode("1001", "Unable to convert json string to list");
+    public static NACCommonErrorCode UNABLE_TO_FILTER_ATTRIBUTES_FOR_JSON_RESPONSE = new NACCommonErrorCode("1002", "Unable to filter attributes for json response");
+    public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_MAP = new NACCommonErrorCode("1003", "Unable to convert to map");
+    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON_FILE = new NACCommonErrorCode("1004", "Unable to parse the json file");
+    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON = new NACCommonErrorCode("1005", "Unable to parse the json");
+
+    /*************************************************************************
+     * Service Exceptions starts here [1201-1300]
+     *************************************************************************/
+    public static NACCommonErrorCode UNABLE_TO_PUBLISH_KAFKA_MESSAGE = new NACCommonErrorCode("1201", "Unable to publish kafka message");
+    public static NACCommonErrorCode ASSET_DATA_CAN_NOT_BE_NULL = new NACCommonErrorCode("1202", "No asset data to publish to Kafka.");
+    public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("1203",
             "No Scanner ID provided in asset-discovery payload, can't publish to Kafka.");
-    public static NACCommonErrorCode ASSET_DATA_CAN_NOT_BE_NULL = new NACCommonErrorCode("1147","No asset data to publish to Kafka.");
-
-
-
-    public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_JSON = new NACCommonErrorCode("1169", "Unable to convert to json string");
-    public static NACCommonErrorCode UNABLE_TO_CONVERT_JSON_STRING_TO_LIST = new NACCommonErrorCode("1170", "Unable to convert to json string");
-    public static NACCommonErrorCode UNABLE_TO_FILTER_ATTRIBUTES_FOR_JSON_RESPONSE = new NACCommonErrorCode("1171", "Unable to filter attributes for json response");
-    public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_MAP = new NACCommonErrorCode("1172", "Unable to convert to map");
-
-
-
-    public static NACCommonErrorCode UNABLE_TO_PUBLISH_KAFKA_MESSAGE = new NACCommonErrorCode("1183","Unable to publish kafka message");
-    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON_FILE = new NACCommonErrorCode("1184", "Unable to parse the json file");
-    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON = new NACCommonErrorCode("1191", "Unable to parse the json");
+    public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("1204",
+            "No Scanner ID provided in traffic payload, can't publish to Kafka.");
 }
