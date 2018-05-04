@@ -3,10 +3,8 @@ package com.qualys.nac.util;
 public class NACConstants {
 
     //Logging Constants
-    public static final String CUSTOMER_ID = "customerId";
     public static final String CUSTOMER_UUID = "customerUUId";
     public static final String LE_ID = "leId";
-    public static final String LE_UUID = "leUUId";
 
     //Kafka configuration constants
     public static String NUM_OF_RETRIES = "num.of.tries";
