@@ -14,6 +14,8 @@ public class PassiveScannerTraffic {
 
     private EventType eventType;
 
+    private String customerUuid;
+
     private String leId;
 
     private String clientId;
