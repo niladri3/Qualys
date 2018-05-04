@@ -10,7 +10,6 @@ import java.util.UUID;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PassiveScannerTrafficPayload implements Serializable     {
-    private UUID id;
     private String customerUuid;
     private String leId;
     private List<PassiveScannerTraffic> passiveScannerTrafficFlows;
