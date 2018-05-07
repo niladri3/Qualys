@@ -9,7 +9,7 @@ import lombok.*;
 @ToString
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class PassiveScannerInterface {
+public class NetworkInterface {
     private Integer ifIndex;
 
     private String linkState;

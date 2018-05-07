@@ -26,11 +26,11 @@ public class PassiveScannerHealth {
     // CPU average load in 1 min, 5 mins and 15 mins.
     private List<Float> loadAverage;
 
-    // Used to store the map of Management interfaces where key: ifName and value is PassiveScannerInterface
-    private Map<String, PassiveScannerInterface> mgmtInterfaces;
+    // Used to store the map of Management interfaces where key: ifName and value is NetworkInterface
+    private Map<String, NetworkInterface> mgmtInterfaces;
 
-    // Used to store the map of Packet interfaces where key: ifName and value is PassiveScannerInterface
-    private Map<String, PassiveScannerInterface> pktInterfaces;
+    // Used to store the map of Packet interfaces where key: ifName and value is NetworkInterface
+    private Map<String, NetworkInterface> pktInterfaces;
 
     private Map<String, ServiceHealth> services;
 }
