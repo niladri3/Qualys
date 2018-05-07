@@ -1,5 +1,6 @@
-package com.qualys.nac.model;
+package com.qualys.nac.model.discovery;
 
+import com.qualys.nac.model.EventType;
 import lombok.Data;
 
 import java.util.Map;

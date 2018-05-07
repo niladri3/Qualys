@@ -1,4 +1,4 @@
-package com.qualys.nac.model;
+package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
@@ -13,7 +13,7 @@ public class OperatingSystem {
     public boolean equals(Object o) {
 
         if (o == this) return true;
-        if (!(o instanceof PeerIP)) {
+        if (!(o instanceof OperatingSystem)) {
             return false;
         }
 

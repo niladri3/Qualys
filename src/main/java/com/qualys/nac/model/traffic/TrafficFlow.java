@@ -1,6 +1,7 @@
-package com.qualys.nac.model;
+package com.qualys.nac.model.traffic;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.EventType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

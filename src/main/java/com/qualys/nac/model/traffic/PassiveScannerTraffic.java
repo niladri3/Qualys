@@ -1,5 +1,6 @@
-package com.qualys.nac.model;
+package com.qualys.nac.model.traffic;
 
+import com.qualys.nac.model.EventType;
 import lombok.*;
 
 import java.util.Map;

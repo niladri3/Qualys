@@ -1,4 +1,4 @@
-package com.qualys.nac.model;
+package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
