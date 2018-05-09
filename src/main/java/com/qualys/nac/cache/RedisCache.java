@@ -46,7 +46,7 @@ public class RedisCache implements Cache<Object, Object> {
     }
 
     @Override
-    public boolean put(Object k, Object v) throws RedisException {
+    public boolean set(Object k, Object v) throws RedisException {
         try {
             if (k == null || v == null)
                 return false;
@@ -70,7 +70,7 @@ public class RedisCache implements Cache<Object, Object> {
     }
 
     @Override
-    public boolean put(Object k, Object v, int seconds) throws RedisException {
+    public boolean setex(Object k, Object v, int seconds) throws RedisException {
         try {
             if (k == null || v == null)
                 return false;

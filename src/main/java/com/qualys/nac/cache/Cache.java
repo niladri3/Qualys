@@ -4,9 +4,9 @@ import com.qualys.common.exception.RedisException;
 
 public interface Cache<K, V> {
 
-    public boolean put(K k, V v) throws RedisException;
+    public boolean set(K k, V v) throws RedisException;
 
-    public boolean put(Object k, Object v, int seconds) throws RedisException;
+    public boolean setex(K k, V v, int seconds) throws RedisException;
 
     public V get(K k) throws RedisException;
 
