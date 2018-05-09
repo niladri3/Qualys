@@ -8,12 +8,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.SerializationUtils;
 
 @Slf4j
-public class RemoteCache implements Cache<Object, Object> {
+public class RedisCache implements Cache<Object, Object> {
 
     private static DynoJedisClient client = null;
     private static String KEY_PREFIX;
 
-    public RemoteCache(String cachePrefix, DynoJedisClient dynoJedisClient) throws RedisException {
+    public RedisCache(String cachePrefix, DynoJedisClient dynoJedisClient) throws RedisException {
         client = dynoJedisClient;
         KEY_PREFIX = cachePrefix;
     }
