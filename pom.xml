@@ -26,6 +26,7 @@
         <!--Cassandra-->
         <achilles.version>5.2.1</achilles.version>
         <cassandra.driver>3.1.0</cassandra.driver>
+        <libraries-dynomite.version>1.7</libraries-dynomite.version>
     </properties>
 
     <repositories>
@@ -48,6 +49,22 @@
             <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysSnapshot/</url>
         </snapshotRepository>
     </distributionManagement>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${maven.compiler.version}</version>
+        <configuration>
+          <compilerVersion>${java.version}</compilerVersion>
+          <source>${java.version}</source>
+          <target>${java.version}</target>
+          <useIncrementalCompilation>false</useIncrementalCompilation>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 
     <dependencies>
         <dependency>
@@ -92,7 +109,6 @@
                 </exclusion>
             </exclusions>
         </dependency>
-
         <!--  Cassandra -->
         <dependency>
             <groupId>com.datastax.cassandra</groupId>
@@ -109,6 +125,21 @@
             <artifactId>achilles-core</artifactId>
             <version>${achilles.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.qualys.platform</groupId>
+            <artifactId>libraries-dynomite</artifactId>
+            <version>${libraries-dynomite.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>javax.servlet</groupId>
+                    <artifactId>servlet-api</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
 
         <!-- https://mvnrepository.com/artifact/junit/junit -->
         <dependency>
@@ -119,21 +150,5 @@
         </dependency>
 
     </dependencies>
-
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>${maven.compiler.version}</version>
-        <configuration>
-          <compilerVersion>${java.version}</compilerVersion>
-          <source>${java.version}</source>
-          <target>${java.version}</target>
-          <useIncrementalCompilation>false</useIncrementalCompilation>
-        </configuration>
-      </plugin>
-    </plugins>
-  </build>
 
 </project>
