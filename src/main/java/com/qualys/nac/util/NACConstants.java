@@ -21,5 +21,8 @@ public class NACConstants {
     public static String NAC_ALL_TOPIC_NAME = "nac-all-topic-producer";
     public static String NAC_PS_HEALTH_TOPIC_NAME = "nac-passive-scanner-health-topic-producer";
 
+    // Redis KEY Seperator
+    public static final String CACHE_KEY_SEPERATOR = ":";
+
 
 }

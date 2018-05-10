@@ -16,6 +16,8 @@ public interface Cache {
 
     String hmset(String k, Map<String, String> v) throws RedisException;
 
+    Long hset(String k, String field, String value) throws RedisException;
+
     Map<String, String> hgetall(String k) throws RedisException;
 
     String hget(String k, String f) throws RedisException;
@@ -36,7 +38,7 @@ public interface Cache {
 
     Boolean exists(String k) throws RedisException;
 
-    void delete(String k) throws RedisException;
+    Long del(String k) throws RedisException;
 
     void stop();
 

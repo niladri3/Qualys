@@ -76,6 +76,19 @@ public class RedisCache implements Cache {
     }
 
     @Override
+    public Long hset(String k, String field, String value) throws RedisException {
+        try {
+            if (k == null || k.isEmpty() || field == null || field.isEmpty() || value == null)
+                return null;
+
+            return client.hset((KEY_PREFIX + k).trim(), field, value);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
     public Map<String, String> hgetall(String k) throws RedisException {
         try {
             if (k == null || k.isEmpty())
@@ -198,11 +211,11 @@ public class RedisCache implements Cache {
     }
 
     @Override
-    public void delete(String k) throws RedisException {
+    public Long del(String k) throws RedisException {
         if (k == null || k.isEmpty())
-            return;
+            return 0L;
 
-        client.del((KEY_PREFIX + k).trim());
+        return client.del((KEY_PREFIX + k).trim());
     }
 
     @Override
