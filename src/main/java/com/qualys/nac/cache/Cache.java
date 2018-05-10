@@ -7,17 +7,11 @@ import java.util.Map;
 
 public interface Cache<K, V> {
 
-    public String set(String k, String v) throws RedisException;
-
     public Boolean set(K k, V v) throws RedisException;
-
-    public String setex(String k, String v, int seconds) throws RedisException;
 
     public Boolean setex(K k, V v, int seconds) throws RedisException;
 
     public V get(K k) throws RedisException;
-
-    public String get(String k) throws RedisException;
 
     public String hmset(String k, Map<String, String> v) throws RedisException;
 

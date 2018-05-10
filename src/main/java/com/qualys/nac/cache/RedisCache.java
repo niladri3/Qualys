@@ -48,31 +48,6 @@ public class RedisCache implements Cache<Object, Object> {
         }
     }
 
-    @Override
-    public String get(String k) throws RedisException {
-        try {
-            if (k == null || k.isEmpty())
-                return null;
-
-            return client.get((KEY_PREFIX + k));
-
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
-            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
-        }
-    }
-
-    @Override
-    public String set(String k, String v) throws RedisException {
-        try {
-            if (k == null || v == null || k.isEmpty())
-                return null;
-
-            return client.set((KEY_PREFIX + k).trim(), v);
-
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
-            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
-        }
-    }
 
     @Override
     public Boolean set(Object k, Object v) throws RedisException {
@@ -98,18 +73,7 @@ public class RedisCache implements Cache<Object, Object> {
         }
     }
 
-    @Override
-    public String setex(String k, String v, int seconds) throws RedisException {
-        try {
-            if (k == null || v == null)
-                return null;
-
-            return client.setex((KEY_PREFIX + k).trim(), seconds, v);
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
-            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
-        }
-    }
-
+    
     @Override
     public Boolean setex(Object k, Object v, int seconds) throws RedisException {
         try {
