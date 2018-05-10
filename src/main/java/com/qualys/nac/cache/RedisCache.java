@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Slf4j
 public class RedisCache implements Cache {
@@ -107,6 +108,84 @@ public class RedisCache implements Cache {
                 return null;
 
             return client.hmget((KEY_PREFIX + k).trim(), fields);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Long sadd(String k, String... members) throws RedisException {
+        try {
+            if (k == null || k.isEmpty() || members.length <= 0)
+                return null;
+
+            return client.sadd((KEY_PREFIX + k).trim(), members);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Boolean sismember(String k, String member) throws RedisException {
+        try {
+            if (k == null || k.isEmpty() || null == member)
+                return null;
+
+            return client.sismember((KEY_PREFIX + k).trim(), member);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public String srandmember(String k) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.srandmember((KEY_PREFIX + k).trim());
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public String spop(String k) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.spop((KEY_PREFIX + k).trim());
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Long scard(String k) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.scard((KEY_PREFIX + k).trim());
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Set<String> smembers(String k) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.smembers((KEY_PREFIX + k).trim());
 
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);

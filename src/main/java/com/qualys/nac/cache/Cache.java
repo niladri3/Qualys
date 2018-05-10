@@ -4,6 +4,7 @@ import com.qualys.common.exception.RedisException;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public interface Cache {
 
@@ -20,6 +21,18 @@ public interface Cache {
     String hget(String k, String f) throws RedisException;
 
     List<String> hmget(String k, String ... fields) throws RedisException;
+
+    Long sadd(String k, String... members) throws RedisException;
+
+    Set<String> smembers(String k) throws RedisException;
+
+    String spop(String k) throws RedisException;
+
+    Long scard(String k) throws RedisException;
+
+    Boolean sismember(String k, String member) throws RedisException;
+
+    String srandmember(String k) throws RedisException;
 
     Boolean exists(String k) throws RedisException;
 
