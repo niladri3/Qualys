@@ -5,13 +5,12 @@ import com.netflix.dyno.jedis.DynoJedisClient;
 import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.util.SerializationUtils;
 
 import java.util.List;
 import java.util.Map;
 
 @Slf4j
-public class RedisCache implements Cache<Object, Object> {
+public class RedisCache implements Cache {
 
     private static DynoJedisClient client = null;
     private static String KEY_PREFIX;
@@ -22,27 +21,13 @@ public class RedisCache implements Cache<Object, Object> {
     }
 
     @Override
-    public Object get(Object k) throws RedisException {
+    public String get(String k) throws RedisException {
         try {
-            if (k == null)
+            if (k == null || k.isEmpty())
                 return null;
 
-            Long t1 = System.currentTimeMillis();
-            byte[] o = client.get((KEY_PREFIX + k).trim().getBytes());
+            return client.get((KEY_PREFIX + k).trim());
 
-            if(log.isDebugEnabled())
-                log.debug("Redis get time ==> " + (System.currentTimeMillis() - t1));
-
-            if (o == null)
-                return null;
-
-            t1 = System.currentTimeMillis();
-            Object value = SerializationUtils.deserialize(o);
-
-            if(log.isDebugEnabled())
-                log.debug("Time to deserialize data after Redis ==> " + (System.currentTimeMillis() - t1));
-
-            return value;
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
@@ -50,49 +35,27 @@ public class RedisCache implements Cache<Object, Object> {
 
 
     @Override
-    public Boolean set(Object k, Object v) throws RedisException {
+    public String set(String k, String v) throws RedisException {
         try {
-            if (k == null || v == null)
-                return false;
+            if (k == null || v == null || k.isEmpty())
+                return null;
 
-            Long t1 = System.currentTimeMillis();
-            byte[] b = SerializationUtils.serialize(v);
-            Long t2 = System.currentTimeMillis();
+            return client.set((KEY_PREFIX + k).trim(), v);
 
-            if(log.isDebugEnabled())
-                log.debug("Time to Serialize==> " + (t2 - t1));
-
-            client.set((KEY_PREFIX + k).trim().getBytes(), b);
-
-            if(log.isDebugEnabled())
-                log.debug("Redis write time ==> " + (System.currentTimeMillis() - t2));
-
-            return true;
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
 
-    
+
     @Override
-    public Boolean setex(Object k, Object v, int seconds) throws RedisException {
+    public String setex(String k, String v, int seconds) throws RedisException {
         try {
-            if (k == null || v == null)
-                return false;
+            if (k == null || v == null || k.isEmpty())
+                return null;
 
-            Long t1 = System.currentTimeMillis();
-            byte[] b = SerializationUtils.serialize(v);
-            Long t2 = System.currentTimeMillis();
+            return client.setex((KEY_PREFIX + k).trim(), seconds, v);
 
-            if(log.isDebugEnabled())
-                log.debug("Time to Serialize==> " + (t2 - t1));
-
-            client.setex((KEY_PREFIX + k).trim().getBytes(), seconds, b);
-
-            if(log.isDebugEnabled())
-                log.debug("Redis write time==> " + (System.currentTimeMillis() - t2));
-
-            return true;
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
@@ -151,29 +114,27 @@ public class RedisCache implements Cache<Object, Object> {
     }
 
     @Override
-    public Boolean exists(Object k) throws RedisException {
+    public Boolean exists(String k) throws RedisException {
         return client.exists((KEY_PREFIX + k).trim());
     }
 
     @Override
-    public void delete(Object k) throws RedisException {
-        if (k == null)
+    public void delete(String k) throws RedisException {
+        if (k == null || k.isEmpty())
             return;
 
-        Long t = System.currentTimeMillis();
         client.del((KEY_PREFIX + k).trim());
-
-        if(log.isDebugEnabled())
-            log.debug("Redis del time ==> " + (System.currentTimeMillis() - t));
     }
 
     @Override
     public void stop() {
+
         client.stopClient();
     }
 
     @Override
     public String getKeyPrefix() {
+
         return KEY_PREFIX;
     }
 }
