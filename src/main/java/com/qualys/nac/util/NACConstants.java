@@ -20,6 +20,7 @@ public class NACConstants {
     public static String NAC_DHCP_TOPIC_NAME = "nac-dhcp-topic-producer";
     public static String NAC_ALL_TOPIC_NAME = "nac-all-topic-producer";
     public static String NAC_PS_HEALTH_TOPIC_NAME = "nac-passive-scanner-health-topic-producer";
+    public static String NAC_PASSIVE_SCANNER_INIT_TOPIC_NAME = "nac-passive-scanner-init-topic-producer";
 
     // Redis KEY Seperator
     public static final String CACHE_KEY_SEPERATOR = ":";
