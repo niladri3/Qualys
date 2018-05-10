@@ -7,6 +7,9 @@ import com.qualys.common.exception.RedisException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.SerializationUtils;
 
+import java.util.List;
+import java.util.Map;
+
 @Slf4j
 public class RedisCache implements Cache<Object, Object> {
 
@@ -46,7 +49,33 @@ public class RedisCache implements Cache<Object, Object> {
     }
 
     @Override
-    public boolean set(Object k, Object v) throws RedisException {
+    public String get(String k) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.get((KEY_PREFIX + k));
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public String set(String k, String v) throws RedisException {
+        try {
+            if (k == null || v == null || k.isEmpty())
+                return null;
+
+            return client.set((KEY_PREFIX + k).trim(), v);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Boolean set(Object k, Object v) throws RedisException {
         try {
             if (k == null || v == null)
                 return false;
@@ -70,7 +99,19 @@ public class RedisCache implements Cache<Object, Object> {
     }
 
     @Override
-    public boolean setex(Object k, Object v, int seconds) throws RedisException {
+    public String setex(String k, String v, int seconds) throws RedisException {
+        try {
+            if (k == null || v == null)
+                return null;
+
+            return client.setex((KEY_PREFIX + k).trim(), seconds, v);
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Boolean setex(Object k, Object v, int seconds) throws RedisException {
         try {
             if (k == null || v == null)
                 return false;
@@ -94,7 +135,59 @@ public class RedisCache implements Cache<Object, Object> {
     }
 
     @Override
-    public boolean exists(Object k) throws RedisException {
+    public String hmset(String k, Map<String, String> v) throws RedisException {
+        try {
+            if (k == null || v == null || k.isEmpty())
+                return null;
+
+            return client.hmset((KEY_PREFIX + k).trim(), v);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Map<String, String> hgetall(String k) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.hgetAll((KEY_PREFIX + k).trim());
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public String hget(String k, String f) throws RedisException {
+        try {
+            if (k == null || k.isEmpty() || f == null || f.isEmpty())
+                return null;
+
+            return client.hget((KEY_PREFIX + k).trim(), f);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public List<String> hmget(String k, String ... fields) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.hmget((KEY_PREFIX + k).trim(), fields);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Boolean exists(Object k) throws RedisException {
         return client.exists((KEY_PREFIX + k).trim());
     }
 
