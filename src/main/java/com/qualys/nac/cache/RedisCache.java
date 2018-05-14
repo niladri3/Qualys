@@ -229,4 +229,20 @@ public class RedisCache implements Cache {
 
         return KEY_PREFIX;
     }
+
+    @Override
+    public Long expire(String k, int seconds) throws RedisException {
+        if (k == null || k.isEmpty() || seconds < -1)
+            return 0L;
+
+        return client.expire((KEY_PREFIX + k).trim(), seconds);
+    }
+
+    @Override
+    public Long expireAt(String k, Long unixTime) throws RedisException {
+        if (k == null || k.isEmpty() || unixTime <= 0L)
+            return 0L;
+
+        return client.expireAt((KEY_PREFIX + k).trim(), unixTime);
+    }
 }

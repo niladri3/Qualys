@@ -43,4 +43,8 @@ public interface Cache {
     void stop();
 
     String getKeyPrefix();
+
+    Long expire(String k, int seconds) throws RedisException;
+
+    Long expireAt(String k, Long unixTime) throws RedisException;
 }
