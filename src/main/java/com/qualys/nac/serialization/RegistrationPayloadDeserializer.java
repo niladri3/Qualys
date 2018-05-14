@@ -1,14 +1,14 @@
 package com.qualys.nac.serialization;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.qualys.nac.model.management.PassiveScannerRegistrationPayload;
+import com.qualys.nac.model.management.RegistrationPayload;
 import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Deserializer;
 
 import java.util.Map;
 
-public class PassiveScannerRegistrationPayloadDeserializer implements Deserializer<PassiveScannerRegistrationPayload> {
+public class RegistrationPayloadDeserializer implements Deserializer<RegistrationPayload> {
 
     private ObjectMapper jacksonObjectMapper;
 
@@ -18,9 +18,9 @@ public class PassiveScannerRegistrationPayloadDeserializer implements Deserializ
     }
 
     @Override
-    public PassiveScannerRegistrationPayload deserialize(String topic, byte[] payloadBytes) {
+    public RegistrationPayload deserialize(String topic, byte[] payloadBytes) {
         try {
-            return jacksonObjectMapper.readValue(payloadBytes, PassiveScannerRegistrationPayload.class);
+            return jacksonObjectMapper.readValue(payloadBytes, RegistrationPayload.class);
         } catch (Exception ex) {
             throw new SerializationException(topic, ex);
         }

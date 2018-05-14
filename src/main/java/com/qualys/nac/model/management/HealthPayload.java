@@ -1,4 +1,4 @@
-package com.qualys.nac.model.Init;
+package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -9,8 +9,11 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class DiskInfo {
+public class HealthPayload {
+    private String leId;
 
-    private Long total;
-    private Long free;
+    // Not required in health message JSON.
+    private String customerUuid;
+
+    private PassiveScannerHealth health;
 }

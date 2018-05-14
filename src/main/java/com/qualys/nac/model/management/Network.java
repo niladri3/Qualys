@@ -1,4 +1,4 @@
-package com.qualys.nac.model.Init;
+package com.qualys.nac.model.management;
 
 
 import com.fasterxml.jackson.annotation.JsonInclude;

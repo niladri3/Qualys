@@ -1,4 +1,4 @@
-package com.qualys.nac.model.Init;
+package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -9,8 +9,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class PktInterfaces {
+public class NetworkProxy {
 
-    private Integer gige;
-    private Integer tengige;
+    private Boolean isEnabled;//Need to convert to boolean
+    private String server;
+    private Integer port;
 }

@@ -1,5 +1,6 @@
 package com.qualys.nac.model.management;
 
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,11 +10,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class PassiveScannerHealthPayload {
-    private String leId;
+public class CPUInfo {
 
-    // Not required in health message JSON.
-    private String customerUuid;
+    private Integer cores;
+    private String family;
+    private Float frequency;
 
-    private PassiveScannerHealth health;
 }

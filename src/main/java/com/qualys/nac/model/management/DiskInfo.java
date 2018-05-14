@@ -1,5 +1,4 @@
-package com.qualys.nac.model.Init;
-
+package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -10,10 +9,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class CPUInfo {
+public class DiskInfo {
 
-    private Integer cores;
-    private String family;
-    private Float frequency;
-
+    private Long total;
+    private Long free;
 }
