@@ -14,7 +14,7 @@ public class NetworkInterface {
 
     private String linkState;
 
-    private Integer speed;
+    private Long speed;
 
     private String duplex;
 

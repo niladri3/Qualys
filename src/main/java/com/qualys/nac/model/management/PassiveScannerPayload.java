@@ -1,13 +1,7 @@
 package com.qualys.nac.model.management;
 
-import com.qualys.nac.model.management.Device;
-import com.qualys.nac.model.management.Network;
-import com.qualys.nac.model.management.NetworkProxy;
-import com.qualys.nac.model.management.NetworkInterface;
-import com.qualys.nac.model.management.ServiceHealth;
-import com.qualys.nac.model.management.State;
-import info.archinnov.achilles.annotations.Column;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -16,6 +10,7 @@ import java.util.Map;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class PassiveScannerPayload {
     /**
      * Customer UUID of the Passive Scanner.
@@ -75,7 +70,7 @@ public class PassiveScannerPayload {
     /**
      * Total network capacity of the Passive Scanner.
      */
-    private Long totalNetworkCapacity;
+    private Integer totalNetworkCapacity;
 
     /**
      * Network proxy details of the Passive Scanner.
