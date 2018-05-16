@@ -13,8 +13,8 @@ import java.util.Set;
 @Slf4j
 public class RedisCache implements Cache {
 
-    private static DynoJedisClient client = null;
-    private static String KEY_PREFIX;
+    private DynoJedisClient client = null;
+    private String KEY_PREFIX;
 
     public RedisCache(String cachePrefix, DynoJedisClient dynoJedisClient) throws RedisException {
         client = dynoJedisClient;
