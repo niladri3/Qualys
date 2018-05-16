@@ -5,6 +5,8 @@ import com.netflix.dyno.jedis.DynoJedisClient;
 import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;
+import org.springframework.context.annotation.Scope;
 
 import java.util.List;
 import java.util.Map;
@@ -13,8 +15,8 @@ import java.util.Set;
 @Slf4j
 public class RedisCache implements Cache {
 
-    private static DynoJedisClient client = null;
-    private static String KEY_PREFIX;
+    private DynoJedisClient client = null;
+    private String KEY_PREFIX;
 
     public RedisCache(String cachePrefix, DynoJedisClient dynoJedisClient) throws RedisException {
         client = dynoJedisClient;
