@@ -20,12 +20,12 @@ public class PassiveScannerPayload {
     /**
      * Passive Scanner Id.
      */
-    private String leId;
+    private String scannerId;
 
     /**
      * Passive Scanner UUID
      */
-    private String leUuid;
+    private String scannerUuid;
 
     /**
      * Timestamp of the registration of the Passive Scanner.
