@@ -5,8 +5,6 @@ import com.netflix.dyno.jedis.DynoJedisClient;
 import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.config.ConfigurableBeanFactory;
-import org.springframework.context.annotation.Scope;
 
 import java.util.List;
 import java.util.Map;
