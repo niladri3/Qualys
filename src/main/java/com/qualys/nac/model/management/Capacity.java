@@ -1,5 +1,6 @@
 package com.qualys.nac.model.management;
 
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class MemoryInfo {
+public class Capacity {
 
     private Long total;
     private Long free;

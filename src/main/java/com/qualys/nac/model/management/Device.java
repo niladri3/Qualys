@@ -13,12 +13,12 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Device {
 
-    private String type; // ApplianceType Enum should be used.
-    private String id;
+    private String type;
+    private String model;
     private String version;
     private String platform;
     private String profile;
     private CPUInfo cpu;
-    private MemoryInfo memory;
-    private DiskInfo disk;
+    private Capacity memory;
+    private Capacity disk;
 }
