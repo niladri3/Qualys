@@ -1,13 +1,19 @@
 package com.qualys.nac.model.migrate;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class AssetMigrate {
 
-    private String from;
+    private MigrateAttribute from;
 
-    private String to;
+    private MigrateAttribute to;
 
     @Override
     public boolean equals(Object o) {
