@@ -13,8 +13,10 @@ public class Init {
 
     private Long activationCode;
     private Long registered;
-    private Boolean resetDiscoveryCache;//Need to change to boolean
-    private Boolean resetTrafficCache;//need to change to boolean
+    private Boolean resetDiscoveryCache;
+    private Boolean resetTrafficCache;
+    private Integer assetCapacity;
+    private String deploymentMode;
     private Network network;
     private NetworkProxy networkProxy;
     private Device device;

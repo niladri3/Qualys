@@ -16,11 +16,12 @@ import java.util.Set;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Network {
 
+    private String macAddress;
     private String address;
     private String netmask;
-    private String netxtHop;
+    private String nextHop;
     private Set<String> domainServers;
     private Integer mgmtInterfaces;
     private PktInterfaces pktInterfaces;
-    private String macAddress;
+
 }
