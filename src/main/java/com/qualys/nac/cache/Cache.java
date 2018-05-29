@@ -47,4 +47,16 @@ public interface Cache {
     Long expire(String k, int seconds) throws RedisException;
 
     Long expireAt(String k, Long unixTime) throws RedisException;
+
+    Long rpush(String k, String... strings) throws RedisException;
+
+    Long lpush(String k, String... strings) throws RedisException;
+
+    String lpop(String k) throws RedisException;
+
+    List<String> lrange(String k, long start, long end) throws RedisException;
+
+    Long lrem(String k, long count, String value) throws RedisException;
+
+    Long llen(String k ) throws RedisException;
 }

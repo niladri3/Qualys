@@ -245,4 +245,82 @@ public class RedisCache implements Cache {
 
         return client.expireAt((KEY_PREFIX + k).trim(), unixTime);
     }
+
+    @Override
+    public Long rpush(String k, String... strings) {
+        try {
+            if (k == null || k.isEmpty() || strings.length <= 0)
+                return null;
+
+            return client.rpush((KEY_PREFIX + k).trim(), strings);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Long lpush(String k, String... strings) {
+        try {
+            if (k == null || k.isEmpty() || strings.length <= 0)
+                return null;
+
+            return client.lpush((KEY_PREFIX + k).trim(), strings);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public String lpop(String k) {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.lpop((KEY_PREFIX + k).trim());
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public List<String> lrange(String k, long start, long end) {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.lrange((KEY_PREFIX + k).trim(), start, end);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Long lrem(String k, long count, String value) {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.lrem((KEY_PREFIX + k).trim(), count, value);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Long llen(String k) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.llen((KEY_PREFIX + k).trim());
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
 }
