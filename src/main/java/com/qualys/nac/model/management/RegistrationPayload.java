@@ -1,14 +1,13 @@
 package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.EventType;
 import lombok.Data;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class RegistrationPayload {
 
-    private EventType eventType;
+    private String source;
 
     // Customer UUID associated with the scanner.
     private String customerUuid;
