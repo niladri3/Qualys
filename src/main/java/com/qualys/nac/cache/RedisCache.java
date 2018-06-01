@@ -206,6 +206,20 @@ public class RedisCache implements Cache {
     }
 
     @Override
+    public Long srem(String k, String... members) throws RedisException {
+        try {
+            if (k == null || k.isEmpty()) {
+                return null;
+            }
+
+            return client.srem((KEY_PREFIX + k).trim(), members);
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.getInstance("4005", "RedisException occurred while " +
+                    "removing the members from set."), e);
+        }
+    }
+
+    @Override
     public Boolean exists(String k) throws RedisException {
         return client.exists((KEY_PREFIX + k).trim());
     }
