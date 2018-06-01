@@ -28,6 +28,8 @@ public interface Cache {
 
     Set<String> smembers(String k) throws RedisException;
 
+    Long srem(String k, String... members) throws RedisException;
+
     String spop(String k) throws RedisException;
 
     Long scard(String k) throws RedisException;
