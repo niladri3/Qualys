@@ -1,14 +1,15 @@
 package com.qualys.nac.serialization;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.qualys.nac.model.internal.Command;
+import com.qualys.nac.model.Command.CommandPayload;
 import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Deserializer;
+import org.apache.kafka.common.serialization.Serializer;
 
 import java.util.Map;
 
-public class CommandDeserializer implements Deserializer<Command> {
+public class CommandPayloadDeserializer implements Deserializer<CommandPayload> {
 
     private ObjectMapper jacksonObjectMapper;
 
@@ -18,9 +19,9 @@ public class CommandDeserializer implements Deserializer<Command> {
     }
 
     @Override
-    public Command deserialize(String topic, byte[] payloadBytes) {
+    public CommandPayload deserialize(String topic, byte[] payloadBytes) {
         try {
-            return jacksonObjectMapper.readValue(payloadBytes, Command.class);
+            return jacksonObjectMapper.readValue(payloadBytes, CommandPayload.class);
         } catch (Exception ex) {
             throw new SerializationException(topic, ex);
         }
