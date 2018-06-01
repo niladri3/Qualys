@@ -6,6 +6,9 @@ import lombok.Data;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class RegistrationPayload {
+
+    private String source;
+
     // Customer UUID associated with the scanner.
     private String customerUuid;
 
