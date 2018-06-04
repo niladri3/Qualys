@@ -20,6 +20,7 @@ public class NACCommonErrorCode extends ErrorCode{
     public static NACCommonErrorCode TRAFFIC_FLOWS_CANNOT_BE_NULL = new NACCommonErrorCode("1105", "Invalid input - TrafficFlows cannot be null or empty.");
     public static NACCommonErrorCode ASSET_MERGES_CANNOT_BE_NULL = new NACCommonErrorCode("1106", "Invalid input - AssetMerges cannot be null or empty.");
     public static NACCommonErrorCode ASSET_MERGE_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1107", "Invalid input - Asset Merge Payload cannot be null or empty.");
+    public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("1108", "Invalid input - Ack Message cannot be null or empty.");
 
 
     /*************************************************************************
