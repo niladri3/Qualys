@@ -99,6 +99,12 @@
         </dependency>
 
         <dependency>
+            <groupId>net.logstash.logback</groupId>
+            <artifactId>logstash-logback-encoder</artifactId>
+            <version>4.11</version>
+        </dependency>
+
+        <dependency>
             <groupId>com.qualys.platform</groupId>
             <artifactId>libraries-kafka</artifactId>
             <version>${libraries-kafka.version}</version>
