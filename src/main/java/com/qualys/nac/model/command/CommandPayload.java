@@ -1,4 +1,4 @@
-package com.qualys.nac.model.Command;
+package com.qualys.nac.model.command;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.util.SpringContextUtil;

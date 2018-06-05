@@ -1,11 +1,10 @@
 package com.qualys.nac.serialization;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.qualys.nac.model.Command.CommandPayload;
+import com.qualys.nac.model.command.CommandPayload;
 import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Deserializer;
-import org.apache.kafka.common.serialization.Serializer;
 
 import java.util.Map;
 
