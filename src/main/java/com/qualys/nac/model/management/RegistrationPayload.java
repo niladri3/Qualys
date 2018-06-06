@@ -1,9 +1,15 @@
 package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class RegistrationPayload {
 
@@ -12,54 +18,24 @@ public class RegistrationPayload {
     // Customer UUID associated with the scanner.
     private String customerUuid;
 
-    // Registration timestamp in Epoch millisec.
-    private Long timestamp;
+    private String applianceId;
 
-    private String location;
+    private String applianceType;
 
-    /************************************************************
-     *  Below variables are with respect to qweb29.INTERANET_SCANNER table.
-     ************************************************************/
-    //@JsonProperty("scanner_id")
-    // leId.
-    private String scannerId;
+    private String applianceUuid;
 
-    // ENABLED/PENDING mapped to -> com.qualys.nac.model.PSApplianceEntity#isEnabled (Enable scanning right after registration/configuration?)
-    private String status;
+    // Details of the Passive Scanner.
+    private Record record;
 
-    // Hostname of the Scanner.
-    private String hostname;
+    private Capabilities capabilities;
 
-    // ipV4Address of the scanner.
-    private String ipAddress;
+    private List<IPV4Network> ipv4Network;
 
-    // Name of the Scanner.
-    private String friendlyName;
+    private List<IPV6Network> ipv6Network;
 
-    // Is WLAN enabled on Scanner.
-    private Integer wlanEnabled;
+    private List<Route> routes;
 
-    // Is proxy enabled on Scanner
-    private Integer proxyEnabled;
+    private List<VLan> vlans;
 
-    // Serial Number of the Scanner.
-    private Long serialNumber;
-
-    // Model name of the scanner
-    private String model;
-
-    // PersonalizationCode of the Scanner.
-    private Long activationCode;
-
-    // Virtualization Platform of the Scanner - only applicable for Virtual Scanner.
-    private String scannerPlatform;
-
-    // Platform provider of the scanner
-    private String platformProvider;
-
-    // Type of Appliance
-    private Integer applianceType;
-
-    // UUID of the scanner
-    private String uuid;
+    private ExtendedPlatform extendedPlatform;
 }
