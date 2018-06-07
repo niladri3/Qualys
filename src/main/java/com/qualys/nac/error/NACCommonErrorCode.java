@@ -42,4 +42,8 @@ public class NACCommonErrorCode extends ErrorCode{
             "No Scanner ID provided in asset-discovery payload, can't publish to Kafka.");
     public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("1204",
             "No Scanner ID provided in traffic payload, can't publish to Kafka.");
+    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("1205",
+            "No Customer ID provided in asset-discovery payload, can't publish to Kafka.");
+    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("1206",
+            "No Customer ID provided in traffic payload, can't publish to Kafka.");
 }
