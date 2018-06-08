@@ -26,16 +26,4 @@ public class RegistrationPayload {
 
     // Details of the Passive Scanner.
     private Record record;
-
-    private Capabilities capabilities;
-
-    private List<IPV4Network> ipv4Network;
-
-    private List<IPV6Network> ipv6Network;
-
-    private List<Route> routes;
-
-    private List<VLan> vlans;
-
-    private ExtendedPlatform extendedPlatform;
 }
