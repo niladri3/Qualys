@@ -13,7 +13,7 @@ public class Event {
 
     private Float version;
     private Long timestamp;
-    private Long id;
+    private String id;
     private Severity severity;
     private Long type;
     private String name;
@@ -24,5 +24,5 @@ public class Event {
     private Boolean isSecurity;
     private Boolean isAudit;
     private Boolean isConfig;
-    private com.qualys.nac.model.management.Data Data;
+    private EventData EventData;
 }
