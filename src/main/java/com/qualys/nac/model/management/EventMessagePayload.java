@@ -6,7 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.List;
-import java.util.Set;
 
 @Data
 @NoArgsConstructor
@@ -18,5 +17,5 @@ public class EventMessagePayload {
     // Not supposed to be included in request body of PassiveScanner event message payload.
     private String customerUuid;
 
-    private List<PassiveScannerEvent> psEvents;
+    private List<Event> events;
 }

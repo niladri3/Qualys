@@ -9,12 +9,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class PassiveScannerEvent {
-    private Long id;
-    private Long timestamp;
-    private Severity severity;
-    private String module;
+public class InterfaceData {
+
+    private String ifName;
+    private String ifState;
     private String message;
-    private PassiveScannerEventType type;
-    private String data;
 }
