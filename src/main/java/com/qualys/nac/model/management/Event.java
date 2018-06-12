@@ -18,11 +18,11 @@ public class Event {
     private Long type;
     private String name;
     private String module;
-    private Long belongs;
+    private String ifName;
     private Boolean isStanding;
     private Boolean isClear;
     private Boolean isSecurity;
     private Boolean isAudit;
     private Boolean isConfig;
-    private InterfaceData data;
+    private com.qualys.nac.model.management.Data Data;
 }
