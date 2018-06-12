@@ -6,6 +6,5 @@ public enum Severity {
     MINOR,
     WARNING,
     INFO,
-    DEBUG,
-    NONE
+    DEBUG
 }
