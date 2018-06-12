@@ -20,6 +20,8 @@ public class NACCommonErrorCode extends ErrorCode{
     public static NACCommonErrorCode TRAFFIC_FLOWS_CANNOT_BE_NULL = new NACCommonErrorCode("1105", "Invalid input - TrafficFlows cannot be null or empty.");
     public static NACCommonErrorCode ASSET_MERGES_CANNOT_BE_NULL = new NACCommonErrorCode("1106", "Invalid input - AssetMerges cannot be null or empty.");
     public static NACCommonErrorCode ASSET_MERGE_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1107", "Invalid input - Asset Merge Payload cannot be null or empty.");
+    public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("1108", "Invalid input - Ack Message cannot be null or empty.");
+    public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1109", "Invalid input - Payload cannot be null or empty.");
 
 
     /*************************************************************************
@@ -41,4 +43,8 @@ public class NACCommonErrorCode extends ErrorCode{
             "No Scanner ID provided in asset-discovery payload, can't publish to Kafka.");
     public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("1204",
             "No Scanner ID provided in traffic payload, can't publish to Kafka.");
+    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("1205",
+            "No Customer ID provided in asset-discovery payload, can't publish to Kafka.");
+    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("1206",
+            "No Customer ID provided in traffic payload, can't publish to Kafka.");
 }
