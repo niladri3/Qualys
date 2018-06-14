@@ -17,5 +17,7 @@ import java.util.List;
 public class AssetMigratePayload {
     private String customerUuid;
 
+    private Long timestamp;
+
     private List<AssetMigrate> assetMigrates;
 }

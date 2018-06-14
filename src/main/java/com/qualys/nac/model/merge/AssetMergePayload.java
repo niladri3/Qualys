@@ -17,5 +17,7 @@ public class AssetMergePayload {
 
     private String customerUuid;
 
+    private Long timestamp;
+
     private List<AssetMerge> assetMerges;
 }
