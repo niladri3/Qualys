@@ -5,14 +5,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Map;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Event {
 
-    private Float version;
-    private Long timestamp;
+    private Float ver;
+    private Long timeStamp;
     private String id;
     private Severity severity;
     private Long type;
@@ -24,5 +26,5 @@ public class Event {
     private Boolean isSecurity;
     private Boolean isAudit;
     private Boolean isConfig;
-    private EventData EventData;
+    private Map<String,String> Data;
 }

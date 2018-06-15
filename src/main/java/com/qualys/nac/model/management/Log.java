@@ -9,8 +9,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class PassiveScannerLog {
-    private Long id;
+public class Log {
+    private String id;
     private Long timestamp;
     private Severity severity;
     private String module;
