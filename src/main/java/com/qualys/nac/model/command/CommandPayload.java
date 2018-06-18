@@ -12,8 +12,6 @@ public class CommandPayload {
 
     private UUID id;
 
-    private String customerUuid;
-
     private String leId;
 
     private Command command;
