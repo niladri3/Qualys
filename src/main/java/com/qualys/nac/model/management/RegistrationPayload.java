@@ -24,4 +24,6 @@ public class RegistrationPayload {
 
     // Details of the Passive Scanner.
     private Record record;
+
+    private ExtendedPlatform extendedPlatform;
 }
