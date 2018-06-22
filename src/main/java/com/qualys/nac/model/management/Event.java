@@ -14,7 +14,7 @@ import java.util.Map;
 public class Event {
 
     private Float ver;
-    private Long timeStamp;
+    private Long timestamp;
     private String id;
     private Severity severity;
     private Long type;
@@ -26,5 +26,5 @@ public class Event {
     private Boolean isSecurity;
     private Boolean isAudit;
     private Boolean isConfig;
-    private Map<String,String> Data;
+    private Map<String,String> data;
 }
