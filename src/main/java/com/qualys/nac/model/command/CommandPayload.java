@@ -1,4 +1,4 @@
-package com.qualys.nac.model.command;
+package com.qualys.nac.model.Command;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.util.SpringContextUtil;
@@ -14,7 +14,11 @@ public class CommandPayload {
 
     private String leId;
 
+    private String customerUuid;
+
     private Command command;
+
+    private String status;
 
     private Long timestamp;
 

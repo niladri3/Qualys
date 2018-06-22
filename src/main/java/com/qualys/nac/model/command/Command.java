@@ -1,4 +1,4 @@
-package com.qualys.nac.model.command;
+package com.qualys.nac.model.Command;
 
 public enum Command {
     ENABLE,
