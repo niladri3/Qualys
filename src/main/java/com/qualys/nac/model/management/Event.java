@@ -26,7 +26,6 @@ public class Event {
     private Boolean isSecurity;
     private Boolean isAudit;
     private Boolean isConfig;
-    //As per the contact user field is not there but in-case if it is required
     private String user;
     private Map<String,String> data;
 }
