@@ -22,7 +22,7 @@ public class CommandPayloadDeserializer implements Deserializer<CommandPayload> 
         try {
             return jacksonObjectMapper.readValue(payloadBytes, CommandPayload.class);
         } catch (Exception ex) {
-            throw new SerializationException(topic, ex);
+            return null;
         }
     }
 

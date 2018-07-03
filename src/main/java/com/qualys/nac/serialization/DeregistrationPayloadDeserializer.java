@@ -22,7 +22,7 @@ public class DeregistrationPayloadDeserializer implements Deserializer<Deregistr
         try {
             return objectMapper.readValue(payloadBytes, DeregistrationPayload.class);
         } catch (Exception ex) {
-            throw new SerializationException(topic, ex);
+            return null;
         }
     }
 

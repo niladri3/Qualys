@@ -33,6 +33,7 @@ public class NACCommonErrorCode extends ErrorCode{
     public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_MAP = new NACCommonErrorCode("1003", "Unable to convert to map");
     public static NACCommonErrorCode UNABLE_TO_PARSE_JSON_FILE = new NACCommonErrorCode("1004", "Unable to parse the json file");
     public static NACCommonErrorCode UNABLE_TO_PARSE_JSON = new NACCommonErrorCode("1005", "Unable to parse the json");
+    public static NACCommonErrorCode UNABLE_TO_DESERIALIZE_MESSAGE = new NACCommonErrorCode("1006", "Unable to deserialize the message");
 
     /*************************************************************************
      * Service Exceptions starts here [1201-1300]
