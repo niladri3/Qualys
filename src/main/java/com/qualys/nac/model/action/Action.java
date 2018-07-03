@@ -4,5 +4,6 @@ public enum Action {
     ENABLE,
     DISABLE,
     RESET,
-    REBOOT
+    REBOOT,
+    SHUTDOWN
 }
