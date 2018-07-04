@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Init {
 
-    private Long activationCode;
+    private String activationCode;
     private Long registered;
     private Boolean resetDiscoveryCache;
     private Boolean resetTrafficCache;
