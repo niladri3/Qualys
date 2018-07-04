@@ -16,7 +16,7 @@
 
 package com.qualys.nac.model.management;
 
-import com.qualys.nac.model.Job.AckStatus;
+import com.qualys.nac.model.job.AckStatus;
 import lombok.Data;
 import lombok.NonNull;
 
