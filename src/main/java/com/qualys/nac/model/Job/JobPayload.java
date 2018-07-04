@@ -1,9 +1,10 @@
 package com.qualys.nac.model.Job;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.model.Type;
 import com.qualys.nac.util.SpringContextUtil;
-import lombok.*;
+import lombok.Data;
 
 import java.util.UUID;
 
