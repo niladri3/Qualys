@@ -1,4 +1,4 @@
-package com.qualys.nac.model.action;
+package com.qualys.nac.model.Job;
 
 public enum Action {
     ENABLE,

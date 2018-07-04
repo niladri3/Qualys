@@ -1,4 +1,4 @@
-package com.qualys.nac.model.action;
+package com.qualys.nac.model.Job;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.model.Type;
