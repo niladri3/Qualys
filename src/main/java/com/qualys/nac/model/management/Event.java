@@ -26,5 +26,6 @@ public class Event {
     private Boolean isSecurity;
     private Boolean isAudit;
     private Boolean isConfig;
+    private String user;
     private Map<String,String> data;
 }

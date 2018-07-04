@@ -22,7 +22,7 @@ public class RegistrationPayloadDeserializer implements Deserializer<Registratio
         try {
             return jacksonObjectMapper.readValue(payloadBytes, RegistrationPayload.class);
         } catch (Exception ex) {
-            throw new SerializationException(topic, ex);
+            return null;
         }
     }
 
