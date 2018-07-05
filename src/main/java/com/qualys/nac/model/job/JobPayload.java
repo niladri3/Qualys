@@ -1,22 +1,30 @@
-package com.qualys.nac.model.command;
+package com.qualys.nac.model.job;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.qualys.nac.model.Type;
 import com.qualys.nac.util.SpringContextUtil;
-import lombok.*;
+import lombok.Data;
 
 import java.util.UUID;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class CommandPayload {
+public class JobPayload {
 
     private UUID id;
 
     private String leId;
 
-    private Command command;
+    private String customerUuid;
 
     private Long timestamp;
+
+    private Action action;
+
+    private Type type;
+
+    private String message;
 
     @Override
     public String toString(){
