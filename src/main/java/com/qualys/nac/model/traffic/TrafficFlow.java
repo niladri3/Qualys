@@ -12,8 +12,6 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class TrafficFlow {
 
-    private EventType eventType;
-
     private String clientId;
 
     private String serverId;
