@@ -6,7 +6,6 @@ import com.qualys.common.logging.service.LoggingService;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.nac.model.management.RegistrationPayload;
 import com.qualys.nac.util.SpringContextUtil;
-import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Deserializer;
 
 import java.util.Map;
