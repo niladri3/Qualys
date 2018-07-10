@@ -33,7 +33,7 @@ public class ClientAckMessage {
     private String customerUuid;
 
     @NonNull
-    private AckStatus status;
+    private JobStatus status;
 
     private String message;
 
