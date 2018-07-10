@@ -11,8 +11,11 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Init {
 
-    private Long activationCode;
-    private Long registered;
+    /**
+     * activationCode won't be provided in payload reported by Passive Scanner, instead it's set using
+     * the value provided in ACTIVATION-CODE header to API.
+     */
+    private String activationCode;
     private Boolean resetDiscoveryCache;
     private Boolean resetTrafficCache;
     private Integer assetCapacity;

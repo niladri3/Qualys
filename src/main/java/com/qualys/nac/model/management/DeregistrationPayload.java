@@ -14,4 +14,5 @@ public class DeregistrationPayload {
     private String scannerId;
     private Long timestamp;
     private EventType eventType;
+    private String activationCode;
 }
