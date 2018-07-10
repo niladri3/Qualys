@@ -1,4 +1,4 @@
-package com.qualys.nac.model.job;
+package com.qualys.nac.model.management;
 
 public enum AckStatus {
     UNPROCESSED,
