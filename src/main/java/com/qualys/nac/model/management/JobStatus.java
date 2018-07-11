@@ -1,6 +1,6 @@
-package com.qualys.nac.model.job;
+package com.qualys.nac.model.management;
 
-public enum AckStatus {
+public enum JobStatus {
     UNPROCESSED,
     RECEIVED,
     SUBMITTED,

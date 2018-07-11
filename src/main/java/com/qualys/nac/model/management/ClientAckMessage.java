@@ -16,7 +16,6 @@
 
 package com.qualys.nac.model.management;
 
-import com.qualys.nac.model.job.AckStatus;
 import lombok.Data;
 import lombok.NonNull;
 
@@ -29,13 +28,13 @@ public class ClientAckMessage {
     private UUID id;
 
     @NonNull
-	private Long timestamp;
+    private Long timestamp;
 
     private String customerUuid;
 
     @NonNull
-    private AckStatus status;
+    private JobStatus status;
 
-	private String message;
+    private String message;
 
 }
