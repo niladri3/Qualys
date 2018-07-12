@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ScannerStatePayload {
-    private String leId;
+    private String customerUuid;
+    private String activationCode;
     private State state;
 }

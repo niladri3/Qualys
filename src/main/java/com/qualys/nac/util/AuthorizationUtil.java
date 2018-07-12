@@ -7,15 +7,20 @@ import com.qualys.nac.model.management.State;
  * Util class to compare the state and URI and return the true or false to state whether to allow or disallow the
  * request, respectively.
  */
-public class RequestFilterUtil {
+public class AuthorizationUtil {
 
-    public static boolean isRequestAllowed(String messageType, State scannerState) {
-        if (null == messageType || messageType.isEmpty()) {
+    /**
+     * @param messageType  {@link MessageType} for the type of message received from Passive Scanner.
+     * @param scannerState State of the Passive Scanner.
+     * @return True: If the request is authorized based on th emessage
+     */
+    public static boolean isRequestAuthorized(MessageType messageType, State scannerState) {
+        if (null == messageType) {
             return false;
         }
 
         // MessageType.INIT is always allowed
-        if ((messageType.equals(MessageType.INIT)) || (messageType.equals(MessageType.VERSION)) || (messageType.equals(MessageType.POLL))) {
+        if ((messageType.equals(MessageType.INIT)) || (messageType.equals(MessageType.VERSION))) {
             return true;
         }
 

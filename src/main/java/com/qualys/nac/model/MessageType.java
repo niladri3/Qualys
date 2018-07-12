@@ -1,13 +1,41 @@
 package com.qualys.nac.model;
 
-public class MessageType {
-    public static final String DISCOVERY = "/discovery";
-    public static final String MERGE = "/merge";
-    public static final String TRAFFIC = "/traffic";
-    public static final String INIT = "/init";
-    public static final String HEALTH = "/scannerhealth";
-    public static final String EVENT = "/events";
-    public static final String LOG = "/logs";
-    public static final String VERSION = "/version";
-    public static final String POLL = "/poll";
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+public enum MessageType {
+    DISCOVERY("/discovery"),
+    MERGE("/merge"),
+    TRAFFIC("/traffic"),
+    INIT("/init"),
+    HEALTH("/scannerhealth"),
+    EVENT("/events"),
+    LOG("/logs"),
+    VERSION("/version"),
+    POLL("/poll");
+
+    private String servletPath;
+
+    private static class MessageTypeMap {
+        private static Map<String, MessageType> servletPathMessageTypeMap = new ConcurrentHashMap<>();
+    }
+
+    MessageType(String servletPath) {
+        this.servletPath = servletPath;
+        MessageTypeMap.servletPathMessageTypeMap.put(servletPath, this);
+    }
+
+    public String getServletPath() {
+        return this.servletPath;
+    }
+
+    /**
+     * Get the {@link MessageType} using it's servletPath.
+     *
+     * @param servletPath Servlet Path for which the {@link MessageType} is to be searched.
+     * @return MessageType for the given servletPath if found else null.
+     */
+    public static MessageType getMessageTypeByServletPath(String servletPath) {
+        return MessageTypeMap.servletPathMessageTypeMap.get(servletPath);
+    }
 }
