@@ -15,7 +15,7 @@ public class RequestFilterUtil {
         }
 
         // MessageType.INIT is always allowed
-        if ((messageType.equals(MessageType.INIT)) || (messageType.equals(MessageType.VERSION))) {
+        if ((messageType.equals(MessageType.INIT)) || (messageType.equals(MessageType.VERSION)) || (messageType.equals(MessageType.POLL))) {
             return true;
         }
 
@@ -33,7 +33,7 @@ public class RequestFilterUtil {
             return false;
         }
 
-        if(scannerState.equals(State.CONNECTED)) {
+        if (scannerState.equals(State.CONNECTED)) {
             return true;
         }
 
