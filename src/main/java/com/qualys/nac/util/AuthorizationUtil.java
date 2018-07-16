@@ -12,7 +12,7 @@ public class AuthorizationUtil {
     /**
      * @param messageType  {@link MessageType} for the type of message received from Passive Scanner.
      * @param scannerState State of the Passive Scanner.
-     * @return True: If the request is authorized based on th emessage
+     * @return true: If the request is authorized , false otherwise.
      */
     public static boolean isRequestAuthorized(MessageType messageType, State scannerState) {
         if (null == messageType) {
