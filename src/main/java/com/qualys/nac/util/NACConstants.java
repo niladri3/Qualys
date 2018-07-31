@@ -14,6 +14,6 @@ public class NACConstants {
 
     // Redis KEY Seperator
     public static final String CACHE_KEY_SEPERATOR = ":";
-
+    public static final String API_VERSION1_HEADER_VALUE = "application/vnd.qualys.nac.api-v1+json";
 
 }
