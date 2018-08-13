@@ -1,10 +1,7 @@
 package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Data
 @NoArgsConstructor
@@ -21,4 +18,5 @@ public class Device {
     private CPUInfo cpu;
     private Capacity memory;
     private Capacity disk;
+    private CurrentState state;
 }
