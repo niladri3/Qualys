@@ -1,6 +1,6 @@
 package com.qualys.nac.model.management;
 
-public enum  CurrentState {
+public enum ScannerState {
     DISABLE,
     ENABLE
 }
