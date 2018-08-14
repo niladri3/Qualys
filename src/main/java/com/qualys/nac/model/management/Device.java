@@ -18,5 +18,5 @@ public class Device {
     private CPUInfo cpu;
     private Capacity memory;
     private Capacity disk;
-    private CurrentState state;
+    private ScannerState state;
 }
