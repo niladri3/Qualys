@@ -11,8 +11,8 @@
     <url>http://maven.apache.org</url>
 
     <properties>
-        <application.version>0.9.0</application.version>
-        <release.number>RELEASE</release.number>
+        <application.version>1.0.0</application.version>
+        <release.number>ALPHA</release.number>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
