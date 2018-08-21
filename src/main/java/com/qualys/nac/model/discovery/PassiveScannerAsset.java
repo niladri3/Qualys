@@ -36,6 +36,10 @@ public class PassiveScannerAsset {
 
     private Set<OperatingSystem> operatingSystems;
 
+    private OperatingSystem operatingSystem;
+
+    private String deviceHardware;
+
     private Map<String, AssetAttribute> httpUserAgents;
 
     private Map<String, AssetAttribute> httpServerAgents;
