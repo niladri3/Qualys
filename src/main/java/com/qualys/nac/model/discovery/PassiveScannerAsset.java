@@ -1,9 +1,6 @@
 package com.qualys.nac.model.discovery;
 
 import com.qualys.nac.model.EventType;
-import com.qualys.nac.model.discovery.AssetAttribute;
-import com.qualys.nac.model.discovery.NetworkInterface;
-import com.qualys.nac.model.discovery.OperatingSystem;
 import lombok.*;
 
 import java.util.Map;
@@ -36,7 +33,7 @@ public class PassiveScannerAsset {
 
     private Set<OperatingSystem> operatingSystems;
 
-    private OperatingSystem operatingSystem;
+    private OperatingSystem finalOperatingSystem;
 
     private String deviceHardware;
 
