@@ -21,10 +21,6 @@ public class AssetDiscovery {
 
     private String assetUuid;
 
-    private Set<String> leIds;
-
-    private Set<String> leAssetIds;
-
     //TCP IP fingerprints
 
     private Map<String, AssetAttribute> ipTcpUdpSignatures;
