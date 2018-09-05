@@ -18,8 +18,8 @@ public class NACConstants {
 
     // User Agent Parser constants
     public static final String PARSER_RESPONSE_SEPARATOR = " ";
-    public static final String DEFAULT_OS_FAMILY = "Default";
-    public static final String DEFAULT_DEVICE_NAME = "Default";
+    public static final String DEFAULT_OS_FAMILY = "Other";
+    public static final String DEFAULT_DEVICE_NAME = "Other";
     public static final Double DEFAULT_OPERATING_SYSTEM_SCORE = 89D;
 
 }
