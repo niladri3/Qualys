@@ -48,4 +48,5 @@ public class NACCommonErrorCode extends ErrorCode{
             "No Customer ID provided in asset-discovery payload, can't publish to Kafka.");
     public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("1206",
             "No Customer ID provided in traffic payload, can't publish to Kafka.");
+    public static NACCommonErrorCode UNABLE_TO_READ_WRITE_FROM_REDIS = new NACCommonErrorCode("1207", "Unable to read/write from redis");
 }
