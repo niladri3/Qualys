@@ -4,7 +4,6 @@ import com.qualys.nac.model.EventType;
 import lombok.Data;
 
 import java.util.Map;
-import java.util.Set;
 
 @Data
 public class AssetDiscovery {
@@ -18,8 +17,6 @@ public class AssetDiscovery {
     private String macAddress;
 
     private String hostname;
-
-    private String assetUuid;
 
     //TCP IP fingerprints
 
@@ -60,7 +57,6 @@ public class AssetDiscovery {
     private Long discovered;
 
     private Long lastSeen;
-
 
     @Override
     public boolean equals(Object o) {

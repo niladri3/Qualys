@@ -1,6 +1,7 @@
 package com.qualys.nac.model.merge;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.discovery.AssetDiscovery;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

@@ -48,6 +48,4 @@ public class PassiveScannerAsset {
 
     private Map<String, AssetAttribute> users;
 
-    private Boolean isManaged;
-
 }
