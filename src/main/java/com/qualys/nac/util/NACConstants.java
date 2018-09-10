@@ -20,6 +20,7 @@ public class NACConstants {
     public static final String PARSER_RESPONSE_SEPARATOR = " ";
     public static final String DEFAULT_OS_FAMILY = "Other";
     public static final String DEFAULT_DEVICE_NAME = "Other";
-    public static final Double DEFAULT_OPERATING_SYSTEM_SCORE = 89D;
+    public static final Double DEFAULT_OPERATING_SYSTEM_SCORE = 90D;
+    public static final Double DEFAULT_DEVICE_SCORE = 90D;
 
 }
