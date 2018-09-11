@@ -17,5 +17,7 @@ public class LogMessagePayload {
     // Not supposed to be included in request body of PassiveScanner event message payload.
     private String customerUuid;
 
+    private Long timestamp;
+
     private List<Log> Logs;
 }
