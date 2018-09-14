@@ -36,6 +36,8 @@ public class Asset {
 
     private Set<OperatingSystem> operatingSystems;
 
+    private OperatingSystem operatingSystem;
+
     private Map<String, NetworkInterface> networkInterfaces;
 
     private Long firstSeen;
@@ -43,5 +45,7 @@ public class Asset {
     private Long lastSeen;
 
     private Map<String, AssetAttribute> users;
+
+    private Boolean isManaged;
 
 }
