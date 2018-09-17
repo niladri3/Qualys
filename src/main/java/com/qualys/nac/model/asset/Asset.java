@@ -2,6 +2,7 @@ package com.qualys.nac.model.asset;
 
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.discovery.AssetAttribute;
+import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.NetworkInterface;
 import com.qualys.nac.model.discovery.OperatingSystem;
 import lombok.*;
@@ -34,9 +35,13 @@ public class Asset {
 
     private String netbiosName;
 
-    private Set<OperatingSystem> operatingSystems;
+    private Set<OperatingSystem> probableOperatingSystems;
 
     private OperatingSystem operatingSystem;
+
+    private Device device;
+
+    private Set<Device> probableDevices;
 
     private Map<String, NetworkInterface> networkInterfaces;
 

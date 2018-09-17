@@ -31,17 +31,13 @@ public class PassiveScannerAsset {
 
     private String netbiosName;
 
-    private Set<OperatingSystem> operatingSystems;
+    private Set<OperatingSystem> probableOperatingSystems;
 
-    private OperatingSystem finalOperatingSystem;
+    private OperatingSystem operatingSystem;
 
-    private Device finalDevice;
+    private Device device;
 
-    private Set<Device> devices;
-    
-    private Map<String, AssetAttribute> httpUserAgents;
-
-    private Map<String, AssetAttribute> httpServerAgents;
+    private Set<Device> probableDevices;
 
     private Map<String, NetworkInterface> networkInterfaces;
 

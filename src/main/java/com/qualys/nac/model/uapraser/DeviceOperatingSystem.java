@@ -27,20 +27,20 @@ public class DeviceOperatingSystem {
     /**
      * Operating System name and its corresponding attributes from User Agent string
      */
-    private Set<OperatingSystem> operatingSystems;
+    private Set<OperatingSystem> probableOperatingSystems;
 
     /**
      * Device name and its corresponding attributes from User Agent string.
      */
-    private Set<Device> devices;
+    private Set<Device> probableDevices;
 
     /**
      * Final Operating System chosen from the parsing of HTTP User Agent strings.
      */
-    private OperatingSystem finalOperatingSystem;
+    private OperatingSystem operatingSystem;
 
     /**
      * Final Device chosen from the parsing of HTTP User Agent Strings.
      */
-    private Device finalDevice;
+    private Device device;
 }
