@@ -8,6 +8,9 @@ import org.codehaus.jackson.map.ObjectMapper;
 import java.io.IOException;
 import java.util.Map;
 
+/**
+ * Used as an input for "nac-ua-parser-service" for parsing the given HTTP User agent strings.
+ */
 @Data
 @ToString
 public class UserAgentAttribute {

@@ -10,6 +10,9 @@ import lombok.ToString;
 
 import java.util.Set;
 
+/**
+ * Output of "nac-ua-parser-service" after parsing the given HTTP User agent strings.
+ */
 @Data
 @ToString
 @AllArgsConstructor

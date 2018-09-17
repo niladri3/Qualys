@@ -16,7 +16,7 @@ public class NACConstants {
     public static final String CACHE_KEY_SEPERATOR = ":";
     public static final String API_VERSION1_HEADER_VALUE = "application/vnd.qualys.nac.api-v1+json";
 
-    // User Agent Parser constants
+    // User Agent Parser Service constants
     public static final String PARSER_RESPONSE_SEPARATOR = " ";
     public static final String DEFAULT_OS_FAMILY = "Other";
     public static final String DEFAULT_DEVICE_NAME = "Other";
