@@ -3,10 +3,7 @@ package com.qualys.nac.model.asset;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import lombok.*;
 
 import java.util.Set;
 
@@ -14,6 +11,7 @@ import java.util.Set;
  * Output of "nac-ua-parser-service" after parsing the given HTTP User agent strings.
  */
 @Data
+@Builder
 @ToString
 @AllArgsConstructor
 @NoArgsConstructor
