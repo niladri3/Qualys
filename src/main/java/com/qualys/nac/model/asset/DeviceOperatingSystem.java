@@ -1,4 +1,4 @@
-package com.qualys.nac.model.uapraser;
+package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.Device;
