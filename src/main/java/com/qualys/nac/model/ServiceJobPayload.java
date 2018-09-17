@@ -28,7 +28,7 @@ public class ServiceJobPayload {
     private Action action;
 
     //Field used at the time of ack
-    private Service service;
+    private String module;
 
     //Field used at the time of ack
     private JobStatus status;
