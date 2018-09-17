@@ -15,5 +15,7 @@ public class HealthPayload {
     // Not required in health message JSON.
     private String customerUuid;
 
+    private Long timestamp;
+
     private PassiveScannerHealth health;
 }
