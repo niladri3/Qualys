@@ -28,6 +28,7 @@
         <cassandra.driver>3.1.0</cassandra.driver>
         <libraries-dynomite.version>1.7</libraries-dynomite.version>
         <springboot-actuator-version>1.5.8.RELEASE</springboot-actuator-version>
+        <io.dropwizard.version>3.1.2</io.dropwizard.version>
     </properties>
 
     <repositories>
@@ -162,6 +163,21 @@
                     <artifactId>servlet-api</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>io.dropwizard.metrics</groupId>
+            <artifactId>metrics-core</artifactId>
+            <version>${io.dropwizard.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.dropwizard.metrics</groupId>
+            <artifactId>metrics-graphite</artifactId>
+            <version>${io.dropwizard.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.dropwizard.metrics</groupId>
+            <artifactId>metrics-servlets</artifactId>
+            <version>${io.dropwizard.version}</version>
         </dependency>
 
         <!-- https://mvnrepository.com/artifact/junit/junit -->
