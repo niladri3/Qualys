@@ -17,5 +17,7 @@ public class AssetDiscoveryPayload {
     private String customerUuid;
 
     private List<AssetDiscovery> assetDiscoveries;
+
+    private Long timestamp;
 }
 

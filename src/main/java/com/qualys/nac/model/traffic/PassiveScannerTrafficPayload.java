@@ -11,5 +11,6 @@ import java.util.List;
 public class PassiveScannerTrafficPayload implements Serializable     {
     private String customerUuid;
     private String leId;
+    private Long timestamp;
     private List<PassiveScannerTraffic> passiveScannerTrafficFlows;
 }
