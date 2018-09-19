@@ -1,4 +1,4 @@
-/*package com.qualys.nac.config;
+package com.qualys.nac.config;
 
 import com.codahale.metrics.Metric;
 import com.codahale.metrics.MetricRegistry;
@@ -122,4 +122,4 @@ public abstract class MonitoringConfiguration {
     public void incrementCounter(GraphiteMetric graphiteMetric, long count) {
         registry.getCounters().get(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), COUNTER_METRIC)).inc(count);
     }
-}*/
+}
