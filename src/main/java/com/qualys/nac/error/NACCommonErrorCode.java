@@ -54,4 +54,12 @@ public class NACCommonErrorCode extends ErrorCode{
             "Invalid input - CustomerUuid is not provided.");
     public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("1209", "" +
             "The given customerUuid is not found.");
+
+    /*************************************************************************
+     * Elastic Search Error Codes start here [5001 - ]
+     *************************************************************************/
+    public static NACCommonErrorCode UNABLE_TO_WRITE_TO_ELASTICSEARCH = new NACCommonErrorCode("5001", "Unable to write to Elasticsearch");
+    public static NACCommonErrorCode UNABLE_TO_READ_FROM_ELASTICSEARCH = new NACCommonErrorCode("5002", "Unable to read from Elasticsearch");
+    public static NACCommonErrorCode ELASTICSEARCH_NODE_NOT_AVAILABLE = new NACCommonErrorCode("5003", "Elasticsearch node not available");
+    public static NACCommonErrorCode ELASTICSEARCH_CONFIGURATION_IS_NOT_CORRECT = new NACCommonErrorCode("5004", "Elasticsearch configuration is not correct");
 }
