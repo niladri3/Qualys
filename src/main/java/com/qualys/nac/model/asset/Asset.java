@@ -53,4 +53,6 @@ public class Asset {
 
     private Boolean isManaged;
 
+    private Long assetFirstSeen;
+
 }

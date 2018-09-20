@@ -18,5 +18,6 @@ public class LinkMessagePayload {
     private String leId;
     private String leAssetId;
     private Boolean isManaged;
+    private Long lastSeen;
 
 }
