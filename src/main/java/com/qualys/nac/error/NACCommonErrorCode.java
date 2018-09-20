@@ -22,6 +22,13 @@ public class NACCommonErrorCode extends ErrorCode{
     public static NACCommonErrorCode ASSET_MERGE_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1107", "Invalid input - Asset Merge Payload cannot be null or empty.");
     public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("1108", "Invalid input - Ack Message cannot be null or empty.");
     public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1109", "Invalid input - Payload cannot be null or empty.");
+    public static NACCommonErrorCode ASSET_DATA_INCONSISTENT_STATE = new NACCommonErrorCode("1110",
+            "Asset discovery data is in inconsistent state, on topic: {} for key: {}, payload: {}, ErrorMessage:{}");
+    public static NACCommonErrorCode UNABLE_TO_PROCESS_ASSET_PAYLOAD = new NACCommonErrorCode("1111",
+            "Unable to process Asset payload on topic:{} for key: {} payload: {} ErrorMessage:{}");
+    public static NACCommonErrorCode UNKNOWN_ERROR_PROCESSING_ASSET_PAYLOAD = new NACCommonErrorCode("1112",
+            "There was some unknown error while processing asset payload on topic:{} for fragment key: {} payload: {} ErrorMessage: {}");
+    public static NACCommonErrorCode POTENTIAL_BUG = new NACCommonErrorCode("1113", "This seems like bug in the code process:{}");
 
     public static String INTERNAL_SERVER_ERROR = "Internal Server Error.";
     /*************************************************************************
@@ -54,6 +61,12 @@ public class NACCommonErrorCode extends ErrorCode{
             "Invalid input - CustomerUuid is not provided.");
     public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("1209", "" +
             "The given customerUuid is not found.");
+    public static NACCommonErrorCode LEASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("1210",
+            "Invalid input - leAssetId is not provided.");
+    public static NACCommonErrorCode ASSETS_CAN_NOT_BE_NULL = new NACCommonErrorCode("1211",
+            "Invalid input - List of Assets in AssetPayload can't not be null.");
+    public static NACCommonErrorCode ASSETUUID_CAN_NOT_BE_NULL = new NACCommonErrorCode("1212",
+            "Invalid input - assetUuid can't be null.");
 
     /*************************************************************************
      * Elastic Search Error Codes start here [5001 - ]
