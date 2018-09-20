@@ -7,5 +7,6 @@ public enum Action {
     REBOOT,
     SHUTDOWN,
     CONFIGURE,
-    PURGE
+    PURGE,
+    DEREGISTERED
 }
