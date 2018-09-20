@@ -23,7 +23,7 @@ public class NACCommonErrorCode extends ErrorCode{
     public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("1108", "Invalid input - Ack Message cannot be null or empty.");
     public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("1109", "Invalid input - Payload cannot be null or empty.");
 
-
+    public static String INTERNAL_SERVER_ERROR = "Internal Server Error.";
     /*************************************************************************
      * JSON processing Exceptions starts here [1000-1100]
      *************************************************************************/
@@ -48,4 +48,18 @@ public class NACCommonErrorCode extends ErrorCode{
             "No Customer ID provided in asset-discovery payload, can't publish to Kafka.");
     public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("1206",
             "No Customer ID provided in traffic payload, can't publish to Kafka.");
+    public static NACCommonErrorCode SCANNER_ID_NOT_PROVIDED = new NACCommonErrorCode("1207",
+            "Invalid input - Passive Scanner id is not provided.");
+    public static NACCommonErrorCode CUSTOMER_UUID_NOT_PROVIDED = new NACCommonErrorCode("1208",
+            "Invalid input - CustomerUuid is not provided.");
+    public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("1209", "" +
+            "The given customerUuid is not found.");
+
+    /*************************************************************************
+     * Elastic Search Error Codes start here [5001 - ]
+     *************************************************************************/
+    public static NACCommonErrorCode UNABLE_TO_WRITE_TO_ELASTICSEARCH = new NACCommonErrorCode("5001", "Unable to write to Elasticsearch");
+    public static NACCommonErrorCode UNABLE_TO_READ_FROM_ELASTICSEARCH = new NACCommonErrorCode("5002", "Unable to read from Elasticsearch");
+    public static NACCommonErrorCode ELASTICSEARCH_NODE_NOT_AVAILABLE = new NACCommonErrorCode("5003", "Elasticsearch node not available");
+    public static NACCommonErrorCode ELASTICSEARCH_CONFIGURATION_IS_NOT_CORRECT = new NACCommonErrorCode("5004", "Elasticsearch configuration is not correct");
 }
