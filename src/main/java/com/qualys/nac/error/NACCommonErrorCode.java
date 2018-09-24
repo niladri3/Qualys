@@ -38,25 +38,24 @@ public class NACCommonErrorCode extends ErrorCode{
     /*************************************************************************
      * Service Exceptions starts here [112201-112300]
      *************************************************************************/
-    public static NACCommonErrorCode UNABLE_TO_PUBLISH_KAFKA_MESSAGE = new NACCommonErrorCode("112201", "Unable to publish kafka message");
-    public static NACCommonErrorCode ASSET_DATA_CAN_NOT_BE_NULL = new NACCommonErrorCode("112202", "No asset data to publish to Kafka.");
-    public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112203",
+    public static NACCommonErrorCode ASSET_DATA_CAN_NOT_BE_NULL = new NACCommonErrorCode("112201", "No asset data to publish to Kafka.");
+    public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112202",
             "No Scanner ID provided in asset-discovery payload, can't publish to Kafka.");
-    public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("112204",
+    public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("112203",
             "No Scanner ID provided in traffic payload, can't publish to Kafka.");
-    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112205",
+    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112204",
             "No Customer ID provided in asset-discovery payload, can't publish to Kafka.");
-    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("112206",
+    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("112205",
             "No Customer ID provided in traffic payload, can't publish to Kafka.");
-    public static NACCommonErrorCode SCANNER_ID_NOT_PROVIDED = new NACCommonErrorCode("112207",
+    public static NACCommonErrorCode SCANNER_ID_NOT_PROVIDED = new NACCommonErrorCode("112206",
             "Invalid input - Passive Scanner id is not provided.");
-    public static NACCommonErrorCode CUSTOMER_UUID_NOT_PROVIDED = new NACCommonErrorCode("112208",
+    public static NACCommonErrorCode CUSTOMER_UUID_NOT_PROVIDED = new NACCommonErrorCode("112207",
             "Invalid input - CustomerUuid is not provided.");
-    public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("112209",
+    public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("112208",
             "The given customerUuid is not found.");
-    public static NACCommonErrorCode LEASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112210",
+    public static NACCommonErrorCode LEASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112209",
             "Invalid input - leAssetId is not provided.");
-    public static NACCommonErrorCode ASSETUUID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112211",
+    public static NACCommonErrorCode ASSETUUID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112210",
             "Invalid input - assetUuid can't be null.");
 
     /*************************************************************************
