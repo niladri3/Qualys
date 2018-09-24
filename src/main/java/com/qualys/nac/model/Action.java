@@ -8,5 +8,5 @@ public enum Action {
     SHUTDOWN,
     CONFIGURE,
     PURGE,
-    DEREGISTERED
+    DEREGISTER
 }
