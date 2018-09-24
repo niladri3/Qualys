@@ -22,4 +22,7 @@ public class NACConstants {
     public static final String DEFAULT_DEVICE_NAME = "Other";
     public static final Double DEFAULT_FINAL_OPERATING_SYSTEM_SCORE = 90D;
     public static final Double DEFAULT_FINAL_DEVICE_SCORE = 90D;
+
+    // Asset address to skip
+    public static final String EXTERNAL_ASSET_IP_ADDRESS = "0.0.0.0";
 }
