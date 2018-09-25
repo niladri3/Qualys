@@ -20,7 +20,6 @@ public class NonRetriableException extends RuntimeException {
     public NonRetriableException(ErrorCode errorCode) {
         this.errorCode = errorCode;
     }
-
     public NonRetriableException(ErrorCode errorCode, Object... messageParams) {
         this.errorCode = errorCode;
         this.messageParams = messageParams;
