@@ -1,9 +1,6 @@
 package com.qualys.nac.config;
 
-import com.codahale.metrics.Metric;
-import com.codahale.metrics.MetricRegistry;
-import com.codahale.metrics.MetricSet;
-import com.codahale.metrics.Timer;
+import com.codahale.metrics.*;
 import com.codahale.metrics.graphite.Graphite;
 import com.codahale.metrics.graphite.GraphiteReporter;
 import com.codahale.metrics.health.HealthCheckRegistry;
@@ -16,8 +13,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
+import org.springframework.util.StringUtils;
 
 import javax.annotation.PostConstruct;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.lang.reflect.Field;
 import java.net.InetSocketAddress;
 import java.util.HashMap;
 import java.util.Map;
@@ -46,6 +49,7 @@ public abstract class MonitoringConfiguration {
     @Autowired
     private HealthCheckRegistry healthChecks;
 
+
     private String TIMER_METRIC = "-Time";
     private String METER_METRIC = "-Meter";
     private String COUNTER_METRIC = "-Counter";
@@ -62,6 +66,50 @@ public abstract class MonitoringConfiguration {
         return reporter;
     }
 
+    /*
+    * Method, if called, creates all the metrics with reflections,
+    * by using the metric or field names
+    */
+    public void initialize(Field[] fields) {
+        boolean isAccessible;
+        for (Field field : fields) {
+            try {
+                // check first if the field is a metric,
+                // if yes, check if field has @MetricName annotation
+                // if yes, create metric by that name,
+                // else use the field name as metric name
+                if (field.getType() == Meter.class) {
+                    isAccessible = field.isAccessible();
+                    field.set(this, this.registry.meter(this.getMetricName(field)));
+                    field.setAccessible(isAccessible);
+                } else if (field.getType() == Timer.class) {
+                    isAccessible = field.isAccessible();
+                    field.set(this, this.registry.timer(this.getMetricName(field)));
+                    field.setAccessible(isAccessible);
+                }
+            } catch (IllegalAccessException e) {
+                log.error("Error while initializing the metrics through reflections", e);
+            }
+        }
+    }
+
+    private String getMetricName(Field field) {
+        return field.isAnnotationPresent(MetricName.class) ?
+                (!StringUtils.isEmpty(field.getAnnotation(MetricName.class).value()) ?
+                        field.getAnnotation(MetricName.class).value() : field.getName()) :
+                field.getName();
+    }
+
+    /*
+    * Annotation class to give metric name,
+    * the metric with value of this annotation would be created dynamically
+    */
+    @Target({ElementType.FIELD})
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface MetricName {
+        String value() default "";
+    }
+
     @PostConstruct
     public void registerMetrics() {
         MetricSet standardMetrics = () -> {
@@ -69,8 +117,7 @@ public abstract class MonitoringConfiguration {
             metrics.put("GC", new GarbageCollectorMetricSet());
             metrics.put("MEMORY_USAGE", new MemoryUsageGaugeSet());
             metrics.put("OS", new OperatingSystemGaugeSet());
-            //FIXME - A metric named THREAD_STATE.timed_waiting.count already exists
-            //metrics.put("THREAD_STATE", new ThreadStatesGaugeSet());
+            metrics.put("THREAD_STATE", new ThreadStatesGaugeSet());
 
             return metrics;
         };
