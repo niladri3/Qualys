@@ -8,8 +8,10 @@ import com.codahale.metrics.graphite.Graphite;
 import com.codahale.metrics.graphite.GraphiteReporter;
 import com.codahale.metrics.health.HealthCheckRegistry;
 import com.codahale.metrics.health.jvm.ThreadDeadlockHealthCheck;
+import com.codahale.metrics.jvm.FileDescriptorRatioGauge;
 import com.codahale.metrics.jvm.GarbageCollectorMetricSet;
 import com.codahale.metrics.jvm.MemoryUsageGaugeSet;
+import com.codahale.metrics.jvm.ThreadStatesGaugeSet;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,6 +21,7 @@ import javax.annotation.PostConstruct;
 import java.net.InetSocketAddress;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -73,8 +76,43 @@ public abstract class MonitoringConfiguration {
         };
         registry.registerAll(standardMetrics);
 
+        registerJVMMetrics();
+
         healthChecks.register("DEAD_LOCK_DETECTOR", new ThreadDeadlockHealthCheck());
         registerCustomMetrics();
+    }
+
+    public void registerJVMMetrics() {
+        registerAllMetricSet("jvm.memory", new MemoryUsageGaugeSet());
+        registerAllMetricSet("jvm.gc", new GarbageCollectorMetricSet());
+        registerAllMetricSet("jvm.threads", new ThreadStatesGaugeSet());
+        registerMetric("file-descriptors", new FileDescriptorRatioGauge());
+    }
+
+    private void registerAllMetricSet(String metricPrefix, MetricSet metrics) {
+        for (Map.Entry<String, Metric> entry : metrics.getMetrics().entrySet()) {
+            if (entry.getValue() instanceof MetricSet) {
+                registerAllMetricSet(MetricRegistry.name(metricPrefix, entry.getKey()), (MetricSet) entry.getValue());
+            } else {
+                Set<String> registeredMetrics = registry.getNames();
+                try {
+                    if (!registeredMetrics.contains(entry.getKey()))
+                        registry.register(MetricRegistry.name(metricPrefix, entry.getKey()), entry.getValue());
+                } catch (IllegalArgumentException e) {
+                    log.warn("Exception while registering metric : [{}]", entry.getKey(), e);
+                }
+            }
+        }
+    }
+
+    private void registerMetric(String metricPrefix, Metric metrics) {
+        Set<String> registeredMetrics = registry.getNames();
+        try {
+            if (!registeredMetrics.contains(metrics.toString()))
+                registry.register(metricPrefix, metrics);
+        } catch (IllegalArgumentException e) {
+            log.warn("Exception while registering metric : [{}]", metrics, e);
+        }
     }
 
     protected abstract void registerCustomMetrics();
