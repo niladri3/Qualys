@@ -5,7 +5,7 @@ import com.qualys.common.code.ErrorCode;
 /**
  * Created by ssuman on 5/12/2017.
  */
-public class NACCommonErrorCode extends ErrorCode{
+public class NACCommonErrorCode extends ErrorCode {
     protected NACCommonErrorCode(String errorCode, String message) {
         super(errorCode, message);
     }
@@ -54,6 +54,14 @@ public class NACCommonErrorCode extends ErrorCode{
             "Invalid input - CustomerUuid is not provided.");
     public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("112208", "" +
             "The given customerUuid is not found.");
+    public static NACCommonErrorCode ACTIVATION_CODE_CAN_NOT_BE_NULL = new NACCommonErrorCode("112210",
+            "Invalid input - Activation code can not be null or empty.");
+    public static NACCommonErrorCode REDIS_OPERATION_FAILED = new NACCommonErrorCode("112211",
+            "Unable to cache the data from topic:{} for key:{} payload:{}, ErrorMessage:{}");
+    public static NACCommonErrorCode POTENTIAL_BUG = new NACCommonErrorCode("112212",
+            "This seems like bug in the code process. ErrorMessage: {}");
+    public static NACCommonErrorCode SCANNER_API_PASSWORD_CAN_NOT_BE_NULL = new NACCommonErrorCode("112213",
+            "API Password can't be null or blank.");
 
     /*************************************************************************
      * Elastic Search Error Codes start here [5001 - ]
