@@ -18,27 +18,24 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode ASSET_DISCOVERIES_CANNOT_BE_NULL = new NACCommonErrorCode("112103", "Invalid input - AssetDiscoveries cannot be null or empty.");
     public static NACCommonErrorCode TRAFFIC_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112104", "Invalid input - Traffic Payload cannot be null or empty.");
     public static NACCommonErrorCode TRAFFIC_FLOWS_CANNOT_BE_NULL = new NACCommonErrorCode("112105", "Invalid input - TrafficFlows cannot be null or empty.");
-    public static NACCommonErrorCode ASSET_MERGES_CANNOT_BE_NULL = new NACCommonErrorCode("112106", "Invalid input - AssetMerges cannot be null or empty.");
-    public static NACCommonErrorCode ASSET_MERGE_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112107", "Invalid input - Asset Merge Payload cannot be null or empty.");
-    public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("112108", "Invalid input - Ack Message cannot be null or empty.");
-    public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112109", "Invalid input - Payload cannot be null or empty.");
+    public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("112106", "Invalid input - Ack Message cannot be null or empty.");
+    public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112107", "Invalid input - Payload cannot be null or empty.");
 
     public static String INTERNAL_SERVER_ERROR = "Internal Server Error.";
     /*************************************************************************
-     * JSON processing Exceptions starts here [112000-112100]
+     * JSON processing Exceptions starts here [112001-112100]
      *************************************************************************/
-    public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_JSON = new NACCommonErrorCode("112000", "Unable to convert to json string");
-    public static NACCommonErrorCode UNABLE_TO_CONVERT_JSON_STRING_TO_LIST = new NACCommonErrorCode("112001", "Unable to convert json string to list");
-    public static NACCommonErrorCode UNABLE_TO_FILTER_ATTRIBUTES_FOR_JSON_RESPONSE = new NACCommonErrorCode("112002", "Unable to filter attributes for json response");
-    public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_MAP = new NACCommonErrorCode("112003", "Unable to convert to map");
-    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON_FILE = new NACCommonErrorCode("112004", "Unable to parse the json file");
-    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON = new NACCommonErrorCode("112005", "Unable to parse the json");
-    public static NACCommonErrorCode UNABLE_TO_DESERIALIZE_MESSAGE = new NACCommonErrorCode("112006", "Unable to deserialize the message");
+    public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_JSON = new NACCommonErrorCode("112001", "Unable to convert to json string");
+    public static NACCommonErrorCode UNABLE_TO_CONVERT_JSON_STRING_TO_LIST = new NACCommonErrorCode("112002", "Unable to convert json string to list");
+    public static NACCommonErrorCode UNABLE_TO_FILTER_ATTRIBUTES_FOR_JSON_RESPONSE = new NACCommonErrorCode("112003", "Unable to filter attributes for json response");
+    public static NACCommonErrorCode UNABLE_TO_CONVERT_TO_MAP = new NACCommonErrorCode("112004", "Unable to convert to map");
+    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON_FILE = new NACCommonErrorCode("112005", "Unable to parse the json file");
+    public static NACCommonErrorCode UNABLE_TO_PARSE_JSON = new NACCommonErrorCode("112006", "Unable to parse the json");
+    public static NACCommonErrorCode UNABLE_TO_DESERIALIZE_MESSAGE = new NACCommonErrorCode("112007", "Unable to deserialize the message");
 
     /*************************************************************************
      * Service Exceptions starts here [112201-112300]
      *************************************************************************/
-
     public static NACCommonErrorCode ASSET_DATA_CAN_NOT_BE_NULL = new NACCommonErrorCode("112201", "No asset data to publish to Kafka.");
     public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112202",
             "No Scanner ID provided in asset-discovery payload, can't publish to Kafka.");
@@ -54,13 +51,13 @@ public class NACCommonErrorCode extends ErrorCode {
             "Invalid input - CustomerUuid is not provided.");
     public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("112208", "" +
             "The given customerUuid is not found.");
-    public static NACCommonErrorCode ACTIVATION_CODE_CAN_NOT_BE_NULL = new NACCommonErrorCode("112210",
+    public static NACCommonErrorCode ACTIVATION_CODE_CAN_NOT_BE_NULL = new NACCommonErrorCode("112209",
             "Invalid input - Activation code can not be null or empty.");
-    public static NACCommonErrorCode REDIS_OPERATION_FAILED = new NACCommonErrorCode("112211",
+    public static NACCommonErrorCode REDIS_OPERATION_FAILED = new NACCommonErrorCode("112210",
             "Unable to cache the data from topic:{} for key:{} payload:{}, ErrorMessage:{}");
-    public static NACCommonErrorCode POTENTIAL_BUG = new NACCommonErrorCode("112212",
+    public static NACCommonErrorCode POTENTIAL_BUG = new NACCommonErrorCode("112211",
             "This seems like bug in the code process. ErrorMessage: {}");
-    public static NACCommonErrorCode SCANNER_API_PASSWORD_CAN_NOT_BE_NULL = new NACCommonErrorCode("112213",
+    public static NACCommonErrorCode SCANNER_API_PASSWORD_CAN_NOT_BE_NULL = new NACCommonErrorCode("112212",
             "API Password can't be null or blank.");
 
     /*************************************************************************
