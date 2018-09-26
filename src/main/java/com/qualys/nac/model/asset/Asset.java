@@ -21,8 +21,6 @@ public class Asset {
 
     private String leId;
 
-    private String leAssetId;
-
     private String assetUuid;
 
     private String customerUuid;
@@ -52,5 +50,7 @@ public class Asset {
     private Map<String, AssetAttribute> users;
 
     private Boolean isManaged;
+
+    private Long assetFirstSeen;
 
 }
