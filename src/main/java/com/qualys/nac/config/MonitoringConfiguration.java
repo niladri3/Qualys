@@ -61,7 +61,7 @@ public abstract class MonitoringConfiguration {
         final Graphite graphite = new Graphite(new InetSocketAddress(graphiteHost, graphitePort));
         // final GraphiteSender graphite = new GraphiteUDP(new InetSocketAddress(graphiteHost, graphitePort));
         final GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(applicationName).build(graphite);
-        reporter.start(reporting_delay, TimeUnit.SECONDS);
+        reporter.start(reporting_delay, TimeUnit.MILLISECONDS);
         //log.info("Started Metrics for registry - " + Arrays.toString(registry.getNames().toArray()) + " for applicationName - " + applicationName);
         return reporter;
     }
