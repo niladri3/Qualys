@@ -21,8 +21,6 @@ public class Asset {
 
     private String leId;
 
-    private String leAssetId;
-
     private String assetUuid;
 
     private String customerUuid;
