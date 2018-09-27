@@ -21,7 +21,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.lang.reflect.Field;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -35,10 +34,10 @@ public abstract class MonitoringConfiguration {
     @Value("${graphite.reporting-delay}")
     private long reporting_delay;
 
-    @Value("${graphite.host}")
+    @Value("${graphite.host:na}")
     private String graphiteHost;
 
-    @Value("${graphite.port}")
+    @Value("${graphite.port:0}")
     private int graphitePort;
 
     @Value("${graphite.prefix:na}")
@@ -51,7 +50,7 @@ public abstract class MonitoringConfiguration {
     @Autowired
     private HealthCheckRegistry healthChecks;
 
-    @Bean(destroyMethod = "stop")
+    @Bean
     public GraphiteReporter graphiteReporter() {
         if (!"na".equals(graphiteHost)) {
             Graphite graphite = new Graphite(graphiteHost, graphitePort);
