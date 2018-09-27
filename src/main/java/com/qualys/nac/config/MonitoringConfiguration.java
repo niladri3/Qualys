@@ -21,6 +21,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.lang.reflect.Field;
+import java.net.InetSocketAddress;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -35,10 +36,10 @@ public abstract class MonitoringConfiguration {
     @Value("${graphite.reporting-delay}")
     private long reporting_delay;
 
-    @Value("${graphite.host}")
+    @Value("${graphite.host:na}")
     private String graphiteHost;
 
-    @Value("${graphite.port}")
+    @Value("${graphite.port:0}")
     private int graphitePort;
 
     @Value("${graphite.prefix:na}")
@@ -53,22 +54,17 @@ public abstract class MonitoringConfiguration {
 
     @Bean(destroyMethod = "stop")
     public GraphiteReporter graphiteReporter() {
-        if (!"na".equals(graphiteHost)) {
-            Graphite graphite = new Graphite(graphiteHost, graphitePort);
-            GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(prefix).build(graphite);
-            if (graphiteHost != null && !graphiteHost.trim().equals("")) {
-                reporter.start(reporting_delay, TimeUnit.MILLISECONDS);
-            }
-            return reporter;
-        }
-        return null;
+        final Graphite graphite = new Graphite(new InetSocketAddress(graphiteHost, graphitePort));
+        final GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(applicationName).build(graphite);
+        reporter.start(reporting_delay, TimeUnit.MILLISECONDS);
+        return reporter;
     }
 
     /*
     * Method, if called, creates all the metrics with reflections,
     * by using the metric or field names
     */
-    protected void initialize(Field[] fields) {
+    public void initialize(Field[] fields) {
         boolean isAccessible;
         for (Field field : fields) {
             try {
