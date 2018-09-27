@@ -36,11 +36,14 @@ public abstract class MonitoringConfiguration {
     @Value("${graphite.reporting-delay}")
     private long reporting_delay;
 
-    @Value("${graphite.host}")
+    @Value("${graphite.host:na}")
     private String graphiteHost;
 
-    @Value("${graphite.port}")
+    @Value("${graphite.port:0}")
     private int graphitePort;
+
+    @Value("${graphite.prefix:na}")
+    private String prefix;
 
     @SuppressWarnings("SpringJavaAutowiringInspection")
     @Autowired
@@ -49,20 +52,11 @@ public abstract class MonitoringConfiguration {
     @Autowired
     private HealthCheckRegistry healthChecks;
 
-
-    private String TIMER_METRIC = "-Time";
-    private String METER_METRIC = "-Meter";
-    private String COUNTER_METRIC = "-Counter";
-    private String EXCEPTION_METRIC = "-Exception";
-
     @Bean(destroyMethod = "stop")
     public GraphiteReporter graphiteReporter() {
-        //FIXME - Remove the tcp based sender and use the udp based sender
         final Graphite graphite = new Graphite(new InetSocketAddress(graphiteHost, graphitePort));
-        // final GraphiteSender graphite = new GraphiteUDP(new InetSocketAddress(graphiteHost, graphitePort));
         final GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(applicationName).build(graphite);
         reporter.start(reporting_delay, TimeUnit.MILLISECONDS);
-        //log.info("Started Metrics for registry - " + Arrays.toString(registry.getNames().toArray()) + " for applicationName - " + applicationName);
         return reporter;
     }
 
@@ -112,28 +106,16 @@ public abstract class MonitoringConfiguration {
 
     @PostConstruct
     public void registerMetrics() {
-        MetricSet standardMetrics = () -> {
-            Map<String, Metric> metrics = new HashMap<>();
-            metrics.put("GC", new GarbageCollectorMetricSet());
-            metrics.put("MEMORY_USAGE", new MemoryUsageGaugeSet());
-            metrics.put("OS", new OperatingSystemGaugeSet());
-            metrics.put("THREAD_STATE", new ThreadStatesGaugeSet());
-
-            return metrics;
-        };
-        registry.registerAll(standardMetrics);
-
         registerJVMMetrics();
-
         healthChecks.register("DEAD_LOCK_DETECTOR", new ThreadDeadlockHealthCheck());
-        registerCustomMetrics();
     }
 
-    public void registerJVMMetrics() {
+    private void registerJVMMetrics() {
         registerAllMetricSet("jvm.memory", new MemoryUsageGaugeSet());
         registerAllMetricSet("jvm.gc", new GarbageCollectorMetricSet());
         registerAllMetricSet("jvm.threads", new ThreadStatesGaugeSet());
         registerMetric("file-descriptors", new FileDescriptorRatioGauge());
+        registerMetric("os", new OperatingSystemGaugeSet());
     }
 
     private void registerAllMetricSet(String metricPrefix, MetricSet metrics) {
@@ -160,51 +142,5 @@ public abstract class MonitoringConfiguration {
         } catch (IllegalArgumentException e) {
             log.warn("Exception while registering metric : [{}]", metrics, e);
         }
-    }
-
-    protected abstract void registerCustomMetrics();
-
-    public void registerTimer(GraphiteMetric graphiteMetric) {
-        registry.timer(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), TIMER_METRIC));
-    }
-
-    public void registerMeter(GraphiteMetric graphiteMetric) {
-        registry.meter(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), METER_METRIC));
-    }
-
-    public void registerCounter(GraphiteMetric graphiteMetric) {
-        registry.counter(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), COUNTER_METRIC));
-    }
-
-    public void registerExceptionMeter(GraphiteMetric graphiteMetric) {
-        registry.meter(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), EXCEPTION_METRIC));
-    }
-
-    public Timer.Context startTimer(GraphiteMetric graphiteMetric) {
-        return registry.getTimers().get(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), TIMER_METRIC)).time();
-    }
-
-    public void markMeter(GraphiteMetric graphiteMetric) {
-        registry.getMeters().get(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), METER_METRIC)).mark();
-    }
-
-    public void markMeter(GraphiteMetric graphiteMetric, long count) {
-        registry.getMeters().get(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), METER_METRIC)).mark(count);
-    }
-
-    public void markExceptionMeter(GraphiteMetric graphiteMetric) {
-        registry.getMeters().get(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), EXCEPTION_METRIC)).mark();
-    }
-
-    public void markExceptionMeter(GraphiteMetric graphiteMetric, long count) {
-        registry.getMeters().get(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), EXCEPTION_METRIC)).mark(count);
-    }
-
-    public void incrementCounter(GraphiteMetric graphiteMetric) {
-        registry.getCounters().get(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), COUNTER_METRIC)).inc();
-    }
-
-    public void incrementCounter(GraphiteMetric graphiteMetric, long count) {
-        registry.getCounters().get(MetricRegistry.name(graphiteMetric.getClassName(), graphiteMetric.getName(), COUNTER_METRIC)).inc(count);
     }
 }
