@@ -1,17 +1,22 @@
 package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Device {
-    private String name;
+    private String brandName;
+    private String modelName;
     private Double score;
+
+    public Device(String brandName, String modelName, Double score) {
+        this.brandName = brandName;
+        this.modelName = modelName;
+        this.score = score;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -22,11 +27,17 @@ public class Device {
         }
 
         Device device = (Device) o;
-        return (device.name.equals(name));
+        if (null != device.brandName && null != device.modelName)
+            return (device.brandName.equals(brandName) && device.modelName.equals(modelName));
+
+        return false;
     }
 
     @Override
     public int hashCode() {
-        return name.hashCode();
+        if (null != brandName & null != modelName)
+            return brandName.hashCode() + modelName.hashCode();
+        else
+            return 0;
     }
 }
