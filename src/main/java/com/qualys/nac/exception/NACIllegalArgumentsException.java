@@ -3,8 +3,8 @@ package com.qualys.nac.exception;
 import com.qualys.common.code.ErrorCode;
 import org.slf4j.helpers.MessageFormatter;
 
-public class NACIllegalArgumentsException extends IllegalArgumentException{
-    
+public class NACIllegalArgumentsException extends IllegalArgumentException {
+
     private ErrorCode errorCode;
     private Throwable cause;
     private Object[] messageParams;
@@ -20,6 +20,7 @@ public class NACIllegalArgumentsException extends IllegalArgumentException{
     public NACIllegalArgumentsException(ErrorCode errorCode) {
         this.errorCode = errorCode;
     }
+
     public NACIllegalArgumentsException(ErrorCode errorCode, Object... messageParams) {
         this.errorCode = errorCode;
         this.messageParams = messageParams;
