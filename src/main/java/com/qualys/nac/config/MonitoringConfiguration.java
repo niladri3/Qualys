@@ -21,8 +21,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.lang.reflect.Field;
-import java.net.InetSocketAddress;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -52,19 +50,24 @@ public abstract class MonitoringConfiguration {
     @Autowired
     private HealthCheckRegistry healthChecks;
 
-    @Bean(destroyMethod = "stop")
+    @Bean
     public GraphiteReporter graphiteReporter() {
-        final Graphite graphite = new Graphite(new InetSocketAddress(graphiteHost, graphitePort));
-        final GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(applicationName).build(graphite);
-        reporter.start(reporting_delay, TimeUnit.MILLISECONDS);
-        return reporter;
+        if (!"na".equals(graphiteHost)) {
+            Graphite graphite = new Graphite(graphiteHost, graphitePort);
+            GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(prefix).build(graphite);
+            if (graphiteHost != null && !graphiteHost.trim().equals("")) {
+                reporter.start(reporting_delay, TimeUnit.MILLISECONDS);
+            }
+            return reporter;
+        }
+        return null;
     }
 
     /*
     * Method, if called, creates all the metrics with reflections,
     * by using the metric or field names
     */
-    public void initialize(Field[] fields) {
+    protected void initialize(Field[] fields) {
         boolean isAccessible;
         for (Field field : fields) {
             try {
