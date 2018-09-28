@@ -3,25 +3,26 @@ package com.qualys.nac.exception;
 import com.qualys.common.code.ErrorCode;
 import org.slf4j.helpers.MessageFormatter;
 
-public class NACIllegalArgumentsException extends IllegalArgumentException {
+public class NACIllegalArgumentException extends IllegalArgumentException {
+    
     static final long serialVersionUID = 1L;
     private ErrorCode errorCode;
     private Throwable cause;
     private Object[] messageParams;
 
-    public NACIllegalArgumentsException(String message) {
+    public NACIllegalArgumentException(String message) {
         super(message);
     }
 
-    public NACIllegalArgumentsException(String message, Throwable cause) {
+    public NACIllegalArgumentException(String message, Throwable cause) {
         super(message, cause);
     }
 
-    public NACIllegalArgumentsException(ErrorCode errorCode) {
+    public NACIllegalArgumentException(ErrorCode errorCode) {
         this.errorCode = errorCode;
     }
 
-    public NACIllegalArgumentsException(ErrorCode errorCode, Object... messageParams) {
+    public NACIllegalArgumentException(ErrorCode errorCode, Object... messageParams) {
         this.errorCode = errorCode;
         this.messageParams = messageParams;
     }
