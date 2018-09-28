@@ -4,7 +4,7 @@ import com.qualys.common.code.ErrorCode;
 import org.slf4j.helpers.MessageFormatter;
 
 public class NACIllegalArgumentsException extends IllegalArgumentException {
-
+    static final long serialVersionUID = 1L;
     private ErrorCode errorCode;
     private Throwable cause;
     private Object[] messageParams;
