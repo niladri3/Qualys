@@ -28,8 +28,8 @@ public class ApplianceConnectionStatePayloadDeserializer implements Deserializer
             return objectMapper.readValue(data, ApplianceConnectionStatePayload.class);
         } catch (Exception ex) {
             logger.error(NACCommonErrorCode.UNABLE_TO_DESERIALIZE_MESSAGE, ex);
+            return null;
         }
-        return null;
     }
 
     @Override
