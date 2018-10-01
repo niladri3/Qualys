@@ -12,7 +12,8 @@ public enum MessageType {
     EVENT("/events"),
     LOG("/logs"),
     VERSION("/version"),
-    POLL("/poll");
+    POLL("/poll"),
+    IP_RELEASE("/iprelease");
 
     private String servletPath;
 
