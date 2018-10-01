@@ -3,5 +3,6 @@ package com.qualys.nac.model;
 public enum EventType {
     INSERT,
     UPDATE,
-    DELETE
+    DELETE,
+    RELEASE_IP;
 }
