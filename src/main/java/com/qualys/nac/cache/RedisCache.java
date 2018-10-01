@@ -128,6 +128,18 @@ public class RedisCache implements Cache {
     }
 
     @Override
+    public Long hincrby(String k, String field, long value) throws RedisException {
+        try {
+            if (k == null || k.isEmpty())
+                return null;
+
+            return client.hincrBy(k, field, value);
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
     public Long sadd(String k, String... members) throws RedisException {
         try {
             if (k == null || k.isEmpty() || members.length <= 0)
