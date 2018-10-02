@@ -12,7 +12,8 @@ public enum MessageType {
     EVENT("/events"),
     LOG("/logs"),
     VERSION("/version"),
-    POLL("/poll");
+    POLL("/poll"),
+    FACTORY_RESET("/factoryreset");
 
     private String servletPath;
 
