@@ -1,6 +1,8 @@
 package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,4 +20,14 @@ public class HealthPayload {
     private Long timestamp;
 
     private PassiveScannerHealth health;
+
+
+    @Override
+    public String toString() {
+        try {
+            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+        } catch (JsonProcessingException jpe) {
+            return null;
+        }
+    }
 }
