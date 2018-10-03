@@ -24,7 +24,7 @@ public interface Cache {
 
     List<String> hmget(String k, String ... fields) throws RedisException;
 
-    Long hincrby(String k, String field, long value) throws RedisException;
+    Long hincrBy(String k, String field, long value) throws RedisException;
 
     Long sadd(String k, String... members) throws RedisException;
 
