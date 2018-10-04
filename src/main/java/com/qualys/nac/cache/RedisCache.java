@@ -115,7 +115,7 @@ public class RedisCache implements Cache {
     }
 
     @Override
-    public List<String> hmget(String k, String... fields) throws RedisException {
+    public List<String> hmget(String k, String ... fields) throws RedisException {
         try {
             if (k == null || k.isEmpty())
                 return null;
