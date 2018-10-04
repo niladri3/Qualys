@@ -3,10 +3,10 @@ package com.qualys.nac.model;
 public enum Action {
     ENABLE,
     DISABLE,
-    RESET,
     REBOOT,
     SHUTDOWN,
     CONFIGURE,
     PURGE,
-    DEREGISTER
+    DEREGISTER,
+    FACTORY_RESET
 }
