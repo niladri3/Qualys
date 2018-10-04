@@ -115,7 +115,7 @@ public class RedisCache implements Cache {
     }
 
     @Override
-    public List<String> hmget(String k, String ... fields) throws RedisException {
+    public List<String> hmget(String k, String... fields) throws RedisException {
         try {
             if (k == null || k.isEmpty())
                 return null;
@@ -130,7 +130,7 @@ public class RedisCache implements Cache {
     @Override
     public Long hincrBy(String k, String field, long value) throws RedisException {
         try {
-            if (k == null || k.isEmpty())
+            if (k == null || k.isEmpty() || null == field || field.isEmpty())
                 return null;
 
             return client.hincrBy((KEY_PREFIX + k).trim(), field, value);
