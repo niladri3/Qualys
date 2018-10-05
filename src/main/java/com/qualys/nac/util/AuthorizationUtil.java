@@ -19,8 +19,8 @@ public class AuthorizationUtil {
             return false;
         }
 
-        // MessageType.INIT is always allowed
-        if ((messageType.equals(MessageType.INIT)) || (messageType.equals(MessageType.VERSION))) {
+        // MessageType.INIT, MessageType.FACTORY_RESET, MessageType.VERSION are  always allowed
+        if ((messageType.equals(MessageType.INIT)) || (messageType.equals(MessageType.FACTORY_RESET)) ||(messageType.equals(MessageType.VERSION))) {
             return true;
         }
 

@@ -1,6 +1,7 @@
 package com.qualys.nac.model.uapraser;
 
 import com.qualys.nac.model.discovery.AssetAttribute;
+import com.qualys.nac.util.SpringContextUtil;
 import lombok.*;
 import org.codehaus.jackson.map.ObjectMapper;
 
@@ -24,9 +25,8 @@ public class UserAgentAttribute {
     @Override
     public String toString() {
         try {
-            return new ObjectMapper().writeValueAsString(this);
+            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
         } catch (IOException e) {
-            e.printStackTrace();
             return null;
         }
     }
