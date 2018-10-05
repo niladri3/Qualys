@@ -3,8 +3,10 @@ package com.qualys.nac.model.asset;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
+import com.qualys.nac.util.SpringContextUtil;
 import lombok.*;
 
+import java.io.IOException;
 import java.util.Set;
 
 /**
@@ -42,4 +44,13 @@ public class DeviceOperatingSystem {
      * Final Device chosen from the parsing of HTTP User Agent Strings.
      */
     private Device device;
+
+    @Override
+    public String toString() {
+        try {
+            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+        } catch (IOException e) {
+            return null;
+        }
+    }
 }
