@@ -17,4 +17,5 @@ public class NetworkInterface {
     private Boolean seenByArp;
     private Boolean seenByDHCP;
     private Long timestamp;
+    private String gatewayIp;
 }
