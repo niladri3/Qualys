@@ -34,7 +34,7 @@ public class AuthorizationUtil {
 
         if (!scannerState.equals(State.ACTIVE) &&
                 (messageType.equals(MessageType.DISCOVERY) || messageType.equals(MessageType.TRAFFIC)
-                        || messageType.equals(MessageType.MERGE))) {
+                        || messageType.equals(MessageType.MERGE) || messageType.equals(MessageType.IP_RELEASE))) {
             return false;
         }
 
