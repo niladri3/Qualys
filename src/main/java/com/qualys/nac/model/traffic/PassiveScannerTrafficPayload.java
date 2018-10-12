@@ -13,6 +13,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@Builder
 public class PassiveScannerTrafficPayload implements Serializable     {
     private String customerUuid;
     private String leId;
