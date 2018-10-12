@@ -23,6 +23,8 @@ public class NACConstants {
     public static final Double DEFAULT_FINAL_OPERATING_SYSTEM_SCORE = 99D;
     public static final Double DEFAULT_FINAL_DEVICE_SCORE = 99D;
 
+    public static final String CLIENTID_SERVERID_SEPERATOR = "#";
+
     // Asset address to skip
     public static final String EXTERNAL_ASSET_IP_ADDRESS = "0.0.0.0";
 }
