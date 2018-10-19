@@ -27,8 +27,9 @@ public class Device {
         }
 
         Device device = (Device) o;
-        if (null != device.brandName && null != device.modelName)
-            return (device.brandName.equals(brandName) && device.modelName.equals(modelName));
+        if (null != device.brandName && null != device.modelName) {
+            return (device.brandName.equalsIgnoreCase(brandName) && device.modelName.equalsIgnoreCase(modelName));
+        }
 
         return false;
     }
