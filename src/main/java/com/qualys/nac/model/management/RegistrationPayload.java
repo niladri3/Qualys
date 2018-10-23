@@ -29,6 +29,12 @@ public class RegistrationPayload {
 
     private ExtendedPlatform extendedPlatform;
 
+    //INACTIVE is set when registration data comes in and saved in RegistrationPayload
+    private State scannerState;
+
+    //HashedApi password from registration data is converted to hashedApiPassword and save in RegistrationPayload
+    private String apiPassword;
+
 
     @Override
     public String toString() {

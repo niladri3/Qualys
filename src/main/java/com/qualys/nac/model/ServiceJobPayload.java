@@ -3,6 +3,7 @@ package com.qualys.nac.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.model.management.JobStatus;
+import com.qualys.nac.model.management.State;
 import com.qualys.nac.util.SpringContextUtil;
 import lombok.*;
 
@@ -17,25 +18,22 @@ import java.util.UUID;
 public class ServiceJobPayload {
 
     @NonNull
-    private String leId;
+    private UUID id;
 
     @NonNull
     private String customerUuid;
 
     @NonNull
-    private UUID id;
-
-    @NonNull
     private String activationCode;
+
+    //At the time when Action.Register comes in then it is only required to create the PassiveScannerRegistration table
+    private String apiPassword;
 
     @NonNull
     private Action action;
 
-    //Field used at the time of ack
-    private String module;
-
-    //Field used at the time of ack
-    private JobStatus status;
+    //At the time when Action.Register comes in then it is only required to create the PassiveScannerRegistration table
+    private State scannerState;
 
     @NonNull
     private Long timestamp;

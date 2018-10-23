@@ -63,6 +63,12 @@ public class NACCommonErrorCode extends ErrorCode {
             "This seems like bug in the code process. ErrorMessage: {}");
     public static NACCommonErrorCode SCANNER_API_PASSWORD_CAN_NOT_BE_NULL = new NACCommonErrorCode("112214",
             "API Password can't be null or blank.");
+    public static NACCommonErrorCode DATA_IN_INCONSISTENT_STATE = new NACCommonErrorCode("112215",
+            "{} is in inconsistent state on topic:{} for key:{} payload:{}, ErrorMessage:{}");
+    public static NACCommonErrorCode UNABLE_TO_PROCESS_DATA = new NACCommonErrorCode("112216",
+            "Unable to process the {} data on topic: {} for key: {} payload: {}, ErrorMessage: {}");
+    public static NACCommonErrorCode DATA_VALIDATION_ERROR = new NACCommonErrorCode("112217",
+            "Unable to save the {} data in the Cassandra DB  , Error message {}");
 
     /*************************************************************************
      * Elastic Search Error Codes start here [5001 - ]
