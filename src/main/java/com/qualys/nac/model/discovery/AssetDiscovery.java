@@ -56,8 +56,6 @@ public class AssetDiscovery {
 
     private Snmp snmp;
 
-    private Persona persona;
-
     private Long discovered;
 
     private Long lastSeen;
