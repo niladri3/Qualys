@@ -13,7 +13,8 @@ public enum MessageType {
     LOG("/logs"),
     VERSION("/version"),
     POLL("/poll"),
-    FACTORY_RESET("/factoryreset");
+    FACTORY_RESET("/factoryreset"),
+    IP_RELEASE("/iprelease");
 
     private String servletPath;
 

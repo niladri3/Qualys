@@ -13,7 +13,7 @@ import java.util.List;
 public class AssetPayload implements Serializable     {
     private String customerUuid;
     private String leId;
-    private List<Asset> assets;
+    private Asset asset;
 
 
     @Override

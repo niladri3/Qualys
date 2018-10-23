@@ -7,8 +7,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -18,7 +16,7 @@ public class AssetDiscoveryPayload {
 
     private String customerUuid;
 
-    private List<AssetDiscovery> assetDiscoveries;
+    private AssetDiscovery assetDiscovery;
 
     private Long timestamp;
 

@@ -54,6 +54,10 @@ public class AssetDiscovery {
 
     private Map<String, NetworkInterface> networkInterfaces;
 
+    private Snmp snmp;
+
+    private Persona persona;
+
     private Long discovered;
 
     private Long lastSeen;
