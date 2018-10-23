@@ -22,7 +22,10 @@ public class OperatingSystem {
         }
 
         OperatingSystem operatingSystem = (OperatingSystem) o;
-        return (operatingSystem.name.equals(name));
+        if (null != operatingSystem.name) {
+            return (operatingSystem.name.equalsIgnoreCase(name));
+        }
+        return false;
     }
 
     @Override
