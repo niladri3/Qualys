@@ -15,24 +15,30 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class JobAckPayload {
+public class ServiceJobAckPayload {
 
+    @NonNull
     private UUID id;
 
+    @NonNull
     private String customerUuid;
 
-    private String leId;
-
+    @NonNull
     private String activationCode;
 
+    @NonNull
     private Action action;
 
+    @NonNull
     private JobStatus status;
 
+    @NonNull
     private String module;
 
+    @NonNull
     private String message;
 
+    @NonNull
     private Long timestamp;
 
     @Override
