@@ -5,22 +5,24 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Map;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SystemInfo {
-    private String description;
+    private Map<String, AssetAttribute> description;
 
-    private String objectId;
+    private Map<String, AssetAttribute> objectId;
 
-    private Long uptime;
+    private Map<String, AssetAttribute> uptime;
 
-    private String contactPersonName;
+    private Map<String, AssetAttribute> contactPersonName;
 
-    private String name;
+    private Map<String, AssetAttribute> name;
 
-    private String location;
+    private Map<String, AssetAttribute> location;
 
-    private Long service;
+    private Map<String, AssetAttribute> service;
 }

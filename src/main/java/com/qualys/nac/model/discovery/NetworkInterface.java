@@ -3,6 +3,7 @@ package com.qualys.nac.model.discovery;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -17,5 +18,5 @@ public class NetworkInterface {
     private Boolean seenByArp;
     private Boolean seenByDHCP;
     private Long timestamp;
-    private String gatewayIp;
+    private List<String> gatewayIp;
 }
