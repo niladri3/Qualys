@@ -35,7 +35,7 @@ public class ServiceJobAckPayload {
     @NonNull
     private String module;
 
-    @NonNull
+
     private String message;
 
     @NonNull

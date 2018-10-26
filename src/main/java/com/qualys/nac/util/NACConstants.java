@@ -5,7 +5,7 @@ public class NACConstants {
     //Logging Constants
     public static final String CUSTOMER_UUID = "customerUuid";
     public static final String LE_ID = "leId";
-    public static final String LE_ASSET_ID = "leAssetId";
+    public static final String LE_ASSET_ID = "leAssetIdList";
     public static final String ASSET_UUID = "assetUuid";
     public static final String TIMESTAMP = "timestamp";
 
