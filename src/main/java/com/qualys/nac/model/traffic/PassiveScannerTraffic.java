@@ -1,13 +1,25 @@
 package com.qualys.nac.model.traffic;
 
-import lombok.*;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+import java.util.UUID;
+
 
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
 @Builder
-@Data
+@lombok.Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class PassiveScannerTraffic {
+
+    private UUID ID;
+
+    private String eventType;
 
     private String clientId;
 
@@ -16,6 +28,8 @@ public class PassiveScannerTraffic {
     private String clientIp;
 
     private String serverIp;
+
+    private Integer clientPort;
 
     private Integer serverPort;
 
@@ -35,6 +49,10 @@ public class PassiveScannerTraffic {
 
     private Long timestamp;
 
+    private String type;
+
+    private Data data;
+
     @Override
     public boolean equals(Object o) {
 
@@ -50,6 +68,7 @@ public class PassiveScannerTraffic {
                 passiveScannerTraffic.clientIp.equals(clientIp) &&
                 passiveScannerTraffic.serverIp.equals(serverIp) &&
                 passiveScannerTraffic.serverPort.equals(serverPort) &&
+                passiveScannerTraffic.clientPort.equals(clientPort) &&
                 passiveScannerTraffic.protocol.equals(protocol));
     }
 
@@ -57,10 +76,11 @@ public class PassiveScannerTraffic {
     public int hashCode() {
         return clientId.hashCode() +
                 serverId.hashCode() +
-                clientIp. hashCode() +
+                clientIp.hashCode() +
                 serverIp.hashCode() +
                 protocol.hashCode() +
-                serverPort;
+                serverPort
+                + clientPort;
     }
 
 }
