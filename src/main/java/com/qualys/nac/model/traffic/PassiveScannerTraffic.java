@@ -68,6 +68,7 @@ public class PassiveScannerTraffic {
                 passiveScannerTraffic.clientIp.equals(clientIp) &&
                 passiveScannerTraffic.serverIp.equals(serverIp) &&
                 passiveScannerTraffic.serverPort.equals(serverPort) &&
+                passiveScannerTraffic.clientPort.equals(clientPort) &&
                 passiveScannerTraffic.protocol.equals(protocol));
     }
 
@@ -78,7 +79,8 @@ public class PassiveScannerTraffic {
                 clientIp.hashCode() +
                 serverIp.hashCode() +
                 protocol.hashCode() +
-                serverPort;
+                serverPort
+                + clientPort;
     }
 
 }
