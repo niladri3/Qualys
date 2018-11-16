@@ -30,6 +30,6 @@ public class OperatingSystem {
 
     @Override
     public int hashCode() {
-        return name.hashCode();
+        return name.toLowerCase().hashCode();
     }
 }

@@ -37,7 +37,7 @@ public class Device {
     @Override
     public int hashCode() {
         if (null != brandName & null != modelName)
-            return brandName.hashCode() + modelName.hashCode();
+            return brandName.toLowerCase().hashCode() + modelName.toLowerCase().hashCode();
         else
             return 0;
     }
