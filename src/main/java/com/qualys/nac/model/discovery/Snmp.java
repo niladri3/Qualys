@@ -1,11 +1,11 @@
 package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import info.archinnov.achilles.annotations.JSON;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 @Data
 @Builder
 @NoArgsConstructor
