@@ -2,11 +2,10 @@ package com.qualys.nac.model.traffic;
 
 import lombok.Data;
 
-import java.util.Set;
-
 @Data
 public class HTTP {
-    private Set<String> hosts;
-    private Set<String> uris;
-    private Set<String> clientUas;
+    private String host;
+    private String uri;
+    private String clientUa;
+    private String xForwardedFor;
 }

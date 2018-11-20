@@ -5,11 +5,11 @@ import lombok.Data;
 import java.util.Set;
 @Data
 public class SSL {
+    private String serverName;
     private String serialNumber;
     private String issuer;
-    private Set<String> serverNames;
-    private Set<String> serverCommonNames;
-    private Set<String> clientCommonNames;
-    private Set<String> serverSanDnsNames;
-    private Set<String> clientSanDnsNames;
+    private String serverSubjectName;
+    private String clientSubjectName;
+    private Set<String> serverDnsNames;
+    private Set<String> clientDnsNames;
 }

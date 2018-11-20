@@ -5,20 +5,82 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.io.Serializable;
-import java.util.List;
+import java.util.UUID;
 
-@Data
+
+@NoArgsConstructor
 @AllArgsConstructor
-@JsonInclude(JsonInclude.Include.NON_NULL)
 @Builder
-public class PassiveScannerTrafficPayload implements Serializable     {
-    private String customerUuid;
+@lombok.Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class PassiveScannerTrafficPayload {
+
+
+    private UUID id;
+
     private String leId;
+
     private Long timestamp;
-    private PassiveScannerTraffic passiveScannerTrafficFlow;
+
+    private String eventType;
+
+    private String clientId;
+
+    private String serverId;
+
+    private String clientIp;
+
+    private String serverIp;
+
+    private Integer clientPort;
+
+    private Integer serverPort;
+
+    private String protocol;
+
+    private Long txBytes;
+
+    private Long txPkts;
+
+    private Long rxBytes;
+
+    private Long rxPkts;
+
+    private String type;
+
+    private Data data;
+
+    @Override
+    public boolean equals(Object o) {
+
+        if (o == this) return true;
+        if (!(o instanceof PassiveScannerTrafficPayload)) {
+            return false;
+        }
+
+        PassiveScannerTrafficPayload passiveScannerTraffic = (PassiveScannerTrafficPayload) o;
+
+        return (passiveScannerTraffic.clientId.equals(clientId) &&
+                passiveScannerTraffic.serverId.equals(serverId) &&
+                passiveScannerTraffic.clientIp.equals(clientIp) &&
+                passiveScannerTraffic.serverIp.equals(serverIp) &&
+                passiveScannerTraffic.serverPort.equals(serverPort) &&
+                passiveScannerTraffic.clientPort.equals(clientPort) &&
+                passiveScannerTraffic.protocol.equals(protocol));
+    }
+
+    @Override
+    public int hashCode() {
+        return clientId.hashCode() +
+                serverId.hashCode() +
+                clientIp.hashCode() +
+                serverIp.hashCode() +
+                protocol.hashCode() +
+                serverPort
+                + clientPort;
+    }
 
     @Override
     public String toString() {
@@ -28,4 +90,5 @@ public class PassiveScannerTrafficPayload implements Serializable     {
             return null;
         }
     }
+
 }
