@@ -15,7 +15,7 @@ import java.util.UUID;
 @Builder
 @lombok.Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class PassiveScannerTrafficPayload {
+public class PassiveScannerTraffic {
 
 
     private UUID id;
@@ -56,11 +56,11 @@ public class PassiveScannerTrafficPayload {
     public boolean equals(Object o) {
 
         if (o == this) return true;
-        if (!(o instanceof PassiveScannerTrafficPayload)) {
+        if (!(o instanceof PassiveScannerTraffic)) {
             return false;
         }
 
-        PassiveScannerTrafficPayload passiveScannerTraffic = (PassiveScannerTrafficPayload) o;
+        PassiveScannerTraffic passiveScannerTraffic = (PassiveScannerTraffic) o;
 
         return (passiveScannerTraffic.clientId.equals(clientId) &&
                 passiveScannerTraffic.serverId.equals(serverId) &&

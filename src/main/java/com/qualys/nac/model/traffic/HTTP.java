@@ -7,5 +7,5 @@ public class HTTP {
     private String host;
     private String uri;
     private String clientUa;
-    private String x_forwarded_for;
+    private String xforwardedFor;
 }
