@@ -7,7 +7,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class SnmpMib {
+public class SnmpDevice {
     private String sysOID;
     private String vendor;
     private String model;
