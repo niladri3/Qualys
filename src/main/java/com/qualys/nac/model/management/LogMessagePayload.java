@@ -8,12 +8,14 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.List;
+import java.util.UUID;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class LogMessagePayload {
+    private UUID id;
     private String leId;
 
     // Not supposed to be included in request body of PassiveScanner event message payload.
