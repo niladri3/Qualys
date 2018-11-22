@@ -4,6 +4,6 @@ import lombok.Data;
 
 @Data
 public class Answer {
-    private String answers;
-    private String ttl;
+    private String answer;
+    private Long ttl;
 }

@@ -5,20 +5,19 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
-import java.util.List;
 
-@Data
+@NoArgsConstructor
 @AllArgsConstructor
-@JsonInclude(JsonInclude.Include.NON_NULL)
 @Builder
-public class PassiveScannerTrafficPayload implements Serializable     {
-    private String customerUuid;
-    private String leId;
-    private Long timestamp;
-    private PassiveScannerTraffic passiveScannerTrafficFlow;
+@lombok.Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class PassiveScannerTrafficPayload implements Serializable {
+
+    String customerUuid;
+    PassiveScannerTraffic passiveScannerTraffic;
 
     @Override
     public String toString() {
