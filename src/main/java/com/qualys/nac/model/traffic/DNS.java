@@ -2,7 +2,6 @@ package com.qualys.nac.model.traffic;
 
 import lombok.Data;
 
-import java.util.Map;
 import java.util.Set;
 
 @Data

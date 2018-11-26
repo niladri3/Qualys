@@ -1,23 +1,28 @@
 package com.qualys.nac.model.traffic;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
-import lombok.ToString;
 
 import java.util.UUID;
 
 
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString
 @Builder
 @lombok.Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PassiveScannerTraffic {
 
-    private UUID ID;
+
+    private UUID id;
+
+    private String leId;
+
+    private Long timestamp;
 
     private String eventType;
 
@@ -35,10 +40,6 @@ public class PassiveScannerTraffic {
 
     private String protocol;
 
-    private String serverApplication;
-
-    private String serverName;
-
     private Long txBytes;
 
     private Long txPkts;
@@ -46,8 +47,6 @@ public class PassiveScannerTraffic {
     private Long rxBytes;
 
     private Long rxPkts;
-
-    private Long timestamp;
 
     private String type;
 
@@ -81,6 +80,15 @@ public class PassiveScannerTraffic {
                 protocol.hashCode() +
                 serverPort
                 + clientPort;
+    }
+
+    @Override
+    public String toString() {
+        try {
+            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+        } catch (JsonProcessingException jpe) {
+            return null;
+        }
     }
 
 }
