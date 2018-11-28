@@ -11,11 +11,13 @@ public class Device {
     private String brandName;
     private String modelName;
     private Double score;
+    private String type;
 
-    public Device(String brandName, String modelName, Double score) {
+    public Device(String brandName, String modelName, Double score, String type) {
         this.brandName = brandName;
         this.modelName = modelName;
         this.score = score;
+        this.type = type;
     }
 
     @Override
@@ -37,7 +39,7 @@ public class Device {
     @Override
     public int hashCode() {
         if (null != brandName & null != modelName)
-            return brandName.hashCode() + modelName.hashCode();
+            return brandName.toLowerCase().hashCode() + modelName.toLowerCase().hashCode();
         else
             return 0;
     }
