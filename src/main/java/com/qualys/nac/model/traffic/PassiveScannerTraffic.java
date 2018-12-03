@@ -52,6 +52,8 @@ public class PassiveScannerTraffic {
 
     private Data data;
 
+    private String application;
+
     @Override
     public boolean equals(Object o) {
 
