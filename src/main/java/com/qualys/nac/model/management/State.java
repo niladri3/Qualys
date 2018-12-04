@@ -7,5 +7,6 @@ public enum State {
     ACTIVE,
     INACTIVE,
     CONNECTED,
-    DEREGISTERED
+    DEREGISTERED,
+    DELETED
 }
