@@ -17,7 +17,7 @@
 package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.qualys.nac.util.SpringContextUtil;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Data;
 import lombok.NonNull;
 
@@ -42,7 +42,7 @@ public class ClientAckMessage {
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (JsonProcessingException jpe) {
             return null;
         }
