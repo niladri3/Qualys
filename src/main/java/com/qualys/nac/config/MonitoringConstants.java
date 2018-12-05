@@ -49,4 +49,18 @@ public class MonitoringConstants {
     public static final String JOB_TIMER = METRIC_PREFIX + JOB_PREFIX + NAME_SEPARATOR + "timer";
     public static final String JOB_COUNT = METRIC_PREFIX + JOB_PREFIX + NAME_SEPARATOR + "count";
     //-------------------------------------------------------------------------------
+
+    // Cassandra
+    public static final String CASSANDRA_PREFIX = "cassandra";
+    public static final String CASSANDRA_UPDATES = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "updates" +
+            MonitoringConstants.NAME_SEPARATOR;
+    public static final String CASSANDRA_READS = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "reads" +
+            MonitoringConstants.NAME_SEPARATOR;
+    //-------------------------------------------------------------------------------
+
+    // Kafka Metrics
+    public static final String KAFKA_PREFIX = "kafka";
+    public static final String KAFKA_WRITE_DROPS_PREFIX = KAFKA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "WRITE_DROPS"
+            + MonitoringConstants.NAME_SEPARATOR;
+    //-------------------------------------------------------------------------------
 }
