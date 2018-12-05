@@ -17,7 +17,7 @@ public class DeregistrationPayloadDeserializer implements Deserializer<Deregistr
 
     @Override
     public void configure(Map<String, ?> configs, boolean isKey) {
-        objectMapper = SpringContextUtil.getObjectMapper();
+        objectMapper = new ObjectMapper();
         LoggingService loggingService = (LoggingService) SpringContextUtil.getBean(LoggingService.class);
         logger = loggingService.getLogger(DeregistrationPayloadDeserializer.class);
     }

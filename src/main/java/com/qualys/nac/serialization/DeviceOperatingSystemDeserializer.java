@@ -17,7 +17,7 @@ public class DeviceOperatingSystemDeserializer implements Deserializer<DeviceOpe
 
     @Override
     public void configure(Map<String, ?> configs, boolean isKey) {
-        jacksonObjectMapper = SpringContextUtil.getObjectMapper();
+        jacksonObjectMapper = new ObjectMapper();
         LoggingService loggingService = (LoggingService) SpringContextUtil.getBean(LoggingService.class);
         logger = loggingService.getLogger(DeviceOperatingSystemDeserializer.class);
     }
