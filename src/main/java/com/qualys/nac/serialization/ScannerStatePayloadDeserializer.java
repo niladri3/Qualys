@@ -19,7 +19,7 @@ public class ScannerStatePayloadDeserializer implements Deserializer<StatePayloa
 
     @Override
     public void configure(Map<String, ?> configs, boolean isKey) {
-        objectMapper = SpringContextUtil.getObjectMapper();
+        objectMapper = new ObjectMapper();
         LoggingService loggingService = (LoggingService) SpringContextUtil.getBean(LoggingService.class);
         logger = loggingService.getLogger(ScannerStatePayloadDeserializer.class);
     }
