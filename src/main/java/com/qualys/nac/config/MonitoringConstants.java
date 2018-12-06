@@ -56,6 +56,10 @@ public class MonitoringConstants {
             MonitoringConstants.NAME_SEPARATOR;
     public static final String CASSANDRA_READS = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "reads" +
             MonitoringConstants.NAME_SEPARATOR;
+    public static final String CASSANDRA_READ_FAILURES = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "READ_FAILURES" + MonitoringConstants.NAME_SEPARATOR;
+    public static final String CASSANDRA_WRITE_FAILURES = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "WRITE_FAILURES" + MonitoringConstants.NAME_SEPARATOR;
     //-------------------------------------------------------------------------------
 
     // Kafka Metrics
