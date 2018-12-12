@@ -16,8 +16,8 @@ import java.io.Serializable;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PassiveScannerTrafficPayload implements Serializable {
 
-    String customerUuid;
-    PassiveScannerTraffic passiveScannerTraffic;
+    private String customerUuid;
+    private PassiveScannerTraffic passiveScannerTraffic;
 
     @Override
     public String toString() {
