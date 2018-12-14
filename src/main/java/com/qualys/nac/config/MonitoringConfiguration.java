@@ -56,7 +56,7 @@ public abstract class MonitoringConfiguration {
             Graphite graphite = new Graphite(graphiteHost, graphitePort);
             GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(prefix).build(graphite);
             if (graphiteHost != null && !graphiteHost.trim().equals("")) {
-                reporter.start(reporting_delay, TimeUnit.MILLISECONDS);
+                reporter.start(reporting_delay, TimeUnit.SECONDS);
             }
             return reporter;
         }
