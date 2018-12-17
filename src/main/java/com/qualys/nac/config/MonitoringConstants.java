@@ -67,4 +67,11 @@ public class MonitoringConstants {
     public static final String KAFKA_WRITE_DROPS_PREFIX = KAFKA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "WRITE_DROPS"
             + MonitoringConstants.NAME_SEPARATOR;
     //-------------------------------------------------------------------------------
+
+    // Redis
+    public static final String REDIS_PREFIX = "redis";
+    public static final String REDIS_WRITE_FAILURES = REDIS_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "WRITE_FAILURES";
+    public static final String REDIS_READ_FAILURES = REDIS_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "READ_FAILURES";
 }
