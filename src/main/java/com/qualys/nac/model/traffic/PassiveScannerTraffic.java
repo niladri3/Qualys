@@ -19,13 +19,10 @@ import java.util.UUID;
 public class PassiveScannerTraffic {
 
 
-    private UUID id;
 
     private String leId;
 
     private Long timestamp;
-
-    private String eventType;
 
     private String clientId;
 
