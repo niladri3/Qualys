@@ -3,12 +3,9 @@ package com.qualys.nac.model.traffic;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
-
-import java.util.UUID;
 
 
 @NoArgsConstructor
@@ -17,8 +14,6 @@ import java.util.UUID;
 @lombok.Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PassiveScannerTraffic {
-
-
 
     private String leId;
 
