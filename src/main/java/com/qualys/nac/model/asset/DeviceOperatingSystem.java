@@ -24,6 +24,9 @@ public class DeviceOperatingSystem {
     private String leId;
     private String leAssetId;
     private Long timestamp;
+    private String macAddress;
+    private String hostname;
+    private String address;
 
     /**
      * Operating System name and its corresponding attributes from User Agent string

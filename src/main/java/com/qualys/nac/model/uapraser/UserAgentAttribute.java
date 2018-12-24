@@ -21,6 +21,9 @@ public class UserAgentAttribute {
     private String customerUuid;
     private String leId;
     private String leAssetId;
+    private String macAddress;
+    private String hostname;
+    private String address;
     private Map<String, AssetAttribute> httpUserAgents;
     private Long timestamp;
 

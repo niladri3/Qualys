@@ -16,6 +16,9 @@ public class SnmpInfo {
     private SystemInfo systemInfo;
     private String customerUuid;
     private String leId;
+    private String macAddress;
+    private String hostname;
+    private String address;
 
     @Override
     public String toString() {
