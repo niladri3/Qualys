@@ -12,4 +12,5 @@ import lombok.Data;
 public class IPRelease {
     private String address;
     private String leAssetId;
+    private String reason;
 }
