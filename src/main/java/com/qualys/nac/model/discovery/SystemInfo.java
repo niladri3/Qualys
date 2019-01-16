@@ -1,6 +1,7 @@
 package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.asset.Asset;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -27,4 +28,8 @@ public class SystemInfo {
     private Map<String, AssetAttribute> location;
 
     private Map<String, AssetAttribute> service;
+
+    private Map<String, AssetAttribute> communityString;
+
+    private Map<String, AssetAttribute> version;
 }
