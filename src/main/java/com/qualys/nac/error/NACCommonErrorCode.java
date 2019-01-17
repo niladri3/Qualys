@@ -45,7 +45,7 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode CUSTOMER_UUID_NOT_PROVIDED = new NACCommonErrorCode("112205",
             "Invalid input - CustomerUuid is not provided.");
     public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("112206",
-            "The given customerUuid is not found.");
+            "The given customerUuid: {} is not found.");
     public static NACCommonErrorCode LEASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112207",
             "Invalid input - leAssetId is not provided.");
     public static NACCommonErrorCode ASSETUUID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112208",
