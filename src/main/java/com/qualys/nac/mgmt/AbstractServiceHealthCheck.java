@@ -14,7 +14,7 @@ import javax.annotation.PostConstruct;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-@Component(value = "fim-api-service")
+@Component(value = "nac-services")
 public abstract class AbstractServiceHealthCheck implements HealthIndicator {
 
     @Value("${spring.application.name}")
