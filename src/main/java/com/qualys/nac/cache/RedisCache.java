@@ -233,15 +233,23 @@ public class RedisCache implements Cache {
 
     @Override
     public Boolean exists(String k) throws RedisException {
-        return client.exists((KEY_PREFIX + k).trim());
+        try {
+            return client.exists((KEY_PREFIX + k).trim());
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
     }
 
     @Override
     public Long del(String k) throws RedisException {
-        if (k == null || k.isEmpty())
-            return 0L;
+        try {
+            if (k == null || k.isEmpty())
+                return 0L;
 
-        return client.del((KEY_PREFIX + k).trim());
+            return client.del((KEY_PREFIX + k).trim());
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
     }
 
     @Override
@@ -258,18 +266,26 @@ public class RedisCache implements Cache {
 
     @Override
     public Long expire(String k, int seconds) throws RedisException {
-        if (k == null || k.isEmpty() || seconds < -1)
-            return 0L;
+        try {
+            if (k == null || k.isEmpty() || seconds < -1)
+                return 0L;
 
-        return client.expire((KEY_PREFIX + k).trim(), seconds);
+            return client.expire((KEY_PREFIX + k).trim(), seconds);
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
     }
 
     @Override
     public Long expireAt(String k, Long unixTime) throws RedisException {
-        if (k == null || k.isEmpty() || unixTime <= 0L)
-            return 0L;
+        try {
+            if (k == null || k.isEmpty() || unixTime <= 0L)
+                return 0L;
 
-        return client.expireAt((KEY_PREFIX + k).trim(), unixTime);
+            return client.expireAt((KEY_PREFIX + k).trim(), unixTime);
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
     }
 
     @Override
