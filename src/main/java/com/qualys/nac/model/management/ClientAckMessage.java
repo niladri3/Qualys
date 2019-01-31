@@ -18,12 +18,16 @@ package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
 
 import java.util.UUID;
 
 @Data
+@Builder
+@AllArgsConstructor
 public class ClientAckMessage {
 
     @NonNull
