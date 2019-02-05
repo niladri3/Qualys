@@ -17,6 +17,7 @@ import java.util.UUID;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class IPReleasePayload {
 
+    @NonNull
     private UUID id;
 
     private String customerUuid;
