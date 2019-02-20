@@ -31,6 +31,18 @@ public class PassiveScannerTraffic {
 
     private Integer serverPort;
 
+    private String clientHostname;
+
+    private String clientMacaddress;
+
+    private String serverHostname;
+
+    private String serverMacaddress;
+
+    private Boolean clientIsMobile;
+
+    private Boolean serverIsMobile;
+
     private String protocol;
 
     private Long txBytes;
