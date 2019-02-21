@@ -43,6 +43,9 @@ public abstract class MonitoringConfiguration {
     @Value("${graphite.prefix:na}")
     private String prefix;
 
+    @Value("${graphite.enabled:true}")
+    private Boolean enabled;
+
     @SuppressWarnings("SpringJavaAutowiringInspection")
     @Autowired
     private MetricRegistry registry;
@@ -52,11 +55,12 @@ public abstract class MonitoringConfiguration {
 
     @Bean
     public GraphiteReporter graphiteReporter() {
-        if (!"na".equals(graphiteHost)) {
+        if (!"na".equals(graphiteHost) && null != enabled && enabled) {
             Graphite graphite = new Graphite(graphiteHost, graphitePort);
             GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(prefix).build(graphite);
             if (graphiteHost != null && !graphiteHost.trim().equals("")) {
-                reporter.start(reporting_delay, TimeUnit.SECONDS);
+                reporter.start(reporting_delay, TimeUnit.MILLISECONDS);
+
             }
             return reporter;
         }
@@ -64,9 +68,9 @@ public abstract class MonitoringConfiguration {
     }
 
     /*
-    * Method, if called, creates all the metrics with reflections,
-    * by using the metric or field names
-    */
+     * Method, if called, creates all the metrics with reflections,
+     * by using the metric or field names
+     */
     protected void initialize(Field[] fields) {
         boolean isAccessible;
         for (Field field : fields) {
@@ -98,9 +102,9 @@ public abstract class MonitoringConfiguration {
     }
 
     /*
-    * Annotation class to give metric name,
-    * the metric with value of this annotation would be created dynamically
-    */
+     * Annotation class to give metric name,
+     * the metric with value of this annotation would be created dynamically
+     */
     @Target({ElementType.FIELD})
     @Retention(RetentionPolicy.RUNTIME)
     public @interface MetricName {
