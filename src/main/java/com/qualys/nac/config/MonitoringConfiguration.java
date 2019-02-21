@@ -43,8 +43,8 @@ public abstract class MonitoringConfiguration {
     @Value("${graphite.prefix:na}")
     private String prefix;
 
-    @Value("${graphite.enable:true}")
-    private Boolean enable;
+    @Value("${graphite.enabled:true}")
+    private Boolean enabled;
 
     @SuppressWarnings("SpringJavaAutowiringInspection")
     @Autowired
@@ -55,7 +55,7 @@ public abstract class MonitoringConfiguration {
 
     @Bean
     public GraphiteReporter graphiteReporter() {
-        if (!"na".equals(graphiteHost) && null != enable && enable) {
+        if (!"na".equals(graphiteHost) && null != enabled && enabled) {
             Graphite graphite = new Graphite(graphiteHost, graphitePort);
             GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(prefix).build(graphite);
             if (graphiteHost != null && !graphiteHost.trim().equals("")) {
