@@ -50,11 +50,11 @@ public class AssetDiscovery {
 
     private Map<String, AssetAttribute> vendorClassDHCPReq;
 
+    //SYN ACK signatures
+    private Map<String, AssetAttribute> ipTcpUdpSynAckSignatures;
+
     //Network Interfaces
-
     private Map<String, NetworkInterface> networkInterfaces;
-
-    private Snmp snmp;
 
     private Long discovered;
 
