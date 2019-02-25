@@ -22,25 +22,20 @@ public class Device {
 
     @Override
     public boolean equals(Object o) {
-
         if (o == this) return true;
         if (!(o instanceof Device)) {
             return false;
         }
 
         Device device = (Device) o;
-        if (null != device.brandName && null != device.modelName) {
-            return (device.brandName.equalsIgnoreCase(brandName) && device.modelName.equalsIgnoreCase(modelName));
-        }
-
-        return false;
+        if (null != brandName ? !brandName.equalsIgnoreCase(device.brandName) : device.brandName != null) return false;
+        return modelName != null ? modelName.equalsIgnoreCase(device.modelName) : device.modelName == null;
     }
 
     @Override
     public int hashCode() {
-        if (null != brandName & null != modelName)
-            return brandName.toLowerCase().hashCode() + modelName.toLowerCase().hashCode();
-        else
-            return 0;
+        int result = (null != brandName ? brandName.toLowerCase().hashCode() : 0);
+        result = 31 * result + (modelName != null ? modelName.toLowerCase().hashCode() : 0);
+        return result;
     }
 }
