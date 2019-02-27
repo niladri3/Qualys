@@ -31,6 +31,8 @@ public class Asset {
 
     private String hostname;
 
+    private String domainName;
+
     private String netbiosName;
 
     private Set<OperatingSystem> probableOperatingSystems;

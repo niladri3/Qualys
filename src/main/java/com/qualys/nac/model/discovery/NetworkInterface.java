@@ -2,9 +2,9 @@ package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
+import lombok.Data;
 
 import java.util.List;
-import java.util.Map;
 
 @Data
 @NoArgsConstructor
