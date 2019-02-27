@@ -17,7 +17,7 @@ public class Lldp {
 
     private Map<String, AssetAttribute> softwareVersion;
 
-    private Map<String, AssetAttribute> portId;
+    private Map<String, AssetMacaddressAttribute> portId;
 
     private Map<String, AssetAttribute> capabilities;
 }

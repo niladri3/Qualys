@@ -1,11 +1,11 @@
 package com.qualys.nac.model.discovery;
 
 import com.qualys.nac.model.EventType;
-import lombok.Data;
 
+import java.util.List;
 import java.util.Map;
 
-@Data
+@lombok.Data
 public class AssetDiscovery {
 
     private EventType eventType;
@@ -17,6 +17,8 @@ public class AssetDiscovery {
     private String macAddress;
 
     private String hostname;
+
+    private String domainName;
 
     //TCP IP fingerprints
 
@@ -52,6 +54,10 @@ public class AssetDiscovery {
 
     //SYN ACK signatures
     private Map<String, AssetAttribute> ipTcpUdpSynAckSignatures;
+
+    private List<String> types;
+
+    private Data data;
 
     //Network Interfaces
     private Map<String, NetworkInterface> networkInterfaces;

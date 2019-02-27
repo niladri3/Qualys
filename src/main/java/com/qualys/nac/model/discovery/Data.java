@@ -14,4 +14,8 @@ public class Data {
 
     private Snmp snmp;
 
+    private Cdp cdp;
+
+    private Lldp lldp;
+
 }

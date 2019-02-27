@@ -18,7 +18,7 @@ public class Cdp {
 
     private Map<String, AssetAttribute> platform;
 
-    private Map<String, AssetAttribute> portId;
+    private Map<String, AssetMacaddressAttribute> portId;
 
     private Map<String, AssetAttribute> capabilities;
 }
