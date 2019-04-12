@@ -55,4 +55,6 @@ public class Asset {
 
     private Long assetFirstSeen;
 
+    private Feedback feedback;
+
 }
