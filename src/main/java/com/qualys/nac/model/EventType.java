@@ -4,5 +4,6 @@ public enum EventType {
     INSERT,
     UPDATE,
     DELETE,
-    RELEASE_IP;
+    RELEASE_IP,
+    FEEDBACK
 }
