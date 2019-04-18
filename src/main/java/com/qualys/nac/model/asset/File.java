@@ -1,12 +1,12 @@
 package com.qualys.nac.model.asset;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
-@Builder
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@AllArgsConstructor
+@Builder
 public class File {
 
     private String name;

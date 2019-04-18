@@ -1,26 +1,29 @@
 package com.qualys.nac.model.asset;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.management.JobStatus;
 import lombok.*;
 
 import java.util.List;
 
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
-@Builder
+
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@AllArgsConstructor
+@Builder
 public class Pcap {
 
     private JobStatus status;
 
     private String error;
 
-    private boolean capture;
+    private Boolean capture;
 
     private String command;
 
     private Long timestamp;
 
     private List<File> files;
+
+
 }
