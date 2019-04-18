@@ -13,18 +13,18 @@ import java.util.UUID;
 
 @Data
 @Builder
-@AllArgsConstructor
-@NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@AllArgsConstructor
 public class FileMetadataPayload {
 
     private String customerUuid;
     private String leId;
     private UUID jobId;
     //file id that will be created by the cloud
-    private UUID id;
+    private String name;
     private Integer part;
     private Integer totalParts;
+    private String downloadUrl;
     private Long timestamp;
 
     @Override
