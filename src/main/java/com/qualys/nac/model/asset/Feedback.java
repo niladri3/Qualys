@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
@@ -16,7 +15,7 @@ public class Feedback {
 
     private boolean isNew;
 
-    private Long submitted;
+    private Long timestamp;
 
     private SystemValues systemValues;
 
