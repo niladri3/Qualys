@@ -14,4 +14,9 @@ public enum JobStatus {
 
         this.status = i;
     }
+
+    public int getStatus() {
+        return status;
+    }
+
 }
