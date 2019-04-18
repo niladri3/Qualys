@@ -15,7 +15,7 @@ public class Pcap {
 
     private JobStatus status;
 
-    private String error;
+    private String message;
 
     private Boolean capture;
 
@@ -24,6 +24,5 @@ public class Pcap {
     private Long timestamp;
 
     private List<File> files;
-
 
 }

@@ -14,6 +14,8 @@ public class Feedback {
 
     private boolean agrees;
 
+    private boolean isNew;
+
     private Long submitted;
 
     private SystemValues systemValues;
