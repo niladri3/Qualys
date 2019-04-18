@@ -1,5 +1,7 @@
 package com.qualys.nac.model;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.asset.Pcap;
 import com.qualys.nac.model.asset.SuggestedChange;
 import com.qualys.nac.model.asset.SystemValues;
@@ -12,12 +14,19 @@ import lombok.*;
 public class FeedbackPayload {
 
     private String customerUuid;
-    //required for assetService
-    private String assetUuid;
     private Long timestamp;
     private Boolean agrees;
     private Boolean isNew;
     private SystemValues systemValues;
     private SuggestedChange suggestedChange;
     private Pcap pcap;
+
+    @Override
+    public String toString() {
+        try {
+            return new ObjectMapper().writeValueAsString(this);
+        } catch (JsonProcessingException jpe) {
+            return null;
+        }
+    }
 }
