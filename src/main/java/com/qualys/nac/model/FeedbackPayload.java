@@ -13,7 +13,7 @@ import lombok.*;
 @Data
 public class FeedbackPayload {
 
-    private String customerUuid;
+    private String customerUUID;
     private Long timestamp;
     private Boolean agrees;
     private Boolean isNew;
