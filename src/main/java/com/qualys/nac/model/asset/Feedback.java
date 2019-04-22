@@ -19,7 +19,7 @@ public class Feedback {
 
     private SystemValues systemValues;
 
-    private SuggestedChange suggestedChange;
+    private SuggestedChanges suggestedChanges;
 
     private Pcap pcap;
 }
