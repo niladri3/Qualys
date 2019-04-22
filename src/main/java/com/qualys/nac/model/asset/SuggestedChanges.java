@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @AllArgsConstructor
 @Builder
-public class SuggestedChange {
+public class SuggestedChanges {
 
     private String operatingSystem;
 

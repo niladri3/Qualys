@@ -3,7 +3,7 @@ package com.qualys.nac.model;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.asset.Pcap;
-import com.qualys.nac.model.asset.SuggestedChange;
+import com.qualys.nac.model.asset.SuggestedChanges;
 import com.qualys.nac.model.asset.SystemValues;
 import lombok.*;
 
@@ -18,7 +18,7 @@ public class FeedbackPayload {
     private Boolean agrees;
     private Boolean isNew;
     private SystemValues systemValues;
-    private SuggestedChange suggestedChange;
+    private SuggestedChanges suggestedChanges;
     private Pcap pcap;
 
     @Override
