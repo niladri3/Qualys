@@ -25,6 +25,7 @@ public class ConsulHealthChecker extends AbstractHealthChecker {
         try {
             Response e = consulClient.getAgentSelf();
             Self.Config config = ((Self)e.getValue()).getConfig();
+            Self.DebugConfig debugConfig = ((Self) e.getValue()).getDebugConfig();
             Response services = consulClient.getCatalogServices(QueryParams.DEFAULT);
 
             healthMap.put(STATUS, HealthStatus.UP);
@@ -37,9 +38,8 @@ public class ConsulHealthChecker extends AbstractHealthChecker {
             }
             healthMap.put("nodeName", config.getNodeName());
             healthMap.put("datacenter", config.getDatacenter());
-            healthMap.put("advertiseAddress", config.getAdvertiseAddress());
-            healthMap.put("bindAddress", config.getBindAddress());
-            healthMap.put("clientAddress", config.getClientAddress());
+            healthMap.put("bindAddress", debugConfig.getBindAddress());
+            healthMap.put("clientAddress", debugConfig.getClientAddresses());
         } catch (Exception e) {
             healthMap.put(STATUS, HealthStatus.DOWN);
             healthMap.put(UP_COUNT, consul_successCounter.get());

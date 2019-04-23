@@ -2,8 +2,8 @@ package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.EventType;
-import com.qualys.nac.util.SpringContextUtil;
 import lombok.Data;
 
 /**
@@ -22,7 +22,7 @@ public class DeregistrationPayload {
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (JsonProcessingException jpe) {
             return null;
         }

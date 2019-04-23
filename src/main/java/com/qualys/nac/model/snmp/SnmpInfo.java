@@ -2,8 +2,8 @@ package com.qualys.nac.model.snmp;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.discovery.SystemInfo;
-import com.qualys.nac.util.SpringContextUtil;
 import lombok.*;
 
 @Data
@@ -16,11 +16,14 @@ public class SnmpInfo {
     private SystemInfo systemInfo;
     private String customerUuid;
     private String leId;
+    private String macAddress;
+    private String hostname;
+    private String address;
 
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (JsonProcessingException jpe) {
             return null;
         }

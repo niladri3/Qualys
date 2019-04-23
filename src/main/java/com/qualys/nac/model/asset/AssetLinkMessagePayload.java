@@ -2,7 +2,7 @@ package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.qualys.nac.util.SpringContextUtil;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -33,7 +33,7 @@ public class AssetLinkMessagePayload {
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (JsonProcessingException jpe) {
             return null;
         }

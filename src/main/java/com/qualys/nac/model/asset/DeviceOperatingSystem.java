@@ -1,9 +1,9 @@
 package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
-import com.qualys.nac.util.SpringContextUtil;
 import lombok.*;
 
 import java.io.IOException;
@@ -24,6 +24,9 @@ public class DeviceOperatingSystem {
     private String leId;
     private String leAssetId;
     private Long timestamp;
+    private String macAddress;
+    private String hostname;
+    private String address;
 
     /**
      * Operating System name and its corresponding attributes from User Agent string
@@ -48,7 +51,7 @@ public class DeviceOperatingSystem {
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (IOException e) {
             return null;
         }

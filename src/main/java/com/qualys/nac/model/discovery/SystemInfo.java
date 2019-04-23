@@ -27,4 +27,8 @@ public class SystemInfo {
     private Map<String, AssetAttribute> location;
 
     private Map<String, AssetAttribute> service;
+
+    private Map<String, AssetAttribute> communityString;
+
+    private Map<String, AssetAttribute> version;
 }

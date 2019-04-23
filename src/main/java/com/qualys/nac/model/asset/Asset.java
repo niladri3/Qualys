@@ -31,6 +31,8 @@ public class Asset {
 
     private String hostname;
 
+    private String domainName;
+
     private String netbiosName;
 
     private Set<OperatingSystem> probableOperatingSystems;
@@ -52,5 +54,7 @@ public class Asset {
     private Boolean isManaged;
 
     private Long assetFirstSeen;
+
+    private Feedback feedback;
 
 }

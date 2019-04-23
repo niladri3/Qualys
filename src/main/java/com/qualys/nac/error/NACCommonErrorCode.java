@@ -15,13 +15,10 @@ public class NACCommonErrorCode extends ErrorCode {
      *************************************************************************/
     public static NACCommonErrorCode INPUT_CANNOT_BE_NULL_OR_BLANK = new NACCommonErrorCode("112101", "Input for {} cannot be null or blank");
     public static NACCommonErrorCode ASSET_DISCOVERY_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112102", "Invalid input - Asset Discovery Payload cannot be null or empty.");
-    public static NACCommonErrorCode ASSET_DISCOVERIES_CANNOT_BE_NULL = new NACCommonErrorCode("112103", "Invalid input - AssetDiscoveries cannot be null or empty.");
-    public static NACCommonErrorCode TRAFFIC_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112104", "Invalid input - Traffic Payload cannot be null or empty.");
-    public static NACCommonErrorCode TRAFFIC_FLOWS_CANNOT_BE_NULL = new NACCommonErrorCode("112105", "Invalid input - TrafficFlows cannot be null or empty.");
-    public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("112106", "Invalid input - Ack Message cannot be null or empty.");
-    public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112107", "Invalid input - Payload cannot be null or empty.");
-    public static NACCommonErrorCode NO_IP_RELEASE_MESSAGES_PROVIDED = new NACCommonErrorCode("112108", "No list of IPs to release is provided from scanner {}");
-    public static NACCommonErrorCode IP_RELEASE_TIMESTAMP_NOT_PROVIDED = new NACCommonErrorCode("112109", "No timestamp provided in IP Release message from scanner {}");
+    public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("112103", "Invalid input - Ack Message cannot be null or empty.");
+    public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112104", "Invalid input - Payload cannot be null or empty.");
+    public static NACCommonErrorCode NO_IP_RELEASE_MESSAGES_PROVIDED = new NACCommonErrorCode("112105", "No list of IPs to release is provided from scanner {}");
+    public static NACCommonErrorCode IP_RELEASE_TIMESTAMP_NOT_PROVIDED = new NACCommonErrorCode("112106", "No timestamp provided in IP Release message from scanner {}");
 
     public static String INTERNAL_SERVER_ERROR = "Internal Server Error.";
     /*************************************************************************
@@ -41,42 +38,30 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode ASSET_DATA_CAN_NOT_BE_NULL = new NACCommonErrorCode("112201", "No asset data to publish to Kafka.");
     public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112202",
             "No Scanner ID provided in asset-discovery payload, can't publish to Kafka.");
-    public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("112203",
-            "No Scanner ID provided in traffic payload, can't publish to Kafka.");
-    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112204",
+    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112203",
             "No Customer ID provided in asset-discovery payload, can't publish to Kafka.");
-    public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_TRAFFIC_PAYLOAD = new NACCommonErrorCode("112205",
-            "No Customer ID provided in traffic payload, can't publish to Kafka.");
-    public static NACCommonErrorCode SCANNER_ID_NOT_PROVIDED = new NACCommonErrorCode("112206",
+    public static NACCommonErrorCode SCANNER_ID_NOT_PROVIDED = new NACCommonErrorCode("112204",
             "Invalid input - Passive Scanner id is not provided.");
-    public static NACCommonErrorCode CUSTOMER_UUID_NOT_PROVIDED = new NACCommonErrorCode("112207",
+    public static NACCommonErrorCode CUSTOMER_UUID_NOT_PROVIDED = new NACCommonErrorCode("112205",
             "Invalid input - CustomerUuid is not provided.");
-    public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("112208",
-            "The given customerUuid is not found.");
-    public static NACCommonErrorCode LEASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112209",
-            "Invalid input - leAssetIdList is not provided.");
-    public static NACCommonErrorCode ASSETUUID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112210",
+    public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("112206",
+            "The given customerUuid: {} is not found.");
+    public static NACCommonErrorCode LEASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112207",
+            "Invalid input - leAssetId is not provided.");
+    public static NACCommonErrorCode ASSETUUID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112208",
             "Invalid input - assetUuid can't be null.");
-    public static NACCommonErrorCode ACTIVATION_CODE_CAN_NOT_BE_NULL = new NACCommonErrorCode("112211",
+    public static NACCommonErrorCode ACTIVATION_CODE_CAN_NOT_BE_NULL = new NACCommonErrorCode("112209",
             "Invalid input - Activation code can not be null or empty.");
-    public static NACCommonErrorCode REDIS_OPERATION_FAILED = new NACCommonErrorCode("112212",
+    public static NACCommonErrorCode REDIS_OPERATION_FAILED = new NACCommonErrorCode("112210",
             "Unable to cache the data from topic:{} for key:{} payload:{}, ErrorMessage:{}");
-    public static NACCommonErrorCode POTENTIAL_BUG = new NACCommonErrorCode("112213",
+    public static NACCommonErrorCode POTENTIAL_BUG = new NACCommonErrorCode("112211",
             "This seems like bug in the code process. ErrorMessage: {}");
-    public static NACCommonErrorCode SCANNER_API_PASSWORD_CAN_NOT_BE_NULL = new NACCommonErrorCode("112214",
+    public static NACCommonErrorCode SCANNER_API_PASSWORD_CAN_NOT_BE_NULL = new NACCommonErrorCode("112212",
             "API Password can't be null or blank.");
-    public static NACCommonErrorCode DATA_IN_INCONSISTENT_STATE = new NACCommonErrorCode("112215",
+    public static NACCommonErrorCode DATA_IN_INCONSISTENT_STATE = new NACCommonErrorCode("112213",
             "{} is in inconsistent state on topic:{} for key:{} payload:{}, ErrorMessage:{}");
-    public static NACCommonErrorCode UNABLE_TO_PROCESS_DATA = new NACCommonErrorCode("112216",
+    public static NACCommonErrorCode UNABLE_TO_PROCESS_DATA = new NACCommonErrorCode("112214",
             "Unable to process the {} data on topic: {} for key: {} payload: {}, ErrorMessage: {}");
-    public static NACCommonErrorCode DATA_VALIDATION_ERROR = new NACCommonErrorCode("112217",
+    public static NACCommonErrorCode DATA_VALIDATION_ERROR = new NACCommonErrorCode("112215",
             "Unable to save the {} data in the Cassandra DB  , Error message {}");
-
-    /*************************************************************************
-     * Elastic Search Error Codes start here [5001 - ]
-     *************************************************************************/
-    public static NACCommonErrorCode UNABLE_TO_WRITE_TO_ELASTICSEARCH = new NACCommonErrorCode("5001", "Unable to write to Elasticsearch");
-    public static NACCommonErrorCode UNABLE_TO_READ_FROM_ELASTICSEARCH = new NACCommonErrorCode("5002", "Unable to read from Elasticsearch");
-    public static NACCommonErrorCode ELASTICSEARCH_NODE_NOT_AVAILABLE = new NACCommonErrorCode("5003", "Elasticsearch node not available");
-    public static NACCommonErrorCode ELASTICSEARCH_CONFIGURATION_IS_NOT_CORRECT = new NACCommonErrorCode("5004", "Elasticsearch configuration is not correct");
 }

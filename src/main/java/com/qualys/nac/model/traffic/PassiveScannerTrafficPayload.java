@@ -2,7 +2,7 @@ package com.qualys.nac.model.traffic;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.qualys.nac.util.SpringContextUtil;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
@@ -16,13 +16,13 @@ import java.io.Serializable;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PassiveScannerTrafficPayload implements Serializable {
 
-    String customerUuid;
-    PassiveScannerTraffic passiveScannerTraffic;
+    private String customerUuid;
+    private PassiveScannerTraffic passiveScannerTraffic;
 
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (JsonProcessingException jpe) {
             return null;
         }

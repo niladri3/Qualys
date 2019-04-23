@@ -2,9 +2,8 @@ package com.qualys.nac.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.qualys.nac.model.management.JobStatus;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.management.State;
-import com.qualys.nac.util.SpringContextUtil;
 import lombok.*;
 
 import java.util.UUID;
@@ -12,7 +11,6 @@ import java.util.UUID;
 
 @Data
 @AllArgsConstructor
-@NoArgsConstructor
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ServiceJobPayload {
@@ -42,7 +40,7 @@ public class ServiceJobPayload {
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (JsonProcessingException jpe) {
             return null;
         }

@@ -49,4 +49,29 @@ public class MonitoringConstants {
     public static final String JOB_TIMER = METRIC_PREFIX + JOB_PREFIX + NAME_SEPARATOR + "timer";
     public static final String JOB_COUNT = METRIC_PREFIX + JOB_PREFIX + NAME_SEPARATOR + "count";
     //-------------------------------------------------------------------------------
+
+    // Cassandra
+    public static final String CASSANDRA_PREFIX = "cassandra";
+    public static final String CASSANDRA_UPDATES = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "updates" +
+            MonitoringConstants.NAME_SEPARATOR;
+    public static final String CASSANDRA_READS = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "reads" +
+            MonitoringConstants.NAME_SEPARATOR;
+    public static final String CASSANDRA_READ_FAILURES = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "READ_FAILURES" + MonitoringConstants.NAME_SEPARATOR;
+    public static final String CASSANDRA_WRITE_FAILURES = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "WRITE_FAILURES" + MonitoringConstants.NAME_SEPARATOR;
+    //-------------------------------------------------------------------------------
+
+    // Kafka Metrics
+    public static final String KAFKA_PREFIX = "kafka";
+    public static final String KAFKA_WRITE_DROPS_PREFIX = KAFKA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "WRITE_DROPS"
+            + MonitoringConstants.NAME_SEPARATOR;
+    //-------------------------------------------------------------------------------
+
+    // Redis
+    public static final String REDIS_PREFIX = "redis";
+    public static final String REDIS_WRITE_FAILURES = REDIS_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "WRITE_FAILURES";
+    public static final String REDIS_READ_FAILURES = REDIS_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "READ_FAILURES";
 }
