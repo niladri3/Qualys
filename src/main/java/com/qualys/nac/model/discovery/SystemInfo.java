@@ -18,8 +18,6 @@ public class SystemInfo {
 
     private Map<String, AssetAttribute> objectId;
 
-    private Map<String, AssetAttribute> uptime;
-
     private Map<String, AssetAttribute> contactPersonName;
 
     private Map<String, AssetAttribute> name;
