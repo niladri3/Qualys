@@ -12,4 +12,10 @@ public class File {
     private String name;
 
     private String downloadUrl;
+
+    private Integer part;
+
+    private Integer totalParts;
+
+    private Long timestamp;
 }
