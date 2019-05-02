@@ -64,4 +64,6 @@ public class NACCommonErrorCode extends ErrorCode {
             "Unable to process the {} data on topic: {} for key: {} payload: {}, ErrorMessage: {}");
     public static NACCommonErrorCode DATA_VALIDATION_ERROR = new NACCommonErrorCode("112215",
             "Unable to save the {} data in the Cassandra DB  , Error message {}");
+    public static NACCommonErrorCode FAILED_TO_CLOSE_GRAPHITE_TIMER_CONTEXT = new NACCommonErrorCode("112216",
+            "Failed to close Graphite Timer, Error message: {}");
 }
