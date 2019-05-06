@@ -4,5 +4,5 @@ public enum FileUploadAction {
 
     PCAP,
     COLLECTTECHSUPPORTDATA,
-    CANCEL,
+    CANCEL
 }
