@@ -30,4 +30,5 @@ public class NACConstants {
 
     //kafkatopic
     public static String NAC_PASSIVE_SCANNER_JOB_ACK_TOPIC_NAME = "nac-passive-scanner-job-ack-topic-producer";
+    public final static String NAC_FILE_METADATA_TOPIC_NAME = "nac-file-metadata-topic-producer";
 }
