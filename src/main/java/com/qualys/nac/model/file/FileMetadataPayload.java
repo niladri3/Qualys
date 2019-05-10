@@ -2,6 +2,8 @@ package com.qualys.nac.model.file;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.management.JobStatus;
 import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -26,11 +28,13 @@ public class FileMetadataPayload {
     private Integer totalParts;
     private String downloadUrl;
     private Long timestamp;
+    private JobStatus pcapJobStatus;
+    private String message;
 
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (JsonProcessingException jpe) {
             return null;
         }
