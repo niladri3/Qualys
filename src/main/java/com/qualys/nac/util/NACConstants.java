@@ -30,10 +30,8 @@ public class NACConstants {
 
     //kafkatopic
     public static String NAC_PASSIVE_SCANNER_JOB_ACK_TOPIC_NAME = "nac-passive-scanner-job-ack-topic-producer";
-<<<<<<< Updated upstream
+    
     public final static String NAC_FILE_METADATA_TOPIC_NAME = "nac-file-metadata-topic-producer";
-=======
 
     public static String KAFKA_RETRY_MESSAGE = "Retrying kafka message : {} on topic : {} with key : {} for {} time";
->>>>>>> Stashed changes
 }
