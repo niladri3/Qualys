@@ -6,7 +6,8 @@ public enum JobStatus {
     SUBMITTED(3),
     INPROGRESS(4),
     SUCCESS(5),
-    FAILED(6);
+    FAILED(6),
+    DUMMY(7);
 
     private int status;
 
