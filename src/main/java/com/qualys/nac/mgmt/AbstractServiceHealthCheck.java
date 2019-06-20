@@ -55,9 +55,6 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
 
         boolean healthStatus = true;
         try {
-            //Check Consul
-            healthStatus = checkConsulHealth(builder, healthStatus);
-
             healthStatus = processHealth(builder, healthStatus);
         } catch (Exception e) {
             builder.down(e);
@@ -76,13 +73,6 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
     }
 
     abstract Boolean processHealth(Health.Builder builder, boolean healthStatus) throws Exception;
-
-    private boolean checkConsulHealth(Health.Builder builder, boolean healthStatus) {
-        Map<String, Object> healthMap = new LinkedHashMap<>();
-        boolean status = consulHealthIndicator.doHealthCheck(healthMap);
-        updateHealthInfo(builder, healthStatus, status, CONSUL, healthMap);
-        return status;
-    }
 
     void updateHealthInfo(Health.Builder builder, boolean healthStatus, boolean status, String name, Map<String, Object> healthMap) {
         if(healthStatus && status) {
