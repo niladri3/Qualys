@@ -43,6 +43,9 @@ public abstract class MonitoringConfiguration {
     @Value("${graphite.prefix:na}")
     private String prefix;
 
+    @Value("${replica.slot}")
+    private String replicaSlot;
+
     @Value("${graphite.enabled:true}")
     private Boolean enabled;
 
@@ -55,6 +58,10 @@ public abstract class MonitoringConfiguration {
 
     @Bean
     public GraphiteReporter graphiteReporter() {
+        if(!replicaSlot.isEmpty()) {
+            prefix += replicaSlot;
+        }
+        log.info("Creating Graphite Reporter with prefix {}", prefix);
         if (!"na".equals(graphiteHost) && null != enabled && enabled) {
             Graphite graphite = new Graphite(graphiteHost, graphitePort);
             GraphiteReporter reporter = GraphiteReporter.forRegistry(registry).prefixedWith(prefix).build(graphite);
