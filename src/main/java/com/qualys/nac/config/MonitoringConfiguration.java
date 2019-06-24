@@ -59,7 +59,7 @@ public abstract class MonitoringConfiguration {
     @Bean
     public GraphiteReporter graphiteReporter() {
         if(!replicaSlot.isEmpty()) {
-            prefix += replicaSlot;
+            prefix = prefix + ".replica-" + replicaSlot;
         }
         log.info("Creating Graphite Reporter with prefix {}", prefix);
         if (!"na".equals(graphiteHost) && null != enabled && enabled) {
