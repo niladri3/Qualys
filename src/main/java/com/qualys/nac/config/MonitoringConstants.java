@@ -74,4 +74,16 @@ public class MonitoringConstants {
             "WRITE_FAILURES";
     public static final String REDIS_READ_FAILURES = REDIS_PREFIX + MonitoringConstants.NAME_SEPARATOR +
             "READ_FAILURES";
+
+    // Oracle DB
+    public static final String ORACLE_DB_PREFIX = "oracle_db";
+    public static final String ORACLE_DB_UPDATES = ORACLE_DB_PREFIX + MonitoringConstants.NAME_SEPARATOR + "updates" +
+            MonitoringConstants.NAME_SEPARATOR;
+    public static final String ORACLE_DB_READS = ORACLE_DB_PREFIX + MonitoringConstants.NAME_SEPARATOR + "reads" +
+            MonitoringConstants.NAME_SEPARATOR;
+    public static final String ORACLE_DB_READ_FAILURES = ORACLE_DB_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "READ_FAILURES" + MonitoringConstants.NAME_SEPARATOR;
+    public static final String ORACLE_DB_WRITE_FAILURES = ORACLE_DB_PREFIX + MonitoringConstants.NAME_SEPARATOR +
+            "WRITE_FAILURES" + MonitoringConstants.NAME_SEPARATOR;
+    //-------------------------------------------------------------------------------
 }
