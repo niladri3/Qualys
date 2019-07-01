@@ -1,5 +1,7 @@
 package com.qualys.nac.model.pnsconfiguration;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.Action;
 import com.qualys.nac.model.ConfigType;
 import com.qualys.nac.model.Type;
@@ -27,5 +29,16 @@ public class PNSConfigurationPayload {
     private ConfigType event;
 
     private AssetGroups assetGroups;
+
+    private GeneralSettings general;
+
+    @Override
+    public String toString() {
+        try {
+            return new ObjectMapper().writeValueAsString(this);
+        } catch (JsonProcessingException jpe) {
+            return null;
+        }
+    }
 
 }
