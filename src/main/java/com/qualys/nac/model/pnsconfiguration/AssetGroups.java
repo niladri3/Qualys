@@ -1,0 +1,24 @@
+package com.qualys.nac.model.pnsconfiguration;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class AssetGroups {
+
+    private List<AssetGroup> internalInventoried;
+
+    private List<AssetGroup> internalNonInventoried;
+
+    private List<AssetGroup> external;
+
+    private List<AssetGroup> internalExcluded;
+    
+}
