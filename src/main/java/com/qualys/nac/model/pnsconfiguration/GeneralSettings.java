@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 public class GeneralSettings {
 
     private Boolean appDetection;
-    private Boolean traffic;
+    private Boolean trafficReporting;
     private Long assetInactivityTime;
 
     @Override
