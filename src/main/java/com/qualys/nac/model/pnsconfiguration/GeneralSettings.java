@@ -1,7 +1,8 @@
-package com.qualys.nac.model.configuration;
+package com.qualys.nac.model.pnsconfiguration;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.qualys.nac.model.LogLevel;
 import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,8 +17,18 @@ import lombok.NoArgsConstructor;
 public class GeneralSettings {
 
     private Boolean appDetection;
-    private Boolean traffic;
     private Long assetInactivityTime;
+    private Long assetReportingInterval;
+    private Long trafficReportingInterval;
+    private Long healthReportingInterval;
+    private Long extendedCloudOutageTime;
+    private GeneralLogLevel logLevel;
+    private Boolean inactivityTracking;
+    private Boolean trafficReporting;
+    private Long ipInactivityTime;
+    private Boolean broLogging;
+
+
 
     @Override
     public String toString() {

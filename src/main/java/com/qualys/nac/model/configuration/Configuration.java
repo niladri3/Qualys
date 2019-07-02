@@ -21,7 +21,8 @@ public class Configuration {
     private Type type;
     private Event event;
     private Action action;
-    private GeneralSettings general;
+
+    private AssetConfiguration assetConfiguration;
 
     @Override
     public String toString() {
