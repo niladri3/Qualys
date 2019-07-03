@@ -22,7 +22,7 @@ public class AssetGroup {
 
     private String env;
 
-    private String detailType;
+    private DetailType detailType;
 
     private List<String> details;
 }

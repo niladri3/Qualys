@@ -1,10 +1,10 @@
 package com.qualys.nac.model.pnsconfiguration;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.Action;
 import com.qualys.nac.model.ConfigType;
 import com.qualys.nac.model.Type;
-import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,7 +18,6 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PNSConfigurationPayload {
-
 
     private UUID id;
 
@@ -34,12 +33,12 @@ public class PNSConfigurationPayload {
 
     private GeneralSettings general;
 
-    private Map<String,Map<String,InterfaceDetails>> interfaces;
+    private Map<String, Map<String, InterfaceDetails>> interfaces;
 
     @Override
     public String toString() {
         try {
-            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+            return new ObjectMapper().writeValueAsString(this);
         } catch (JsonProcessingException jpe) {
             return null;
         }
