@@ -16,6 +16,8 @@ public class AssetGroup {
 
     private UUID id;
 
+    private String assetUuid;
+
     private String name;
 
     private String env;

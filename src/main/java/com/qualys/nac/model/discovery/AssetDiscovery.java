@@ -1,11 +1,16 @@
 package com.qualys.nac.model.discovery;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @lombok.Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AssetDiscovery {
 
     private EventType eventType;
@@ -65,6 +70,8 @@ public class AssetDiscovery {
     private Long discovered;
 
     private Long lastSeen;
+
+    private Set<String> labels;
 
     @Override
     public boolean equals(Object o) {
