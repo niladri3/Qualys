@@ -5,5 +5,4 @@ public enum AssetGroupType {
     INTERNAL_NON_INVENTORIED,
     EXCLUDED,
     EXTERNAL,
-    SPECIAL
 }
