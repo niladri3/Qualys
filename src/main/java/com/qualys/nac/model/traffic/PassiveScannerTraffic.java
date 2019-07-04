@@ -33,8 +33,6 @@ public class PassiveScannerTraffic {
 
     private Boolean serverIsInventoried;
 
-    private String eventType;
-
     private Integer clientPort;
 
     private Integer serverPort;
