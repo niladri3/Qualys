@@ -28,6 +28,4 @@ public class AssetConfiguration {
 
     private List<String> scanners;
 
-    private String customerUuid;
-
 }
