@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
 
+import java.util.Set;
+
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -26,6 +28,12 @@ public class PassiveScannerTraffic {
     private String clientIp;
 
     private String serverIp;
+
+    private Boolean clientIsInventoried;
+
+    private Boolean serverIsInventoried;
+
+    private String eventType;
 
     private Integer clientPort;
 
@@ -58,6 +66,10 @@ public class PassiveScannerTraffic {
     private Data data;
 
     private String serverApplication;
+
+    private Set<String> clientLabels;
+
+    private Set<String> serverLabels;
 
     @Override
     public boolean equals(Object o) {

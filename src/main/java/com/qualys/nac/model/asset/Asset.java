@@ -57,4 +57,5 @@ public class Asset {
 
     private Feedback feedback;
 
+    private Set<String> labels;
 }

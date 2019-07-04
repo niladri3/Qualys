@@ -20,12 +20,14 @@ public class AssetConfiguration {
 
     private String name;
 
-    private String assetGroupType;
+    private AssetGroupType assetGroupType;
 
     private String type;
 
     private Details details;
 
     private List<String> scanners;
+
+    private String customerUuid;
 
 }
