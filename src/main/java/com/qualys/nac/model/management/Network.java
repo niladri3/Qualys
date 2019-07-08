@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -23,6 +24,8 @@ public class Network {
     private String nextHop;
     private Set<String> domainServers;
     private Integer mgmtInterfaces;
-    private Map<String,Map<String,PsInterface>> pktInterfaces;
+    // private Map<String, Map<String, PsInterface>> pktInterfaces;
+    private List<Map<String, PsInterface>> group1;
+    private List<Map<String, PsInterface>> group2;
 
 }
