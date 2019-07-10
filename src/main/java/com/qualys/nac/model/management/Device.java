@@ -19,4 +19,5 @@ public class Device {
     private Capacity memory;
     private Capacity disk;
     private ScannerState state;
+    private Double maxThroughput;
 }

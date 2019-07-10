@@ -1,5 +1,6 @@
 package com.qualys.nac.model.pnsconfiguration;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.Action;
@@ -10,17 +11,19 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Map;
 import java.util.UUID;
 
 @Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class PNSConfigurationPayload {
 
-    private Long timestamp;
-
     private UUID id;
+
+    private Long timestamp;
 
     private Type type;
 
@@ -31,6 +34,8 @@ public class PNSConfigurationPayload {
     private AssetGroups assetGroups;
 
     private GeneralSettings general;
+
+    private Map<String, Map<String, InterfaceDetails>> interfaces;
 
     @Override
     public String toString() {

@@ -15,4 +15,5 @@ public class PktInterfaces {
 
     private Integer gige;
     private Integer tengige;
+
 }
