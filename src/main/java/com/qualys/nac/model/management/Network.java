@@ -23,6 +23,8 @@ public class Network {
     private String nextHop;
     private Set<String> domainServers;
     private Integer mgmtInterfaces;
-    private Map<String,Map<String,PsInterface>> pktInterfaces;
+    private PacketInterfaces pktInterfaces;
+    private Map<String,Map<String,Interface>> cpuSockets;
+
 
 }

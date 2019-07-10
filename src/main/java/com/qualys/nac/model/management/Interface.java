@@ -5,10 +5,11 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Data
-public class PsInterface implements Serializable {
+public class Interface implements Serializable {
 
     private Boolean isActive;
     private String linkState;
     private Integer speed;
+    private Double maxSpeed;
     private String duplex;
 }
