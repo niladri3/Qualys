@@ -7,9 +7,9 @@ import java.io.Serializable;
 @Data
 public class Interface implements Serializable {
 
-    private Boolean isActive;
+    private Boolean isActivated;
     private String linkState;
     private Integer speed;
-    private Double maxSpeed;
+    private Integer maxSpeed;
     private String duplex;
 }
