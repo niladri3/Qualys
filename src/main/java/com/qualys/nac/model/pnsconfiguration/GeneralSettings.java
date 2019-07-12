@@ -1,5 +1,6 @@
 package com.qualys.nac.model.pnsconfiguration;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.model.LogLevel;
@@ -15,6 +16,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class GeneralSettings {
 
     private Boolean appDetection;
@@ -28,8 +30,6 @@ public class GeneralSettings {
     private Boolean trafficReporting;
     private Long ipInactivityTime;
     private Boolean broLogging;
-
-
 
     @Override
     public String toString() {
