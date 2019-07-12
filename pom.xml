@@ -240,6 +240,12 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
             <version>${springboot-actuator-version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.googlecode.java-ipv6</groupId>
+            <artifactId>java-ipv6</artifactId>
+            <version>0.17</version>
+        </dependency>
     </dependencies>
 
 </project>
