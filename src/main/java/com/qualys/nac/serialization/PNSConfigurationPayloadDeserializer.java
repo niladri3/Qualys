@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.common.logging.service.Logger;
 import com.qualys.common.logging.service.LoggingService;
 import com.qualys.nac.error.NACCommonErrorCode;
-import com.qualys.nac.model.management.RegistrationPayload;
 import com.qualys.nac.model.pnsconfiguration.PNSConfigurationPayload;
 import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.serialization.Deserializer;
@@ -19,7 +18,7 @@ public class PNSConfigurationPayloadDeserializer implements Deserializer<PNSConf
     public void configure(Map<String, ?> configs, boolean isKey) {
         jacksonObjectMapper = new ObjectMapper();
         LoggingService loggingService = (LoggingService) SpringContextUtil.getBean(LoggingService.class);
-        logger = loggingService.getLogger(RegistrationPayloadDeserializer.class);
+        logger = loggingService.getLogger(this.getClass());
     }
 
     @Override
