@@ -28,6 +28,8 @@ public interface Cache {
 
     Long sadd(String k, String... members) throws RedisException;
 
+    Long sreplace(String k, String... members) throws RedisException;
+
     Set<String> smembers(String k) throws RedisException;
 
     Long srem(String k, String... members) throws RedisException;
@@ -41,6 +43,8 @@ public interface Cache {
     String srandmember(String k) throws RedisException;
 
     Boolean exists(String k) throws RedisException;
+
+    Long del(String... keys) throws RedisException;
 
     Long del(String k) throws RedisException;
 
