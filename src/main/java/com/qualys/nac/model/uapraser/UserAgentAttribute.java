@@ -18,7 +18,7 @@ import java.util.Map;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserAgentAttribute {
-    private String customerUuid;
+
     private String leId;
     private String leAssetId;
     private String macAddress;
