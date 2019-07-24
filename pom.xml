@@ -32,6 +32,7 @@
         <apache.commons.collections.version>4.3</apache.commons.collections.version>
         <apache.commons.net.version>3.3</apache.commons.net.version>
         <com.googlecode.java-ipv6.version>0.17</com.googlecode.java-ipv6.version>
+        <commons-validator.version>1.6</commons-validator.version>
     </properties>
 
     <repositories>
@@ -246,6 +247,12 @@
             <groupId>com.googlecode.java-ipv6</groupId>
             <artifactId>java-ipv6</artifactId>
             <version>${com.googlecode.java-ipv6.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>commons-validator</groupId>
+            <artifactId>commons-validator</artifactId>
+            <version>${commons-validator.version}</version>
         </dependency>
     </dependencies>
 
