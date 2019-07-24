@@ -20,7 +20,6 @@ import java.util.Set;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DeviceOperatingSystem {
 
-    private String customerUuid;
     private String leId;
     private String leAssetId;
     private Long timestamp;
