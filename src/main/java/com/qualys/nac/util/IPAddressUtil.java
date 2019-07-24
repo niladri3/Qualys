@@ -42,6 +42,20 @@ public class IPAddressUtil {
     }
 
     /**
+     * Returns true if given IP Address is valid IP v4 or v6 Address.
+     *
+     * @param ipAddress IP Address either IP v4 or v6 to be validated.
+     * @return true: for valid IP v4 or v6 Address, false for invalid IP Address.
+     */
+    public static boolean isValidIPAddress(String ipAddress) {
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new IllegalArgumentException("IP Address can't be null or empty.");
+        }
+
+        return inetAddressValidator.isValid(ipAddress);
+    }
+
+    /**
      * Returns the {@link org.apache.commons.net.util.SubnetUtils.SubnetInfo} of given CIDR notation of IPv4 address.
      * {@link SubnetUtils.SubnetInfo#getLowAddress()} and {@link SubnetUtils.SubnetInfo#getHighAddress()} can be used to
      * get the start and end address for the given CIDR.
