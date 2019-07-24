@@ -4,12 +4,42 @@ import com.googlecode.ipv6.IPv6Address;
 import com.googlecode.ipv6.IPv6Network;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
+import org.apache.commons.validator.routines.InetAddressValidator;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
  */
 public class IPAddressUtil {
     private static SubnetUtils subnetUtils;
+    private static InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
+
+    /**
+     * Returns true if the given IP Address is valid IP v4 Address.
+     *
+     * @param ipAddress IP v4 Address
+     * @return true: for valid IPv4 address, false: invalid IPv4 Address.
+     */
+    public static boolean isIPv4Address(String ipAddress) {
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new IllegalArgumentException("IP Address can't be null or empty.");
+        }
+
+        return inetAddressValidator.isValidInet4Address(ipAddress);
+    }
+
+    /**
+     * Returns true if the given IP Address is valid IP v6 Address.
+     *
+     * @param ipAddress IP v6 Address
+     * @return true: for valid IPv6 address, false: invalid IPv6 Address.
+     */
+    public static boolean isIPv6Address(String ipAddress) {
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new IllegalArgumentException("IP Address can't be null or empty.");
+        }
+
+        return inetAddressValidator.isValidInet6Address(ipAddress);
+    }
 
     /**
      * Returns the {@link org.apache.commons.net.util.SubnetUtils.SubnetInfo} of given CIDR notation of IPv4 address.
