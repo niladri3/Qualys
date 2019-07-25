@@ -14,7 +14,6 @@ import lombok.*;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SnmpInfo {
     private SystemInfo systemInfo;
-    private String customerUuid;
     private String leId;
     private String macAddress;
     private String hostname;
