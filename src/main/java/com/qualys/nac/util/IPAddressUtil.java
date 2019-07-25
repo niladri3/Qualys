@@ -87,12 +87,7 @@ public class IPAddressUtil {
             throw new IllegalArgumentException("None of the startAddress and endAddress can be null.");
         }
 
-        IPv6Address startAddr = IPv6Address.fromString(startAddress);
-        IPv6Address endAddr = IPv6Address.fromString(endAddress);
-
-        IPv6Network iPv6Network = IPv6Network.fromTwoAddresses(startAddr, endAddr);
-
-        return iPv6Network;
+        return IPv6Network.fromTwoAddresses(IPv6Address.fromString(startAddress), IPv6Address.fromString(endAddress));
     }
 
     /**
