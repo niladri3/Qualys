@@ -24,6 +24,6 @@ public class Network {
     private Integer mgmtInterfaces;
     private PacketInterfaces pktInterfaces;
     private Map<String,Map<String,Interface>> cpuSockets;
-
+    private IPV6 ipv6;
 
 }
