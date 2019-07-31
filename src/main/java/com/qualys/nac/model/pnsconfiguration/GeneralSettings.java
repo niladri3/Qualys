@@ -30,6 +30,8 @@ public class GeneralSettings {
     private Boolean trafficReporting;
     private Long ipInactivityTime;
     private Boolean broLogging;
+    private Boolean reportAutomaticPrivateIP = false;
+    private Boolean reportAutomaticPrivateIPV6 = false;
 
     @Override
     public String toString() {
