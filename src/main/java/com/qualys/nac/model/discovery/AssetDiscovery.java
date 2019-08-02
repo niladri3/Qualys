@@ -30,31 +30,26 @@ public class AssetDiscovery {
     private Map<String, AssetAttribute> ipTcpUdpSignatures;
 
     //HTTP User/Server Agent Strings
-
     private Map<String, AssetAttribute> httpUserAgents;
-
     private Map<String, AssetAttribute> httpServerAgents;
 
     //TLS fingerprints
-
     private Map<String, AssetAttribute> sslSignatures;
 
+    // SSH Signatures
+    private Map<String, AssetAttribute> sshVersions;
+
     //DHCP fingerprints
-
     private Map<String, AssetAttribute> dhcpReqOptionsSeq;
-
     private Map<String, AssetAttribute> dhcpReqOpt55Params;
 
     //Users
-
     private Map<String, AssetAttribute> krbsLastUser;
 
     //Domain Name
-
     private Map<String, AssetAttribute> domainnameDHCPResp;
 
     //Vendor Class
-
     private Map<String, AssetAttribute> vendorClassDHCPReq;
 
     //SYN ACK signatures
