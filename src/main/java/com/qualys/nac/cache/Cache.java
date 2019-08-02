@@ -14,11 +14,15 @@ public interface Cache {
 
     String get(String k) throws RedisException;
 
+    List<String> mget (String... k) throws RedisException;
+
     String hmset(String k, Map<String, String> v) throws RedisException;
 
     Long hset(String k, String field, String value) throws RedisException;
 
     Map<String, String> hgetall(String k) throws RedisException;
+
+    void hdel(String partitionKey, String... fieldKeys) throws RedisException;
 
     String hget(String k, String f) throws RedisException;
 

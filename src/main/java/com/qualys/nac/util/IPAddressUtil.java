@@ -10,7 +10,7 @@ import org.apache.commons.validator.routines.InetAddressValidator;
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
  */
 public class IPAddressUtil {
-    private static SubnetUtils subnetUtils;
+
     private static InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
 
     /**
@@ -67,11 +67,8 @@ public class IPAddressUtil {
         if (StringUtils.isEmpty(cidrNotation)) {
             throw new IllegalArgumentException("CIDR notation can be null or empty.");
         }
-        if (null == subnetUtils) {
-            subnetUtils = new SubnetUtils(cidrNotation);
-        }
 
-        return subnetUtils.getInfo();
+        return new SubnetUtils(cidrNotation).getInfo();
     }
 
     /**
