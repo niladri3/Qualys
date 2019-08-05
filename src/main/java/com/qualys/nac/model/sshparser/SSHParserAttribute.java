@@ -17,13 +17,13 @@ import java.util.Map;
 @AllArgsConstructor
 @Builder
 @NoArgsConstructor
-public class SSHParserAttributes {
+public class SSHParserAttribute {
     private String leId;
     private String leAssetId;
     private String macAddress;
     private String hostname;
     private String address;
-    private Map<String, AssetAttribute> httpUserAgents;
+    private Map<String, AssetAttribute> sshVersions;
     private Long timestamp;
 
     @Override
