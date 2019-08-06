@@ -62,14 +62,15 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
             logger.error(new ServiceException(HealthCheckErrorCode.HEALTH_CHECK_ERROR, e));
         }
 
-        if(healthStatus) {
+        Health health = builder.build();
+        if (healthStatus) {
             logger.setContext(STATUS, HealthStatus.UP.getValue());
-            logger.info("Health check completed successfully");
+            logger.info("Health check completed successfully. Status: {}", health.getDetails());
         } else {
             logger.setContext(STATUS, HealthStatus.DOWN.getValue());
-            logger.info("Health check failed");
+            logger.info("Health check failed. Status: {}", health.getDetails());
         }
-        return builder.build();
+        return health;
     }
 
     abstract Boolean processHealth(Health.Builder builder, boolean healthStatus) throws Exception;

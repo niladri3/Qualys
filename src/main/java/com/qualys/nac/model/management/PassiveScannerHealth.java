@@ -19,6 +19,8 @@ public class PassiveScannerHealth {
 
     private Float diskUsage;
 
+    private Integer maxThroughput;
+
     private Integer assetCount;
 
     private Long timestamp;

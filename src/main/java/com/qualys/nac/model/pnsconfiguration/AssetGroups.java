@@ -24,4 +24,5 @@ public class AssetGroups {
     private List<AssetGroup> internalExcluded;
 
     private List<AssetGroup> oldInternalInventoried;
+
 }
