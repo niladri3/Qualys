@@ -17,7 +17,7 @@ import java.util.Map;
 @AllArgsConstructor
 @Builder
 @NoArgsConstructor
-public class SSHParserAttribute {
+public class SSHVersionAttribute {
     private String leId;
     private String leAssetId;
     private String macAddress;
