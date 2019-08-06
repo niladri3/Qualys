@@ -39,7 +39,13 @@ public class RedisCache implements Cache {
             return null;
         }
         try {
-           return client.mget(keys);
+
+            String[] prefixedKeys = new String[keys.length];
+            for(int i = 0 ; i < keys.length ; i++) {
+                prefixedKeys[i] = (KEY_PREFIX + keys[i]).trim();
+            }
+
+           return client.mget(prefixedKeys);
         }catch (Exception e){
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
@@ -111,7 +117,7 @@ public class RedisCache implements Cache {
             return;
 
         try {
-            Long result = client.hdel((KEY_PREFIX + partitionKey).trim(), fieldKeys);
+            client.hdel((KEY_PREFIX + partitionKey).trim(), fieldKeys);
         } catch (IllegalArgumentException | IllegalStateException | DynoException e){
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
