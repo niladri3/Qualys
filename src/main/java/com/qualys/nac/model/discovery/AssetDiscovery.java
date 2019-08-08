@@ -36,8 +36,11 @@ public class AssetDiscovery {
     //TLS fingerprints
     private Map<String, AssetAttribute> sslSignatures;
 
-    // SSH Signatures
-    private Map<String, AssetAttribute> sshVersions;
+    // Client SSH Signatures
+    private Map<String, AssetAttribute> clientSSH;
+
+    // Server SSH Signatures
+    private Map<String, AssetAttribute> serverSSH;
 
     //DHCP fingerprints
     private Map<String, AssetAttribute> dhcpReqOptionsSeq;

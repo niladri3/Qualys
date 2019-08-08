@@ -23,7 +23,8 @@ public class SSHVersionAttribute {
     private String macAddress;
     private String hostname;
     private String address;
-    private Map<String, AssetAttribute> sshVersions;
+    private Map<String, AssetAttribute> clientSSH;
+    private Map<String, AssetAttribute> serverSSH;
     private Long timestamp;
 
     @Override
