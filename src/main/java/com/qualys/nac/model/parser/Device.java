@@ -7,6 +7,7 @@ import lombok.*;
 import java.util.Map;
 import java.util.Objects;
 
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -14,21 +15,16 @@ import java.util.Objects;
 public class Device {
     @JsonIgnore
     private static final ObjectMapper objectMapper = new ObjectMapper();
-    @Getter
-    @Setter
+
     private String deviceName;
 
-    @Getter
-    @Setter
     private String brandName;
 
-    @Getter
-    @Setter
     private String modelName;
 
     @Override
     public String toString() {
-        String json = "";
+        String json = null;
         try {
             json = objectMapper.writeValueAsString(this);
         } catch (Exception e) {

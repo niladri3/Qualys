@@ -26,6 +26,7 @@ public class DeviceOperatingSystem {
     private String macAddress;
     private String hostname;
     private String address;
+    private String predictor;
 
     /**
      * Operating System name and its corresponding attributes from User Agent string
