@@ -8,9 +8,8 @@ import com.qualys.common.exception.RedisException;
 import lombok.extern.slf4j.Slf4j;
 import redis.clients.jedis.Response;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 public class RedisCache implements Cache {
@@ -35,6 +34,22 @@ public class RedisCache implements Cache {
         }
     }
 
+    public List<String> mget (String... keys) throws RedisException {
+        if (null == keys || keys.length < 0){
+            return null;
+        }
+        try {
+
+            String[] prefixedKeys = new String[keys.length];
+            for(int i = 0 ; i < keys.length ; i++) {
+                prefixedKeys[i] = (KEY_PREFIX + keys[i]).trim();
+            }
+
+           return client.mget(prefixedKeys);
+        }catch (Exception e){
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
 
     @Override
     public String set(String k, String v) throws RedisException {
@@ -93,6 +108,17 @@ public class RedisCache implements Cache {
             return client.hgetAll((KEY_PREFIX + k).trim());
 
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    public void hdel(String partitionKey, String... fieldKeys) throws RedisException {
+        if (partitionKey == null || partitionKey.isEmpty() || fieldKeys == null || fieldKeys.length <= 0)
+            return;
+
+        try {
+            client.hdel((KEY_PREFIX + partitionKey).trim(), fieldKeys);
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e){
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
