@@ -10,7 +10,7 @@ public class JSONUtil {
     private static Logger logger;
 
     static {
-        objectMapper = new ObjectMapper();
+        objectMapper = SpringContextUtil.getObjectMapper();
         LoggingService loggingService = (LoggingService) SpringContextUtil.getBean(LoggingService.class);
         logger = loggingService.getLogger(JSONUtil.class);
     }
