@@ -6,7 +6,6 @@ public enum Action {
     ENABLE,
     DISABLE,
     REBOOT,
-    SHUTDOWN,
     CONFIGURE,
     PURGE,
     DEREGISTER,

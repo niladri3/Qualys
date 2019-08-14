@@ -24,6 +24,7 @@ public class UserAgentAttribute {
     private String hostname;
     private String address;
     private Map<String, AssetAttribute> httpUserAgents;
+    private Map<String, AssetAttribute> httpServerAgents;
     private Long timestamp;
 
     @Override
