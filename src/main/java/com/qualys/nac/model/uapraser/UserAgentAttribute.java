@@ -1,13 +1,12 @@
 package com.qualys.nac.model.uapraser;
 
 import com.qualys.nac.model.discovery.AssetAttribute;
+import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.codehaus.jackson.map.ObjectMapper;
 
-import java.io.IOException;
 import java.util.Map;
 
 /**
@@ -29,10 +28,6 @@ public class UserAgentAttribute {
 
     @Override
     public String toString() {
-        try {
-            return new ObjectMapper().writeValueAsString(this);
-        } catch (IOException e) {
-            return null;
-        }
+        return JSONUtil.convertToJson(this);
     }
 }
