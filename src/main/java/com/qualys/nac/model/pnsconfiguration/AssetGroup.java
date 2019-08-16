@@ -1,5 +1,6 @@
 package com.qualys.nac.model.pnsconfiguration;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,11 +19,15 @@ public class AssetGroup {
 
     private String assetUuid;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private String name;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private String env;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private DetailType detailType;
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private List<String> details;
 }
