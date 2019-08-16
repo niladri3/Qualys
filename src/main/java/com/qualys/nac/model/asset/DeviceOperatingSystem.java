@@ -1,7 +1,9 @@
 package com.qualys.nac.model.asset;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
@@ -19,6 +21,7 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class DeviceOperatingSystem {
 
     private String leId;
@@ -27,7 +30,7 @@ public class DeviceOperatingSystem {
     private String macAddress;
     private String hostname;
     private String address;
-    private String predictor;
+    private OSPredictor predictor;
 
     /**
      * Operating System name and its corresponding attributes from User Agent string
