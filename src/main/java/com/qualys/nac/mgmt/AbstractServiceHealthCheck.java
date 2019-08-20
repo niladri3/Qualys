@@ -65,7 +65,7 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
         Health health = builder.build();
         if (healthStatus) {
             logger.setContext(STATUS, HealthStatus.UP.getValue());
-            logger.info("Health check completed successfully. Status: {}", health.getDetails());
+            logger.debug("Health check completed successfully. Status: {}", health.getDetails());
         } else {
             logger.setContext(STATUS, HealthStatus.DOWN.getValue());
             logger.info("Health check failed. Status: {}", health.getDetails());
