@@ -19,15 +19,11 @@ public class AssetGroup {
 
     private String assetUuid;
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     private String name;
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     private String env;
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
     private DetailType detailType;
-
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+    
     private List<String> details;
 }
