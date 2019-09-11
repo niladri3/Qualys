@@ -13,7 +13,10 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class NetworkProxy {
 
-    private Boolean isEnabled;//Need to convert to boolean
+    private Boolean isEnabled;
     private String server;
     private Integer port;
+    private Boolean isAuthRequired = false;
+    private String proxyUsername;
+
 }
