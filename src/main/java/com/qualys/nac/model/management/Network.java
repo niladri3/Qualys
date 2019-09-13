@@ -25,5 +25,7 @@ public class Network {
     private PacketInterfaces pktInterfaces;
     private Map<String,Map<String,Interface>> cpuSockets;
     private IPV6 ipv6;
+    private String bootProto;
+    private String dnsDomain;
 
 }
