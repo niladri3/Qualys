@@ -4,5 +4,7 @@ public enum OSPredictor {
     SNMP,
     SSH,
     DHCP,
-    HTTP
+    HTTP,
+    PROFINET,
+    S7
 }
