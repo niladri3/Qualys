@@ -26,4 +26,6 @@ public class AssetGroup {
     private DetailType detailType;
     
     private List<String> details;
+
+    private List<Tag> tags;
 }
