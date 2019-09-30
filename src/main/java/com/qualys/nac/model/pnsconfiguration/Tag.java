@@ -7,6 +7,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Date;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,16 +17,16 @@ import lombok.NoArgsConstructor;
 @Builder
 public class Tag {
     private Boolean canBeSticky;
-    private Long createdAt;
+    private Date createdAt;
     private String defaultName;
     private Boolean deletable;
     private Boolean dynamicTagRuleExpires;
     private Boolean favorite;
-    private String id;
+    private String uuid;
     private Boolean inScope;
     private Boolean metaDataLocked;
     private String name;
     private Boolean removable;
     private Long tagId;
-    private Long updatedAt;
+    private Date updatedAt;
 }
