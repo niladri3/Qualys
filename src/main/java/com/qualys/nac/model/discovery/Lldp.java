@@ -17,9 +17,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Lldp {
 
-    private Map<String, AssetAttribute> softwareVersion;
+    private Map<String, AssetAttribute> systemDescription;
 
-    private Map<String, AssetMacaddressAttribute> portId;
-
-    private Map<String, AssetAttribute> capabilities;
+    private Map<String, AssetAttribute> systemName;
 }
