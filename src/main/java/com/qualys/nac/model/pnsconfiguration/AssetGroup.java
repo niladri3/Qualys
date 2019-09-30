@@ -1,5 +1,6 @@
 package com.qualys.nac.model.pnsconfiguration;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,6 +14,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AssetGroup {
 
     private UUID id;
@@ -26,4 +28,6 @@ public class AssetGroup {
     private DetailType detailType;
     
     private List<String> details;
+
+    private List<Tag> tags;
 }
