@@ -7,6 +7,7 @@ import com.qualys.nac.model.discovery.NetworkInterface;
 import com.qualys.nac.model.discovery.OperatingSystem;
 import lombok.*;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -58,4 +59,6 @@ public class Asset {
     private Feedback feedback;
 
     private Set<String> labels;
+
+    private List<Long> tagIds;
 }
