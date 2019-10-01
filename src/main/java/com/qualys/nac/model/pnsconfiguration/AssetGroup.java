@@ -29,5 +29,5 @@ public class AssetGroup {
     
     private List<String> details;
 
-    private List<Tag> tags;
+    private List<Long> tagIds;
 }
