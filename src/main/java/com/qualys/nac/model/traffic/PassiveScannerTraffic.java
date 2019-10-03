@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
 import java.util.Set;
 
 
@@ -68,6 +69,10 @@ public class PassiveScannerTraffic {
     private Set<String> clientLabels;
 
     private Set<String> serverLabels;
+
+    private List<Long> clientTagIds;
+
+    private List<Long> servertTagIds;
 
     @Override
     public boolean equals(Object o) {
