@@ -60,5 +60,5 @@ public class Asset {
 
     private Set<String> labels;
 
-    private List<Long> tagIds;
+    private Set<Long> tagIds;
 }
