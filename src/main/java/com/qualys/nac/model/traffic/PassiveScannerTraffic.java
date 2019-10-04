@@ -70,9 +70,9 @@ public class PassiveScannerTraffic {
 
     private Set<String> serverLabels;
 
-    private List<Long> clientTagIds;
+    private Set<Long> clientTagIds;
 
-    private List<Long> servertTagIds;
+    private Set<Long> servertTagIds;
 
     @Override
     public boolean equals(Object o) {
