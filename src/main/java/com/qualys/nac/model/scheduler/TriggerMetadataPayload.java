@@ -13,27 +13,27 @@ import lombok.*;
 public class TriggerMetadataPayload {
 
     @NonNull
-    public String triggerName;
+    private String triggerName;
 
     @NonNull
-    public String triggerGroup;
+    private String triggerGroup;
 
     @NonNull
-    public TriggerType triggerType;
+    private TriggerType triggerType;
 
-    public String expression;
+    private String expression;
 
-    public Long triggerTime;
+    private Long triggerTime;
 
-    public String triggerMetadata1;
+    private String triggerMetadata1;
 
-    public String triggerMetadata2;
+    private String triggerMetadata2;
 
-    public String triggerMetadata3;
+    private String triggerMetadata3;
 
-    public String triggerMetadata4;
+    private String triggerMetadata4;
 
-    public String triggerMetadata5;
+    private String triggerMetadata5;
 
     @NonNull
     public Long timestamp;

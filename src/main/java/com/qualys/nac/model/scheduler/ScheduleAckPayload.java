@@ -16,12 +16,12 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ScheduleAckPayload {
 
-    public String triggerName;
-    public String triggerGroup;
-    public Long triggerTime;
-    public ScheduleStatus status;
-    public String message;
-    public Long timestamp;
+    private String triggerName;
+    private String triggerGroup;
+    private Long triggerTime;
+    private ScheduleStatus status;
+    private String message;
+    private Long timestamp;
 
     @Override
     public String toString() {
