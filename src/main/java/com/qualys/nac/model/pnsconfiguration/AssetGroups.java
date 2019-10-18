@@ -25,4 +25,6 @@ public class AssetGroups {
 
     private List<AssetGroup> oldInternalInventoried;
 
+    private List<AssetGroup> oldInternalNonInventoried;
+
 }
