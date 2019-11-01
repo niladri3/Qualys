@@ -54,5 +54,4 @@ public class SchedulePayload {
             return null;
         }
     }
-
 }
