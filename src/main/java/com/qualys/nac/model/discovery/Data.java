@@ -24,5 +24,7 @@ public class Data {
 
     private S7 s7;
 
+    private EthernetIP enip;
+
 
 }
