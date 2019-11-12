@@ -7,5 +7,6 @@ public enum OSPredictor {
     HTTP,
     PROFINET,
     S7,
-    LLDP
+    LLDP,
+    ENIP
 }
