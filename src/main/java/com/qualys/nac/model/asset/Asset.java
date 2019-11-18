@@ -61,4 +61,8 @@ public class Asset {
     private Set<String> labels;
 
     private Set<Long> tagIds;
+
+    private Boolean isInventoried;
+
+    private Integer port;
 }
