@@ -17,7 +17,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class EthernetIP {
 
-    private Map<String, AssetAttribute> vendorID;
+    private Map<String, AssetAttribute> vendorId;
 
     private Map<String, AssetAttribute> itemRevision;
 
