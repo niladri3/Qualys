@@ -6,6 +6,10 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
+/**
+ * This contract is used to publish information about discovered client asset and server asset with traffic flow details to ITAM/ICS.
+ */
+
 @Data
 @Builder
 @AllArgsConstructor

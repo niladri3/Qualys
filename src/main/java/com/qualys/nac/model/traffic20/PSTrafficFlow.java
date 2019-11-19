@@ -6,6 +6,10 @@ import lombok.Data;
 
 import java.util.Set;
 
+/**
+ * This contract represents messages from Passive Scanner Appliance to Passive Scanner Services as per Traffic2.0 contract.
+ */
+
 @Data
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -20,7 +24,7 @@ public class PSTrafficFlow {
     private int rxPkts;
     private String protocol;
     private int count;
-    private Set<String> types;
+    private Set<FlowType> flowTypes;
     private PSAsset client;
     private PSAsset server;
 

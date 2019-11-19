@@ -1,12 +1,15 @@
 package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.traffic.DNS;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 import java.util.Map;
 import java.util.UUID;
+
+/**
+ * This contract represents messages from Passive Scanner Appliance to Passive Scanner Services as per Traffic2.0 contract.
+ */
 
 @Data
 @AllArgsConstructor
@@ -25,5 +28,5 @@ public class PSAsset {
     private SYNACK synack;
     private HTTP http;
     private Map<String, DNS> dns;
-
+    private SSH ssh;
 }
