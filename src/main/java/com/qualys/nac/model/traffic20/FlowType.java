@@ -27,11 +27,19 @@ public enum FlowType {
 
     @JsonCreator
     public static FlowType forValues(String flowTypeName) {
-        for (FlowType flowType : FlowType.values()) {
-            if (flowType.flowType.equals(flowTypeName)) {
-                return flowType;
-            }
+        switch (flowTypeName){
+            case "http":
+                return HTTP;
+            case "ssl":
+                return SSL;
+            case "tcp":
+                return TCP;
+            case "dns":
+                return DNS;
+            case "ssh":
+                return SSH;
+            default:
+                return null;
         }
-        return null;
     }
 }
