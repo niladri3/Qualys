@@ -11,6 +11,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * This data type is used to publish information such Asset Discovery, IPRleaase and OS/Device prediction details to ITAM, .
+ */
+
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
@@ -61,4 +65,8 @@ public class Asset {
     private Set<String> labels;
 
     private Set<Long> tagIds;
+
+    private Boolean isInventoried;
+
+    private Integer port;
 }
