@@ -24,7 +24,7 @@ public class PSTrafficFlow {
     private int rxPkts;
     private String protocol;
     private int count;
-    private Set<Type> flowTypes;
+    private Set<Type> type;
     private PSAsset client;
     private PSAsset server;
 
