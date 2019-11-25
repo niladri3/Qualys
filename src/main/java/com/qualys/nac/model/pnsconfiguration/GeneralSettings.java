@@ -28,6 +28,7 @@ public class GeneralSettings {
     private GeneralLogLevel logLevel;
     private Boolean inactivityTracking;
     private Boolean trafficReporting;
+    private Boolean isOTEnabled;
     private Long ipInactivityTime;
     private Boolean broLogging;
     private Boolean reportAutomaticPrivateIP = false;
