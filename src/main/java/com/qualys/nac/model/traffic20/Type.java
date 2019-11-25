@@ -3,7 +3,7 @@ package com.qualys.nac.model.traffic20;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-public enum FlowType {
+public enum Type {
     HTTP("http"),
 
     SSL("ssl"),
@@ -14,20 +14,20 @@ public enum FlowType {
 
     SSH("ssh");
 
-    FlowType(String flowType) {
-        this.flowType = flowType;
+    Type(String type) {
+        this.type = type;
     }
 
-    private String flowType;
+    private String type;
 
     @JsonValue
-    public String getFlowType() {
-        return flowType;
+    public String getType() {
+        return type;
     }
 
     @JsonCreator
-    public static FlowType forValues(String flowTypeName) {
-        switch (flowTypeName){
+    public static Type forValues(String type) {
+        switch (type){
             case "http":
                 return HTTP;
             case "ssl":
