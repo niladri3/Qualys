@@ -12,7 +12,15 @@ public enum Type {
 
     DNS("dns"),
 
-    SSH("ssh");
+    SSH("ssh"),
+
+    DHCP("dhcp"),
+
+    SNMP("snmp"),
+
+    BACNETIP("bacnetip"),
+
+    ENIP("enip");
 
     Type(String type) {
         this.type = type;

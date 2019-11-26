@@ -1,6 +1,8 @@
 package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.discovery.EthernetIP;
+import com.qualys.nac.model.discovery.Snmp;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -22,6 +24,7 @@ public class PSAsset {
     private String macAddress;
     private String domainName;
     private Long discovered;
+    private Long lastSeen;
     private int port;
     private TCP tcp;
     private SSL ssl;
@@ -29,4 +32,6 @@ public class PSAsset {
     private HTTP http;
     private Map<String, DNS> dns;
     private SSH ssh;
+    private Snmp snmp;
+    private EthernetIP enip;
 }
