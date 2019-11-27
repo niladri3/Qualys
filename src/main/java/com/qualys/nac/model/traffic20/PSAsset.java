@@ -1,9 +1,12 @@
 package com.qualys.nac.model.traffic20;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.discovery.DHCP;
 import com.qualys.nac.model.discovery.EthernetIP;
 import com.qualys.nac.model.discovery.Snmp;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 
 import java.util.Map;
@@ -14,8 +17,10 @@ import java.util.UUID;
  */
 
 @Data
+@Builder
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class PSAsset {
 
     private UUID id;
@@ -33,5 +38,6 @@ public class PSAsset {
     private Map<String, DNS> dns;
     private SSH ssh;
     private Snmp snmp;
+    private DHCP dhcp;
     private EthernetIP enip;
 }

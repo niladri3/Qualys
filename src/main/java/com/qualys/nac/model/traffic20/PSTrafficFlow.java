@@ -1,7 +1,9 @@
 package com.qualys.nac.model.traffic20;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 
 import java.util.Set;
@@ -11,8 +13,10 @@ import java.util.Set;
  */
 
 @Data
+@Builder
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class PSTrafficFlow {
 
     private String leId;
