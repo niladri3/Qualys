@@ -28,4 +28,5 @@ public class S7 {
 
     private Map<String, AssetAttribute> moduleType;
 
+    private Map<String, HWFWVersion> orderIds;
 }
