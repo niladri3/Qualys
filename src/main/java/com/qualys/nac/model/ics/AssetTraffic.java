@@ -18,10 +18,10 @@ public class AssetTraffic {
     private String leId;
     private String customerUuid;
     private String protocol;
-    private int txBytes;
-    private int txPkts;
-    private int rxBytes;
-    private int rxPkts;
+    private Long txBytes;
+    private Long txPkts;
+    private Long rxBytes;
+    private Long rxPkts;
     private Long timestamp;
     private EventType eventType;
     private Asset client;
