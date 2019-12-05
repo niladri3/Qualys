@@ -17,7 +17,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
         <maven.compiler.version>3.6.1</maven.compiler.version>
-        <lombok.version>1.16.14</lombok.version>
+        <lombok.version>1.16.20</lombok.version>
         <jackson.version>2.9.7</jackson.version>
         <libraries-kafka.version>2.2.0.0-2</libraries-kafka.version>
         <libraries-common>1.0.0.0-3</libraries-common>
@@ -102,12 +102,6 @@
             <groupId>com.qualys.common</groupId>
             <artifactId>libraries-common</artifactId>
             <version>${libraries-common}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>net.logstash.logback</groupId>
-            <artifactId>logstash-logback-encoder</artifactId>
-            <version>4.11</version>
         </dependency>
         <dependency>
             <groupId>com.qualys.platform</groupId>
