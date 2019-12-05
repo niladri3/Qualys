@@ -22,6 +22,10 @@ public class SystemInfo {
 
     private Map<String, AssetAttribute> contactPersonName;
 
+    /**
+     * It's actually a hostname and should be removed from
+     * systemInfo after Traffic v2.0
+     */
     private Map<String, AssetAttribute> name;
 
     private Map<String, AssetAttribute> location;

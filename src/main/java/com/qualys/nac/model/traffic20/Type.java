@@ -10,9 +10,19 @@ public enum Type {
 
     TCP("tcp"),
 
+    SYNACK("synack"),
+
     DNS("dns"),
 
-    SSH("ssh");
+    SSH("ssh"),
+
+    DHCP("dhcp"),
+
+    SNMP("snmp"),
+
+    BACNET("bacnet"),
+
+    ENIP("enip");
 
     Type(String type) {
         this.type = type;
@@ -27,17 +37,28 @@ public enum Type {
 
     @JsonCreator
     public static Type forValues(String type) {
-        switch (type){
+        switch (type) {
             case "http":
                 return HTTP;
             case "ssl":
                 return SSL;
             case "tcp":
                 return TCP;
+            case "synack":
+                return SYNACK;
             case "dns":
                 return DNS;
             case "ssh":
                 return SSH;
+            case "dhcp":
+                return DHCP;
+            case "snmp":
+                return SNMP;
+            case "bacnet":
+                return BACNET;
+            case "enip":
+                return ENIP;
+
             default:
                 return null;
         }
