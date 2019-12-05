@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.discovery.Device;
+import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
 @Data
@@ -33,4 +34,9 @@ public class OTDeviceAndOperatingSystem {
     private Profinet profinet;
     private S7 s7;
     private EthernetIP enip;
+
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
 }
