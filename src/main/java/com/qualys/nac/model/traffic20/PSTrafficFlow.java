@@ -22,11 +22,14 @@ public class PSTrafficFlow {
     private String leId;
     private Long firstFlowTimestamp;
     private Long lastFlowTimestamp;
-    private int txBytes;
-    private int txPkts;
-    private int rxBytes;
-    private int rxPkts;
+    private Long txBytes;
+    private Long txPkts;
+    private Long rxBytes;
+    private Long rxPkts;
     private String protocol;
+    /**
+     * Count of total flows between client and server.
+     */
     private int count;
     private Set<Type> type;
     private PSAsset client;

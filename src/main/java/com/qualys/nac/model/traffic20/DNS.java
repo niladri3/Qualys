@@ -1,10 +1,20 @@
 package com.qualys.nac.model.traffic20;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.traffic.Answer;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
 
-import java.util.Set;
+import java.util.Map;
 
+@Data
+@Builder
+@AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class DNS {
     private String queryType;
-    private Set<Answer> answers;
+    private Map<String, Answer> answers;
 }

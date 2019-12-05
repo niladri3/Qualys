@@ -20,7 +20,7 @@ public enum Type {
 
     SNMP("snmp"),
 
-    BACNETIP("bacnetip"),
+    BACNET("bacnet"),
 
     ENIP("enip");
 
@@ -54,8 +54,8 @@ public enum Type {
                 return DHCP;
             case "snmp":
                 return SNMP;
-            case "bacnetip":
-                return BACNETIP;
+            case "bacnet":
+                return BACNET;
             case "enip":
                 return ENIP;
 

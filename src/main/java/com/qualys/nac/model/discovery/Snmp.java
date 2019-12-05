@@ -14,5 +14,10 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Snmp {
+    /**
+     * name attributes in {@link SystemInfo#getName()} is actually hostname
+     * and should be removed from systemInfo after Traffic v2.0
+     */
+    private String hostname;
     private SystemInfo systemInfo;
 }
