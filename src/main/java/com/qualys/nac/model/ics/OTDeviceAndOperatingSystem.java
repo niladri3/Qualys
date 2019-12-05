@@ -3,6 +3,7 @@ package com.qualys.nac.model.ics;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
+import com.qualys.nac.model.discovery.Device;
 import lombok.*;
 
 @Data
@@ -15,19 +16,21 @@ import lombok.*;
 public class OTDeviceAndOperatingSystem {
     private String customerUuid;
     private String leId;
-    private EventType eventType;
-    private String leAssetId;
     private String assetUuid;
     private Long lastSeen;
+    private EventType eventType;
     private String protocol;
-    private String operatingSystem;
-    private String deviceBrandName;
-    private String deviceModelName;
-    private String deviceType;
+
+    private String osFamily;
+    private String osMajor;
+    private String osMinor;
+    private String osPatch;
+    private String osPatchMinor;
+
+    private Device device;
+
     private LLDP lldp;
     private Profinet profinet;
     private S7 s7;
     private EthernetIP enip;
-
-
 }
