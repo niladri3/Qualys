@@ -33,6 +33,9 @@ public class PNSConfigurationPayload {
 
     private ConfigType event;
 
+    @Builder.Default
+    private Boolean isOnlyTagUpdated = false;
+
     private AssetGroups assetGroups;
 
     private GeneralSettings general;
