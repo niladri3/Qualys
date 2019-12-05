@@ -16,6 +16,7 @@ import java.util.Set;
 
 /**
  * Output of Operating System and Device prediction.
+ * The json string of this is published to nac-asset-os-topic from nac-consolidation-service.
  */
 @Data
 @Builder

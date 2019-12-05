@@ -8,6 +8,10 @@ import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
+/**
+ * Output of Operating System and Device prediction which is published to
+ * OTMS (OT Mapping Service) from nac-asset-service.
+ */
 @Data
 @Builder
 @ToString
