@@ -55,14 +55,6 @@ public class DeviceOperatingSystem {
     private Device device;
 
     /**
-     * Attributes of Operating System to be used by OT starts here.
-     */
-    private String osFamily;
-    private String osMajor;
-    private String osMinor;
-    private String osPatch;
-    private String osPatchMinor;
-    /**
      * Attributes of Operating System to be used by OT ends here.
      */
 

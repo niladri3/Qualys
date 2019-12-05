@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.discovery.Device;
+import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
@@ -22,11 +23,7 @@ public class OTDeviceAndOperatingSystem {
     private EventType eventType;
     private String protocol;
 
-    private String osFamily;
-    private String osMajor;
-    private String osMinor;
-    private String osPatch;
-    private String osPatchMinor;
+    private OperatingSystem operatingSystem;
 
     private Device device;
 
