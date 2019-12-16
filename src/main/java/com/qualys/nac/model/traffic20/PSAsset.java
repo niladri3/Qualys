@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.DHCP;
 import com.qualys.nac.model.discovery.EthernetIP;
 import com.qualys.nac.model.discovery.Snmp;
+import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -30,14 +31,20 @@ public class PSAsset {
     private String domainName;
     private Long discovered;
     private Long lastSeen;
-    private int port;
+    private Integer port;
     private TCP tcp;
     private SSL ssl;
     private SYNACK synack;
     private HTTP http;
+    // Key in following dns map is DNS Query
     private Map<String, DNS> dns;
     private SSH ssh;
     private Snmp snmp;
     private DHCP dhcp;
     private EthernetIP enip;
+
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
 }

@@ -12,5 +12,6 @@ import lombok.Data;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Answer {
+    private String answer;
     private Long ttl;
 }

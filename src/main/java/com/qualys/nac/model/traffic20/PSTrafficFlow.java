@@ -2,6 +2,7 @@ package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -34,5 +35,13 @@ public class PSTrafficFlow {
     private Set<Type> type;
     private PSAsset client;
     private PSAsset server;
+    /**
+     * An application detected from the traffic data
+     */
+    private String serverApplication;
 
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
 }
