@@ -2,9 +2,7 @@ package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.discovery.DHCP;
-import com.qualys.nac.model.discovery.EthernetIP;
-import com.qualys.nac.model.discovery.Snmp;
+import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -42,6 +40,9 @@ public class PSAsset {
     private Snmp snmp;
     private DHCP dhcp;
     private EthernetIP enip;
+    private S7 s7;
+    private Profinet profinet;
+    private Lldp lldp;
 
     @Override
     public String toString() {

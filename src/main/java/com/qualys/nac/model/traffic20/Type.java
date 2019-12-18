@@ -22,7 +22,13 @@ public enum Type {
 
     BACNET("bacnet"),
 
-    ENIP("enip");
+    ENIP("enip"),
+
+    S7("s7"),
+
+    PROFINET("profinet"),
+
+    LLDP("lldp");
 
     Type(String type) {
         this.type = type;
@@ -58,6 +64,12 @@ public enum Type {
                 return BACNET;
             case "enip":
                 return ENIP;
+            case "s7":
+                return S7;
+            case "profinet":
+                return PROFINET;
+            case "lldp":
+                return LLDP;
 
             default:
                 return null;
