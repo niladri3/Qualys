@@ -26,7 +26,7 @@ public enum Type {
 
     S7("s7"),
 
-    PROFINET("profinet"),
+    PROFINET("pndcp"),
 
     LLDP("lldp");
 
@@ -66,7 +66,7 @@ public enum Type {
                 return ENIP;
             case "s7":
                 return S7;
-            case "profinet":
+            case "pndcp":
                 return PROFINET;
             case "lldp":
                 return LLDP;
