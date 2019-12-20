@@ -10,7 +10,7 @@ import org.apache.kafka.common.serialization.Deserializer;
 
 import java.util.Map;
 
-public class AssetTrafficPayloadDeserializer implements Deserializer<PSTrafficFlow>{
+public class PSTrafficFlowPayloadDeserializer implements Deserializer<PSTrafficFlow>{
 
     private ObjectMapper jacksonObjectMapper;
     private Logger logger;
@@ -19,7 +19,7 @@ public class AssetTrafficPayloadDeserializer implements Deserializer<PSTrafficFl
     public void configure(Map<String, ?> configs, boolean isKey) {
         jacksonObjectMapper = new ObjectMapper();
         LoggingService loggingService = (LoggingService) SpringContextUtil.getBean(LoggingService.class);
-        logger = loggingService.getLogger(AssetTrafficPayloadDeserializer.class);
+        logger = loggingService.getLogger(PSTrafficFlowPayloadDeserializer.class);
     }
 
     @Override
