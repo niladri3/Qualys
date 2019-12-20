@@ -41,7 +41,7 @@ public class PSAsset {
     private DHCP dhcp;
     private EthernetIP enip;
     private S7 s7;
-    private Profinet profinet;
+    private Profinet pndcp;
     private Lldp lldp;
 
     @Override
