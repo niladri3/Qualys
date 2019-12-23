@@ -20,7 +20,7 @@ public class Data {
 
     private Lldp lldp;
 
-    private Profinet profinet;
+    private Profinet pndcp;
 
     private S7 s7;
 
