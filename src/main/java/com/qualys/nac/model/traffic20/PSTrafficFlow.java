@@ -2,6 +2,7 @@ package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.EventType;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,6 +24,7 @@ public class PSTrafficFlow {
     private String leId;
     private Long firstFlowTimestamp;
     private Long lastFlowTimestamp;
+    private EventType eventType;
     private Long txBytes;
     private Long txPkts;
     private Long rxBytes;
