@@ -37,6 +37,7 @@ public class PSTrafficFlow {
     private Set<Type> type;
     private PSAsset client;
     private PSAsset server;
+    private String flowType;
     /**
      * An application detected from the traffic data
      */

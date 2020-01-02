@@ -26,5 +26,5 @@ public class AssetTraffic {
     private EventType eventType;
     private Asset client;
     private Asset server;
-
+    private String flowType;
 }
