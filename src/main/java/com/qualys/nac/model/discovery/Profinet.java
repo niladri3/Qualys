@@ -27,7 +27,7 @@ public class Profinet {
 
     private Map<String, AssetAttribute> vendorId;
 
-    private Map<String, AssetAttribute> aliasNames;
+    private Map<String, AssetAttribute> aliasName;
 
     private Map<String, AssetAttribute> firmwareSystem;
 

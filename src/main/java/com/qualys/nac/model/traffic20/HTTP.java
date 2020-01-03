@@ -16,10 +16,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class HTTP {
 
-    private String host;
-    private String uri;
     private Map<String, AssetAttribute> userAgents;
     private Map<String, AssetAttribute> serverAgents;
-    private String xforwardedFor;
 
 }

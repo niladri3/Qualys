@@ -40,7 +40,7 @@ public class AssetDiscovery {
     //TLS fingerprints
     private Map<String, AssetAttribute> sslSignatures;
 
-    // Client SSH Signatureso
+    // Client SSH Signatures
     private Map<String, AssetAttribute> clientSSH;
 
     // Server SSH Signatures
