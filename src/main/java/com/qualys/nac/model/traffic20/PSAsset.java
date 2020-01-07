@@ -8,7 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
-import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -30,12 +30,14 @@ public class PSAsset {
     private Long discovered;
     private Long lastSeen;
     private Integer port;
+    private Set<String> gatewayIp;
     private TCP tcp;
     private SSL ssl;
+    /**
+     * TCP Signatures of Server Asset are SynAck signatures.
+     */
     private SYNACK synack;
     private HTTP http;
-    // Key in following dns map is DNS Query
-    private Map<String, DNS> dns;
     private SSH ssh;
     private Snmp snmp;
     private DHCP dhcp;
@@ -43,6 +45,7 @@ public class PSAsset {
     private S7 s7;
     private Profinet pndcp;
     private Lldp lldp;
+    private Kerberos krb;
 
     @Override
     public String toString() {

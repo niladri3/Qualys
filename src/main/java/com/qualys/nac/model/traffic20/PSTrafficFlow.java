@@ -2,12 +2,20 @@ package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.EventType;
+import com.qualys.nac.model.traffic.SSL;
+import com.qualys.nac.model.traffic20.protocol.DHCP;
+import com.qualys.nac.model.traffic20.protocol.HTTP;
+import com.qualys.nac.model.traffic20.protocol.Kerberos;
+import com.qualys.nac.model.traffic20.protocol.SMTP;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * This contract represents messages from Passive Scanner Appliance to Passive Scanner Services as per Traffic2.0 contract.
@@ -20,9 +28,12 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class PSTrafficFlow {
 
+    private UUID id;
+    private Long timestamp;
     private String leId;
     private Long firstFlowTimestamp;
     private Long lastFlowTimestamp;
+    private EventType eventType;
     private Long txBytes;
     private Long txPkts;
     private Long rxBytes;
@@ -35,10 +46,22 @@ public class PSTrafficFlow {
     private Set<Type> type;
     private PSAsset client;
     private PSAsset server;
+    private FlowType flowType;
     /**
      * An application detected from the traffic data
      */
     private String serverApplication;
+
+    private SSL ssl;
+
+    private HTTP http;
+
+    // Key in following dns map is DNS Query
+    private Map<String, DNS> dns;
+
+    private DHCP dhcp;
+    private Kerberos krb;
+    private SMTP smtp;
 
     @Override
     public String toString() {

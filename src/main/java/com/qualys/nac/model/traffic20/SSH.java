@@ -16,8 +16,10 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class SSH {
 
-    private Map<String, AssetAttribute> clientVersion;
-
-    private Map<String, AssetAttribute> serverVersion;
+    /**
+     * For {@link PSAsset} of type server, following {@link Map} will be of SSH Server Versions and
+     * for {@link PSAsset} of type client, it'll be of SSH Client Versions.
+     */
+    private Map<String, AssetAttribute> version;
 
 }
