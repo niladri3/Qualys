@@ -46,6 +46,7 @@ public class PSAsset {
     private Profinet pndcp;
     private Lldp lldp;
     private Kerberos krb;
+    private NetBIOS netbios;
 
     @Override
     public String toString() {
