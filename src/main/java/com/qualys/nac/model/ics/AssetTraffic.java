@@ -2,6 +2,7 @@ package com.qualys.nac.model.ics;
 
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.asset.Asset;
+import com.qualys.nac.model.traffic20.FlowType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -26,5 +27,5 @@ public class AssetTraffic {
     private EventType eventType;
     private Asset client;
     private Asset server;
-    private String flowType;
+    private FlowType flowType;
 }
