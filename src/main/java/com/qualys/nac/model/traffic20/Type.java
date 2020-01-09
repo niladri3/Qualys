@@ -28,7 +28,9 @@ public enum Type {
 
     PROFINET("pndcp"),
 
-    LLDP("lldp");
+    LLDP("lldp"),
+
+    NETBIOS("netbios");
 
     Type(String type) {
         this.type = type;
@@ -70,6 +72,8 @@ public enum Type {
                 return PROFINET;
             case "lldp":
                 return LLDP;
+            case "netbios":
+                return NETBIOS;
 
             default:
                 return null;
