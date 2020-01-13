@@ -30,7 +30,9 @@ public enum Type {
 
     LLDP("lldp"),
 
-    NETBIOS("netbios");
+    NETBIOS("netbios"),
+
+    CIP("cip");
 
     Type(String type) {
         this.type = type;
@@ -74,6 +76,8 @@ public enum Type {
                 return LLDP;
             case "netbios":
                 return NETBIOS;
+            case "cip":
+                return CIP;
 
             default:
                 return null;

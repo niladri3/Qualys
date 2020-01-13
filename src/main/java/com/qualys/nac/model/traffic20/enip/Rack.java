@@ -16,7 +16,7 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Rack {
-    private String rackNo;
+    private Integer rackNo;
     /**
      * Key of Map is "slot<slotNo>", for e.g. slot0, slot1
      */
