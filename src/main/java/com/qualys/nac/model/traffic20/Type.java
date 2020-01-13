@@ -30,6 +30,8 @@ public enum Type {
 
     LLDP("lldp"),
 
+    MODBUS("modbus"),
+
     NETBIOS("netbios");
 
     Type(String type) {
