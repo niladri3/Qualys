@@ -30,5 +30,7 @@ public class Data {
 
     private ModBus modbus;
 
+    private S7Plus s7plus;
+
 
 }

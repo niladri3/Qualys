@@ -49,6 +49,7 @@ public class PSAsset {
     private NetBIOS netbios;
     private Bacnet bacnet;
     private ModBus modbus;
+    private S7Plus s7plus;
 
     @Override
     public String toString() {
