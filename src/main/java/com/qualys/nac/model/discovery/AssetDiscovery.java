@@ -3,6 +3,8 @@ package com.qualys.nac.model.discovery;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 
 import java.util.List;
 import java.util.Map;
@@ -11,6 +13,8 @@ import java.util.Set;
 @lombok.Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
+@Builder
+@AllArgsConstructor
 public class AssetDiscovery {
 
     private EventType eventType;

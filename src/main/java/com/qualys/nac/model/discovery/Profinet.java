@@ -27,15 +27,13 @@ public class Profinet {
 
     private Map<String, AssetAttribute> vendorId;
 
-    private Map<String, AssetAttribute> aliasNames;
-
-    private Map<String, AssetAttribute> operatingSystem;
+    private Map<String, AssetAttribute> aliasName;
 
     private Map<String, AssetAttribute> firmwareSystem;
 
-    private Map<String, AssetAttribute> chassisID;
-
-    private List<String> rack;
+    private Map<String, AssetAttribute> firmwareVersion;
 
     private Map<String, AssetAttribute> serialNumber;
+
+    private Map<String, AssetAttribute> orderId;
 }

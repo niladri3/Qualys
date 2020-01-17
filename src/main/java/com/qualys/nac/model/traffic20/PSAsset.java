@@ -2,14 +2,13 @@ package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.discovery.DHCP;
-import com.qualys.nac.model.discovery.EthernetIP;
-import com.qualys.nac.model.discovery.Snmp;
+import com.qualys.nac.model.discovery.*;
+import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
-import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -30,14 +29,27 @@ public class PSAsset {
     private String domainName;
     private Long discovered;
     private Long lastSeen;
-    private int port;
+    private Integer port;
+    private Set<String> gatewayIp;
     private TCP tcp;
     private SSL ssl;
+    /**
+     * TCP Signatures of Server Asset are SynAck signatures.
+     */
     private SYNACK synack;
     private HTTP http;
-    private Map<String, DNS> dns;
     private SSH ssh;
     private Snmp snmp;
     private DHCP dhcp;
     private EthernetIP enip;
+    private S7 s7;
+    private Profinet pndcp;
+    private Lldp lldp;
+    private Kerberos krb;
+    private NetBIOS netbios;
+
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
 }

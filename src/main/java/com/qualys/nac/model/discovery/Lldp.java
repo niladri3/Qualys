@@ -19,5 +19,4 @@ public class Lldp {
 
     private Map<String, AssetAttribute> systemDescription;
 
-    private Map<String, AssetAttribute> systemName;
 }

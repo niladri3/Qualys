@@ -2,13 +2,13 @@ package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.traffic20.enip.Rack;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Map;
-import java.util.Set;
 
 @Data
 @Builder
@@ -28,7 +28,11 @@ public class EthernetIP {
 
     private Map<String, AssetAttribute> productCode;
 
-    private Map<String, Set<String>> rack;
+    /**
+     * Map of racks is used in Common Industrial Protocol (CIP).
+     * Key of the Map is "rack<rack number>", for e.g. rack0
+     */
+    private Map<String, Rack> racks;
 
     private Map<String, AssetAttribute> serialNumber;
 

@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.Action;
 import com.qualys.nac.model.ConfigType;
 import com.qualys.nac.model.Type;
+import com.qualys.nac.model.management.State;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -32,6 +33,13 @@ public class PNSConfigurationPayload {
     private Action action;
 
     private ConfigType event;
+
+    @Builder.Default
+    private Boolean isOnlyTagUpdated = false;
+
+    private State previousScannerState;
+
+    private State currentScannerState;
 
     private AssetGroups assetGroups;
 
