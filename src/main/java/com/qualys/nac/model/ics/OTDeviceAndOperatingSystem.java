@@ -2,6 +2,8 @@ package com.qualys.nac.model.ics;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.EventType;
+import com.qualys.nac.model.traffic20.Type;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
@@ -21,9 +23,10 @@ public class OTDeviceAndOperatingSystem {
     private String leId;
     private String assetUuid;
     private Long timestamp;
+    private EventType eventType;
     private String description;
     private String firmwareVersion;
-    private String protocol;
+    private Type protocol;
     private String hardwareVersion;
     private String orderId;
     private String vendorName;
