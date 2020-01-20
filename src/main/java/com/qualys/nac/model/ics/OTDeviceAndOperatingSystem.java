@@ -2,9 +2,6 @@ package com.qualys.nac.model.ics;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.EventType;
-import com.qualys.nac.model.discovery.Device;
-import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
@@ -23,18 +20,23 @@ public class OTDeviceAndOperatingSystem {
     private String customerUuid;
     private String leId;
     private String assetUuid;
-    private Long lastSeen;
-    private EventType eventType;
+    private Long timestamp;
+    private String description;
+    private String firmwareVersion;
     private String protocol;
-
-    private OperatingSystem operatingSystem;
-
-    private Device device;
-
-    private LLDP lldp;
-    private Profinet profinet;
-    private S7 s7;
-    private EthernetIP enip;
+    private String hardwareVersion;
+    private String orderId;
+    private String vendorName;
+    private String vendorId;
+    private String moduleType;
+    private String moduleName;
+    private String deviceCode;
+    private Integer slotNo;
+    private Integer rackNo;
+    private String operatingSystem;
+    private String deviceBrandName;
+    private String deviceModelName;
+    private String deviceType;
 
     @Override
     public String toString() {

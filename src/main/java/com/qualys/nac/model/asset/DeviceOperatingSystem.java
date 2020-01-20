@@ -5,10 +5,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
-import com.qualys.nac.model.ics.EthernetIP;
-import com.qualys.nac.model.ics.LLDP;
-import com.qualys.nac.model.ics.Profinet;
-import com.qualys.nac.model.ics.S7;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
@@ -56,21 +52,22 @@ public class DeviceOperatingSystem {
     private Device device;
 
     /**
-     * Attributes of Operating System to be used by OT ends here.
+    * Attributes to be send to OTMS
      */
 
-    /**
-     * New attributes including protocols required for OT starts here.
-     */
+    private String description;
+    private String firmwareVersion;
     private String protocol;
-    private LLDP lldp;
-    private Profinet profinet;
-    private S7 s7;
-    private EthernetIP enip;
+    private String hardwareVersion;
+    private String orderId;
+    private String vendorName;
+    private String vendorId;
+    private String moduleType;
+    private String moduleName;
+    private String deviceCode;
+    private Integer slotNo;
+    private Integer rackNo;
 
-    /**
-     * New attributes including protocols required for OT ends here.
-     */
 
     @Override
     public String toString() {
