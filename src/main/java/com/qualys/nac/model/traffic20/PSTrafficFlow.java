@@ -34,6 +34,12 @@ public class PSTrafficFlow {
     private Long firstFlowTimestamp;
     private Long lastFlowTimestamp;
     private EventType eventType;
+
+    /**
+     * Reason for IP Release
+     */
+    private String reason;
+
     private Long txBytes;
     private Long txPkts;
     private Long rxBytes;

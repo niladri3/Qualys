@@ -48,6 +48,9 @@ public class PSAsset {
     private Lldp lldp;
     private Kerberos krb;
     private NetBIOS netbios;
+    private Bacnet bacnet;
+    private ModBus modbus;
+    private S7Plus s7plus;
 
     @Override
     public String toString() {

@@ -30,6 +30,10 @@ public enum Type {
 
     LLDP("lldp"),
 
+    MODBUS("modbus"),
+
+    S7PLUS("s7plus"),
+
     NETBIOS("netbios"),
 
     CIP("cip");
@@ -76,6 +80,10 @@ public enum Type {
                 return LLDP;
             case "netbios":
                 return NETBIOS;
+            case "modbus":
+                return MODBUS;
+            case "s7plus":
+                return S7PLUS;
             case "cip":
                 return CIP;
 

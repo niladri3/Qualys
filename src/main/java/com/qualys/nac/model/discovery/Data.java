@@ -26,5 +26,11 @@ public class Data {
 
     private EthernetIP enip;
 
+    private Bacnet bacnet;
+
+    private ModBus modbus;
+
+    private S7Plus s7plus;
+
 
 }
