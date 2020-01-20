@@ -36,7 +36,7 @@ public class OTDeviceAndOperatingSystem {
     private String deviceCode;
     private Integer slotNo;
     private Integer rackNo;
-    private String operatingSystem;
+    private String operatingSystemName;
     private String deviceBrandName;
     private String deviceModelName;
     private String deviceType;
