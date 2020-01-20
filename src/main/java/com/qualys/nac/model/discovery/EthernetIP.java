@@ -37,4 +37,8 @@ public class EthernetIP {
     private Map<String, AssetAttribute> serialNumber;
 
     private Map<String, AssetAttribute> hardwareVersion;
+
+    private Map<String, AssetAttribute> status;
+
+    private Map<String, AssetAttribute> deviceCurrentState;
 }

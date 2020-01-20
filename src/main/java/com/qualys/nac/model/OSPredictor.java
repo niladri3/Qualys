@@ -8,5 +8,8 @@ public enum OSPredictor {
     PROFINET,
     S7,
     LLDP,
-    ENIP
+    ENIP,
+    BACNET,
+    MODBUS,
+    S7PLUS
 }
