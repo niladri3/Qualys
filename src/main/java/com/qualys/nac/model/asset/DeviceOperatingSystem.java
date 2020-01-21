@@ -2,18 +2,19 @@ package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
+import com.qualys.nac.model.traffic20.Type;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
-import java.io.IOException;
 import java.util.Set;
 
 /**
- * Output of "nac-ua-parser-service" after parsing the given HTTP User agent strings.
+ * Output of Operating System and Device prediction.
+ * The json string of this is published to nac-asset-os-topic from nac-consolidation-service.
  */
 @Data
 @Builder
@@ -33,24 +34,48 @@ public class DeviceOperatingSystem {
     private OSPredictor predictor;
 
     /**
-     * Operating System name and its corresponding attributes from User Agent string
+     * Operating System name and its corresponding attributes
      */
     private Set<OperatingSystem> probableOperatingSystems;
 
     /**
-     * Device name and its corresponding attributes from User Agent string.
+     * Device name and its corresponding attributes
      */
     private Set<Device> probableDevices;
 
     /**
-     * Final Operating System chosen from the parsing of HTTP User Agent strings.
+     * Final Operating System
      */
     private OperatingSystem operatingSystem;
 
     /**
-     * Final Device chosen from the parsing of HTTP User Agent Strings.
+     * Final Device
      */
     private Device device;
+
+    /**
+    * Attributes to be send to OTMS
+     */
+
+    @Builder.Default
+    private EventType eventType = EventType.UPDATE;
+    private String description;
+    private String firmwareVersion;
+    private Type protocol;
+    private String hardwareVersion;
+    private String orderId;
+    private String vendorName;
+    private String vendorId;
+    private String moduleType;
+    private String moduleName;
+    private String deviceCode;
+    private Integer slotNo;
+    private Integer rackNo;
+    private String operatingSystemName;
+    private String deviceBrandName;
+    private String deviceModelName;
+    private String deviceType;
+
 
     @Override
     public String toString() {
