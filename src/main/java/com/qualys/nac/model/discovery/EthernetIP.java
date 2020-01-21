@@ -28,12 +28,6 @@ public class EthernetIP {
 
     private Map<String, AssetAttribute> productCode;
 
-    /**
-     * Map of racks is used in Common Industrial Protocol (CIP).
-     * Key of the Map is "rack<rack number>", for e.g. rack0
-     */
-    private Map<String, Rack> racks;
-
     private Map<String, AssetAttribute> serialNumber;
 
     private Map<String, AssetAttribute> hardwareVersion;

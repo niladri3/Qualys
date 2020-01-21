@@ -42,6 +42,7 @@ public class PSAsset {
     private Snmp snmp;
     private DHCP dhcp;
     private EthernetIP enip;
+    private CommonIndustrialProtocol cip;
     private S7 s7;
     private Profinet pndcp;
     private Lldp lldp;

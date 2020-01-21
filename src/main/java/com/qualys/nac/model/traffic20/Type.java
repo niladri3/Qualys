@@ -34,7 +34,9 @@ public enum Type {
 
     S7PLUS("s7plus"),
 
-    NETBIOS("netbios");
+    NETBIOS("netbios"),
+
+    CIP("cip");
 
     Type(String type) {
         this.type = type;
@@ -82,6 +84,8 @@ public enum Type {
                 return MODBUS;
             case "s7plus":
                 return S7PLUS;
+            case "cip":
+                return CIP;
 
             default:
                 return null;

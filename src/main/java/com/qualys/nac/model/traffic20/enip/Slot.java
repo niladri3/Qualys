@@ -17,7 +17,7 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Slot {
-    private String slotNo;
+    private Integer slotNo;
 
     private Map<String, AssetAttribute> vendorId;
 
@@ -32,4 +32,8 @@ public class Slot {
     private Map<String, AssetAttribute> serialNumber;
 
     private Map<String, AssetAttribute> hardwareVersion;
+
+    private Map<String, AssetAttribute> status;
+
+    private Map<String, AssetAttribute> deviceCurrentState;
 }
