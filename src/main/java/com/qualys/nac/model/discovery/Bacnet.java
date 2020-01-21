@@ -26,7 +26,7 @@ public class Bacnet {
     private Map<String, AssetAttribute> softwareVersion;
     private Map<String, AssetAttribute> systemStatus;
     private Map<String, AssetAttribute> vendorName;
-    private List<String> networkNumbers;
+    private List<Integer> networkNumbers;
     private Map<String, AssetAttribute> dataLinkType;
     private Map<String, AssetAttribute> physicalMacLen;
     private Map<String, AssetAttribute> physicalMac;
