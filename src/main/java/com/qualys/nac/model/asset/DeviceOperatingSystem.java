@@ -27,6 +27,8 @@ public class DeviceOperatingSystem {
 
     private String leId;
     private String leAssetId;
+    private String assetUuid;
+    private String customerUuid;
     private Long timestamp;
     private String macAddress;
     private String hostname;
