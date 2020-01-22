@@ -8,7 +8,6 @@ import com.qualys.nac.model.asset.AssetPayload;
 import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.serialization.Deserializer;
 
-import java.io.IOException;
 import java.util.Map;
 
 /**
@@ -32,7 +31,7 @@ public class AssetPayloadDeserializer implements Deserializer<AssetPayload> {
     public AssetPayload deserialize(String topic, byte[] data) {
         try {
             return objectMapper.readValue(data, AssetPayload.class);
-        } catch (IOException e) {
+        } catch (Exception e) {
             logger.error(NACCommonErrorCode.UNABLE_TO_DESERIALIZE_MESSAGE, e);
         }
         return null;
