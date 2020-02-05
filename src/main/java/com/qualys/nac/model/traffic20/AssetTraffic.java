@@ -1,4 +1,4 @@
-package com.qualys.nac.model.ics;
+package com.qualys.nac.model.traffic20;
 
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.asset.Asset;
