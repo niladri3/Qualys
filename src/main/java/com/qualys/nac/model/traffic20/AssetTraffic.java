@@ -2,10 +2,11 @@ package com.qualys.nac.model.traffic20;
 
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.asset.Asset;
-import com.qualys.nac.model.traffic20.FlowType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+
+import java.util.Set;
 
 /**
  * This contract is used to publish information about discovered client asset and server asset with traffic flow details to ITAM/ICS.
@@ -27,5 +28,6 @@ public class AssetTraffic {
     private EventType eventType;
     private Asset client;
     private Asset server;
+    private Set<Type> appProtocols;
     private FlowType flowType;
 }
