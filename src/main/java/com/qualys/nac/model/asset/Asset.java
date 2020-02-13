@@ -5,6 +5,7 @@ import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.NetworkInterface;
 import com.qualys.nac.model.discovery.OperatingSystem;
+import com.qualys.nac.model.traffic20.Type;
 import lombok.*;
 
 import java.util.List;
@@ -39,6 +40,8 @@ public class Asset {
     private String domainName;
 
     private String netbiosName;
+
+    private Set<Type> appProtocols;
 
     private Set<OperatingSystem> probableOperatingSystems;
 
