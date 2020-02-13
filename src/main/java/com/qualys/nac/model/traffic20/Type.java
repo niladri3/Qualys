@@ -28,6 +28,8 @@ public enum Type {
 
     PROFINET("pndcp"),
 
+    PROFINET_DCE_RPC("pndcerpc"),
+
     LLDP("lldp"),
 
     MODBUS("modbus"),
@@ -76,6 +78,8 @@ public enum Type {
                 return S7;
             case "pndcp":
                 return PROFINET;
+            case "pndcerpc":
+                return PROFINET_DCE_RPC;
             case "lldp":
                 return LLDP;
             case "netbios":
