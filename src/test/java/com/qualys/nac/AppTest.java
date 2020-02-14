@@ -131,6 +131,14 @@ public class AppTest {
     }
 
     @org.junit.Test
+    public void testOTProtocolUtilsGetOTProtocolInfoWithMODBUS() {
+        Set<Type> appProtocols = new HashSet<>();
+        appProtocols.add(Type.MODBUS);
+        Assert.assertEquals(NACConstants.PROTOCOL + NACConstants.PROTOCOL_COLON_SEPARATOR + NACConstants.MODBUS,
+                OTProtocolUtils.getOTProtocolInfo(appProtocols, null));
+    }
+
+    @org.junit.Test
     public void testOTProtocolUtilsGetOTProtocolInfoWithMODBUSAndTCPProtocol() {
         Set<Type> appProtocols = new HashSet<>();
         appProtocols.add(Type.MODBUS);
