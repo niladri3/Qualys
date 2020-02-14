@@ -53,6 +53,10 @@ public class OTProtocolUtils {
             return null;
         }
 
+        if (appProtocols.contains(Type.S7) || appProtocols.contains(Type.S7PLUS)) {
+            return SIEMENS;
+        }
+
         Set<String> otProtocolsSet = new HashSet<>();
 
         for (Type appProtocol : appProtocols) {
@@ -64,11 +68,6 @@ public class OTProtocolUtils {
                 case ENIP:
                 case CIP:
                     otProtocolsSet.add(ETHERNET_IP);
-                    break;
-
-                case S7:
-                case S7PLUS:
-                    otProtocolsSet.add(SIEMENS);
                     break;
 
                 case PROFINET:
@@ -86,28 +85,9 @@ public class OTProtocolUtils {
             }
         }
 
-        return formProtocolInfo(otProtocolsSet);
-    }
-
-    private static String formProtocolInfo(Set<String> otProtocolsSet) {
-        if (otProtocolsSet.isEmpty()) {
-            return null;
-        }
-
         String protocolInfo = null;
-
-        if (otProtocolsSet.contains(SIEMENS)) {
-            protocolInfo = SIEMENS;
-            otProtocolsSet.remove(SIEMENS);
-        }
-
         if (!otProtocolsSet.isEmpty()) {
-            String otProtocolStr = PROTOCOL + PROTOCOL_COLON_SEPARATOR + String.join(OT_PROTOCOL_NAME_SEPARATOR, otProtocolsSet);
-            if (null == protocolInfo) {
-                protocolInfo = otProtocolStr;
-            } else {
-                protocolInfo = protocolInfo + OT_PROTOCOL_NAME_SEPARATOR + otProtocolStr;
-            }
+            protocolInfo = PROTOCOL + PROTOCOL_COLON_SEPARATOR + String.join(OT_PROTOCOL_NAME_SEPARATOR, otProtocolsSet);
         }
 
         return protocolInfo;

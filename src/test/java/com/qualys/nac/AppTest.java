@@ -164,9 +164,7 @@ public class AppTest {
         appProtocols.add(Type.S7);
         appProtocols.add(Type.BACNET);
         String protocol = "tcp";
-        Assert.assertEquals(NACConstants.SIEMENS + NACConstants.OT_PROTOCOL_NAME_SEPARATOR + NACConstants.PROTOCOL
-                        + NACConstants.PROTOCOL_COLON_SEPARATOR + NACConstants.BACNET,
-                OTProtocolUtils.getOTProtocolInfo(appProtocols, protocol));
+        Assert.assertEquals(NACConstants.SIEMENS, OTProtocolUtils.getOTProtocolInfo(appProtocols, protocol));
     }
 
 
