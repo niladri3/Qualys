@@ -36,4 +36,20 @@ public class NACConstants {
     public static String KAFKA_RETRY_MESSAGE = "Retrying kafka message : {} on topic : {} with key : {}. Retry count : {}";
 
     public static final String GENERIC_DEVICE = "generic";
+
+    /**
+     * OT Protocol Constants starts here
+     */
+    public static final String PROTOCOL = "Protocol";
+    public static final String OT_PROTOCOL_NAME_SEPARATOR = ",";
+    public static final String SPACE_SEPARATOR = " ";
+    public static final String PROTOCOL_COLON_SEPARATOR = ": ";
+    public static final String SIEMENS = "Siemens";
+    public static final String BACNET = "BACnet";
+    public static final String ETHERNET_IP = "Ethernet IP";
+    public static final String PROFINET = "Profinet";
+    public static final String MODBUS = "modbus";
+    /**
+     * OT Protocol Constants ends here
+     */
 }
