@@ -85,23 +85,6 @@ public class OTProtocolUtils {
                     break;
             }
         }
-/*
-        if (!otProtocolsSet.isEmpty()) {
-            if (otProtocolsSet.contains(SIEMENS)) {
-                protocolInfo = SIEMENS;
-                otProtocolsSet.remove(SIEMENS);
-            }
-
-            if (!otProtocolsSet.isEmpty()) {
-                String otProtocolStr = PROTOCOL + PROTOCOL_COLON_SEPARATOR + String.join(OT_PROTOCOL_NAME_SEPARATOR, otProtocolsSet);
-                if (null == protocolInfo) {
-                    protocolInfo = otProtocolStr;
-                } else {
-                    protocolInfo = protocolInfo + otProtocolStr;
-                }
-            }
-        }
-*/
 
         return formProtocolInfo(otProtocolsSet);
     }
