@@ -30,4 +30,6 @@ public class AssetTraffic {
     private Asset server;
     private Set<Type> appProtocols;
     private FlowType flowType;
+    private String serverApplication;
+
 }
