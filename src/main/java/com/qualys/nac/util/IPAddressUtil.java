@@ -66,7 +66,9 @@ public class IPAddressUtil {
         if (StringUtils.isEmpty(cidrNotation)) {
             throw new IllegalArgumentException("CIDR notation can be null or empty.");
         }
-        return new SubnetUtils(cidrNotation).getInfo();
+        SubnetUtils subnetUtils = new SubnetUtils(cidrNotation);
+        subnetUtils.setInclusiveHostCount(true);
+        return subnetUtils.getInfo();
     }
 
     /**
