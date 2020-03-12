@@ -17,7 +17,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class S7Plus {
 
-    private Map<String, AssetAttribute> oemName;
+    private Map<String, AssetAttribute> vendorId;
 
     private Map<String, AssetAttribute> orderId;
 
