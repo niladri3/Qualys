@@ -38,7 +38,9 @@ public enum Type {
 
     NETBIOS("netbios"),
 
-    CIP("cip");
+    CIP("cip"),
+
+    EMPTY_ENUM("");
 
     Type(String type) {
         this.type = type;
