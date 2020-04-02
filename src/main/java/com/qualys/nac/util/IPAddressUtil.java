@@ -2,9 +2,14 @@ package com.qualys.nac.util;
 
 import com.googlecode.ipv6.IPv6Address;
 import com.googlecode.ipv6.IPv6Network;
+import com.qualys.nac.comparator.IpAddressRangeComparator;
+import javafx.util.Pair;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
+
+import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
@@ -166,4 +171,141 @@ public class IPAddressUtil {
     }
 
 
+    public static Set<long[]> removeOverlappedRanges(Set<long[]> ranges) {
+        Set<long[]> nonOverlappingRanges = new HashSet<>();
+
+        //sort ranges before iterating
+        Set<long[]> sortedRanges = new TreeSet<>(new IpAddressRangeComparator());
+        sortedRanges.addAll(ranges);
+
+        Iterator<long[]> iterator = sortedRanges.iterator();
+        long[] previousRange = new long[2];
+
+        if (iterator.hasNext())
+            previousRange = iterator.next();
+
+        nonOverlappingRanges.add(previousRange);
+        while (iterator.hasNext()) {
+            long previousStart = previousRange[0];
+            long previousEnd = previousRange[1];
+
+            long[] currentRange = iterator.next();
+            long start = currentRange[0];
+            long end = currentRange[1];
+
+            //start is always >= previous start as it's sorted so don't check that condition
+            if (start <= previousEnd && end > previousEnd) {
+
+                start = previousEnd + 1;
+                nonOverlappingRanges.add(new long[]{start, end});
+                previousRange = currentRange;
+
+            } else {
+                nonOverlappingRanges.add(new long[]{start, end});
+                previousRange = currentRange;
+            }
+
+            //don't override previous range with current if it's smaller
+
+        }
+
+        return nonOverlappingRanges;
+    }
+
+
+    public static Pair[] compareIpAddressSets(Set<long[]> oldIps, Set<long[]> newIps) {
+        //first remove all overlapping ranges so that unique ranges are present in each set
+        oldIps = removeOverlappedRanges(oldIps);
+        newIps = removeOverlappedRanges(newIps);
+
+        //sort both sets of ranges
+        IpAddressRangeComparator ipAddressComparator = new IpAddressRangeComparator();
+        TreeSet<long[]> sortedSetOld = new TreeSet<>(ipAddressComparator);
+        TreeSet<long[]> sortedSetNew = new TreeSet<>(ipAddressComparator);
+        sortedSetOld.addAll(oldIps);
+        sortedSetNew.addAll(newIps);
+
+
+        Set<long[]> toBeAdded = new TreeSet<>(ipAddressComparator);
+
+
+        List<long[]> oldIpRangesList = new CopyOnWriteArrayList<>();
+        oldIpRangesList.addAll(sortedSetOld);
+        oldIpRangesList.sort(ipAddressComparator);
+
+        sortedSetNew.forEach(ipAddressRange -> {
+            boolean fallsIntoAnyOfTheRange = false;
+            long start = ipAddressRange[0];
+            long end = ipAddressRange[1];
+
+
+            for (long[] oldIpRange : oldIpRangesList) {
+                long oldStart = oldIpRange[0];
+                long oldEnd = oldIpRange[1];
+                if (end < oldStart || start > oldEnd) {
+                    //do nothing here
+                } else if (start >= oldStart && end <= oldEnd) {
+                    fallsIntoAnyOfTheRange = true;
+                    if (start != oldStart) {
+                        oldIpRangesList.add(new long[]{oldStart, start - 1});
+                    }
+
+                    if (end != oldEnd) {
+                        oldIpRangesList.add(new long[]{end + 1, oldEnd});
+                    }
+
+                    oldIpRangesList.remove(oldIpRange);
+                } else if (start >= oldStart && end >= oldEnd) {
+                    fallsIntoAnyOfTheRange = true;
+
+                    oldIpRangesList.remove(oldIpRange);
+                    if (start != oldStart) {
+                        oldIpRangesList.add(new long[]{oldStart, start - 1});
+                    }
+
+                    if (end != oldEnd) {
+                        start = oldEnd + 1;
+                        fallsIntoAnyOfTheRange = false;
+                    }
+
+
+                } else if (start <= oldStart && end >= oldEnd) {
+                    fallsIntoAnyOfTheRange = true;
+                    if (start != oldStart)
+                        //anyways add because we are not getting old start lesser than this now
+                        toBeAdded.add(new long[]{start, oldStart - 1});
+
+                    if (end != oldEnd) {
+                        start = oldEnd + 1;
+                        fallsIntoAnyOfTheRange = false;
+                    }
+                    //remove old range, add new one which is extra
+                    oldIpRangesList.remove(oldIpRange);
+                } else if (start <= oldStart && end <= oldEnd && end >= oldStart) {
+                    fallsIntoAnyOfTheRange = true;
+                    if (start != oldStart)
+                        toBeAdded.add(new long[]{start, oldStart - 1});
+
+                    //remove old range, add new one which is extra
+                    oldIpRangesList.remove(oldIpRange);
+                    if (end != oldEnd) {
+                        oldIpRangesList.add(new long[]{end + 1, oldEnd});
+                    }
+
+                }
+                oldIpRangesList.sort(ipAddressComparator);
+            }
+            if (!fallsIntoAnyOfTheRange) {
+                toBeAdded.add(new long[]{start, end});
+            }
+
+        });
+
+
+        return new Pair[]{
+                new Pair<>("add", toBeAdded),
+                new Pair<>("remove", new HashSet<>(oldIpRangesList))
+        };
+
+    }
 }
