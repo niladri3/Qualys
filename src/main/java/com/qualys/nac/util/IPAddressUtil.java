@@ -4,7 +4,6 @@ import com.googlecode.ipv6.IPv6Address;
 import com.googlecode.ipv6.IPv6Network;
 import com.qualys.nac.comparator.IPV4RangeComparator;
 import com.qualys.nac.comparator.IPV6RangeComparator;
-import javafx.util.Pair;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
@@ -12,6 +11,9 @@ import org.apache.commons.validator.routines.InetAddressValidator;
 import java.math.BigInteger;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
+
+import static com.qualys.nac.util.NACConstants.ADD;
+import static com.qualys.nac.util.NACConstants.REMOVE;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
@@ -259,7 +261,7 @@ public class IPAddressUtil {
     }
 
 
-    public static Pair[] compareIPV4AddressSets(Set<long[]> oldIps, Set<long[]> newIps) {
+    public static Map<String, Set<long[]>> compareIPV4AddressSets(Set<long[]> oldIps, Set<long[]> newIps) {
         //first remove all overlapping ranges so that unique ranges are present in each set
         oldIps = IPAddressUtil.removeOverlappedIPV4Ranges(oldIps);
         newIps = IPAddressUtil.removeOverlappedIPV4Ranges(newIps);
@@ -347,16 +349,15 @@ public class IPAddressUtil {
 
         });
 
-
-        return new Pair[]{
-                new Pair<>("add", toBeAdded),
-                new Pair<>("remove", new HashSet<>(oldIpRangesList))
-        };
+        Map<String, Set<long[]>> map = new HashMap<>();
+        map.put(ADD, toBeAdded);
+        map.put(REMOVE, new HashSet<>(oldIpRangesList));
+        return map;
 
     }
 
 
-    public static Pair[] compareIPV6AddressSets(Set<BigInteger[]> oldIps, Set<BigInteger[]> newIps) {
+    public static Map<String, Set<BigInteger[]>> compareIPV6AddressSets(Set<BigInteger[]> oldIps, Set<BigInteger[]> newIps) {
         //first remove all overlapping ranges so that unique ranges are present in each set
         oldIps = removeOverlappedIPV6Ranges(oldIps);
         newIps = removeOverlappedIPV6Ranges(newIps);
@@ -445,10 +446,9 @@ public class IPAddressUtil {
 
         });
 
-
-        return new Pair[]{
-                new Pair<>("add", toBeAdded),
-                new Pair<>("remove", new HashSet<>(oldIpRangesList))
-        };
+        Map<String, Set<BigInteger[]>> map = new HashMap<>();
+        map.put(ADD, toBeAdded);
+        map.put(REMOVE, new HashSet<>(oldIpRangesList));
+        return map;
     }
 }
