@@ -43,13 +43,6 @@ public class AppTest {
     }
 
     @org.junit.Test
-    public void OTProtocolUtilsIsOTEndpointForLLDP() {
-        Set<Type> appProtocols = new HashSet<>();
-        appProtocols.add(Type.LLDP);
-        Assert.assertTrue(OTProtocolUtils.isOTEndpoint(appProtocols));
-    }
-
-    @org.junit.Test
     public void OTProtocolUtilsIsOTEndpointForMODBUS() {
         Set<Type> appProtocols = new HashSet<>();
         appProtocols.add(Type.MODBUS);

@@ -30,7 +30,6 @@ public class OTProtocolUtils {
                 case S7:
                 case PROFINET:
                 case PROFINET_DCE_RPC:
-                case LLDP:
                 case MODBUS:
                 case S7PLUS:
                 case CIP:
