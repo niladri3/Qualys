@@ -52,4 +52,7 @@ public class NACConstants {
     /**
      * OT Protocol Constants ends here
      */
+
+    public static final String ADD = "add";
+    public static final String REMOVE = "remove";
 }
