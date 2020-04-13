@@ -8,7 +8,6 @@ import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.model.traffic20.Type;
 import lombok.*;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -68,6 +67,8 @@ public class Asset {
     private Set<String> labels;
 
     private Set<Long> tagIds;
+
+    private Set<String> ipAddresses;
 
     private Boolean isInventoried;
 
