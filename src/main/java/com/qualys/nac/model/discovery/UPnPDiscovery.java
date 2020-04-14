@@ -31,7 +31,9 @@ public class UPnPDiscovery {
 
     private Map<String, AssetAttribute> serverAgents;
 
-    private Long timestamp;
+    private Long discovered;
+
+    private Long lastSeen;
 
     private String uuid;
 
