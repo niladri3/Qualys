@@ -40,6 +40,8 @@ public enum Type {
 
     CIP("cip"),
 
+    UPnP("upnpData"),
+
     EMPTY_ENUM("");
 
     Type(String type) {
@@ -92,6 +94,8 @@ public enum Type {
                 return S7PLUS;
             case "cip":
                 return CIP;
+            case "upnpData":
+                return UPnP;
 
             default:
                 return null;

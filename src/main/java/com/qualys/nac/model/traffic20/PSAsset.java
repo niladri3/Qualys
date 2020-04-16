@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -51,6 +52,10 @@ public class PSAsset {
     private Bacnet bacnet;
     private ModBus modbus;
     private S7Plus s7plus;
+    /**
+     * UPnP signatures
+     */
+    private Map<String, AssetAttribute> upnpData;
 
     @Override
     public String toString() {
