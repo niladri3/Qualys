@@ -31,5 +31,11 @@ public class AssetTraffic {
     private Set<Type> appProtocols;
     private FlowType flowType;
     private String serverApplication;
+    private Long firstFlowTimestamp;
+    private Long lastFlowTimestamp;
+    /**
+     * Count of total flows between client and server.
+     */
+    private int count;
 
 }

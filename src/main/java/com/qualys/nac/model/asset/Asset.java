@@ -52,6 +52,8 @@ public class Asset {
 
     private Map<String, NetworkInterface> networkInterfaces;
 
+    private Set<String> gatewayIp;
+
     private Long firstSeen;
 
     private Long lastSeen;
