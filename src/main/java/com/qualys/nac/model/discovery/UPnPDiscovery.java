@@ -35,6 +35,6 @@ public class UPnPDiscovery {
 
     private String uuid;
 
-    private Map<String, UrlData> infoUrls;
+    private Map<String, UrlDetails> infoUrls;
 
 }
