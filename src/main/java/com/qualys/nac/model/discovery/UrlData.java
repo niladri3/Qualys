@@ -13,13 +13,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class UrlDetails {
+public class UrlData {
 
     private String host;
     private Integer port;
     private String path;
     private String method;
     private String protocol;
+    private String usage;
     private Long count;
     private Long timestamp;
 
