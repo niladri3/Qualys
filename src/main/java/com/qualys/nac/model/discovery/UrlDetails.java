@@ -20,6 +20,7 @@ public class UrlDetails {
     private String path;
     private String method;
     private String protocol;
+    private String usage;
     private Long count;
     private Long timestamp;
 

@@ -47,6 +47,8 @@ public class PNSConfigurationPayload {
 
     private Map<String, Map<String, InterfaceDetails>> cpuSockets;
 
+
+
     @Override
     public String toString() {
         try {

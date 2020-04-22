@@ -11,6 +11,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+import java.util.Set;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -33,6 +36,8 @@ public class GeneralSettings {
     private Boolean broLogging;
     private Boolean reportAutomaticPrivateIP = false;
     private Boolean reportAutomaticPrivateIPV6 = false;
+    private Set<Integer> upnpDiscPorts;
+    private List<InfoUrl> infoUrls;
 
     @Override
     public String toString() {
