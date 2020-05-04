@@ -46,6 +46,7 @@ public class PSAsset {
     private CommonIndustrialProtocol cip;
     private S7 s7;
     private Profinet pndcp;
+    private Profinet pndcerpc;
     private Lldp lldp;
     private Kerberos krb;
     private NetBIOS netbios;
