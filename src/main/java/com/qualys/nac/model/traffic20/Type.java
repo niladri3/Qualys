@@ -42,6 +42,8 @@ public enum Type {
 
     UPnP("upnpData"),
 
+    DNP3("dnp3"),
+
     EMPTY_ENUM("");
 
     Type(String type) {
@@ -96,6 +98,8 @@ public enum Type {
                 return CIP;
             case "upnpData":
                 return UPnP;
+            case "dnp3":
+                return DNP3;
 
             default:
                 return null;
