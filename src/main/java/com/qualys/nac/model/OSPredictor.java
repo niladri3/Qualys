@@ -12,5 +12,6 @@ public enum OSPredictor {
     BACNET,
     MODBUS,
     S7PLUS,
-    CIP
+    CIP,
+    DNP3
 }
