@@ -44,6 +44,8 @@ public enum Type {
 
     DNP3("dnp3"),
 
+    MQTT("mqtt"),
+
     EMPTY_ENUM("");
 
     Type(String type) {
@@ -100,6 +102,8 @@ public enum Type {
                 return UPnP;
             case "dnp3":
                 return DNP3;
+            case "mqtt":
+                return MQTT;
 
             default:
                 return null;
