@@ -49,6 +49,9 @@ public class NACConstants {
     public static final String ETHERNET_IP = "Ethernet IP";
     public static final String PROFINET = "Profinet";
     public static final String MODBUS = "modbus";
+    public static final String DNP3 = "Dnp3";
+    public static final String MQTT = "MQTT";
+
     /**
      * OT Protocol Constants ends here
      */

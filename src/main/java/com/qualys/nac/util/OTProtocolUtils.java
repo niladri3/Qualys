@@ -1,6 +1,7 @@
 package com.qualys.nac.util;
 
 import com.qualys.nac.model.traffic20.Type;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -33,6 +34,8 @@ public class OTProtocolUtils {
                 case MODBUS:
                 case S7PLUS:
                 case CIP:
+                case DNP3:
+                case MQTT:
                     return true;
             }
         }
@@ -75,18 +78,26 @@ public class OTProtocolUtils {
                     break;
 
                 case MODBUS:
-                    if (null != protocol && !protocol.isEmpty()) {
-                        otProtocolsSet.add(MODBUS + SPACE_SEPARATOR + protocol.toUpperCase());
-                    } else {
-                        otProtocolsSet.add(MODBUS);
-                    }
+                    otProtocolsSet.add(MODBUS);
                     break;
+
+                case DNP3:
+                    otProtocolsSet.add(DNP3);
+                    break;
+
+                case MQTT:
+                    otProtocolsSet.add(MQTT);
+                    break;
+
             }
         }
 
         String protocolInfo = null;
         if (!otProtocolsSet.isEmpty()) {
             protocolInfo = PROTOCOL + PROTOCOL_COLON_SEPARATOR + String.join(OT_PROTOCOL_NAME_SEPARATOR, otProtocolsSet);
+        }
+        if(StringUtils.isNotEmpty(protocol) && (otProtocolsSet.contains(MODBUS) || otProtocolsSet.contains(DNP3))){
+            protocolInfo = protocolInfo + SPACE_SEPARATOR + protocol.toUpperCase();
         }
 
         return protocolInfo;
