@@ -59,6 +59,7 @@ public class OTProtocolUtils {
             return SIEMENS;
         }
 
+        boolean isProtocolAdded = false;
         Set<String> otProtocolsSet = new HashSet<>();
 
         for (Type appProtocol : appProtocols) {
@@ -78,11 +79,21 @@ public class OTProtocolUtils {
                     break;
 
                 case MODBUS:
-                    otProtocolsSet.add(MODBUS);
+                    if (StringUtils.isNotEmpty(protocol) && !isProtocolAdded) {
+                        otProtocolsSet.add(MODBUS + SPACE_SEPARATOR + protocol.toUpperCase());
+                        isProtocolAdded = true;
+                    } else {
+                        otProtocolsSet.add(MODBUS);
+                    }
                     break;
 
                 case DNP3:
-                    otProtocolsSet.add(DNP3);
+                    if (StringUtils.isNotEmpty(protocol) && !isProtocolAdded) {
+                        otProtocolsSet.add(DNP3 + SPACE_SEPARATOR + protocol.toUpperCase());
+                        isProtocolAdded = true;
+                    } else {
+                        otProtocolsSet.add(DNP3);
+                    }
                     break;
 
                 case MQTT:
@@ -95,9 +106,6 @@ public class OTProtocolUtils {
         String protocolInfo = null;
         if (!otProtocolsSet.isEmpty()) {
             protocolInfo = PROTOCOL + PROTOCOL_COLON_SEPARATOR + String.join(OT_PROTOCOL_NAME_SEPARATOR, otProtocolsSet);
-        }
-        if(StringUtils.isNotEmpty(protocol) && (otProtocolsSet.contains(MODBUS) || otProtocolsSet.contains(DNP3))){
-            protocolInfo = protocolInfo + SPACE_SEPARATOR + protocol.toUpperCase();
         }
 
         return protocolInfo;
