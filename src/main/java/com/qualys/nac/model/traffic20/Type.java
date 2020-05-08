@@ -46,6 +46,8 @@ public enum Type {
 
     MQTT("mqtt"),
 
+    SIP("sip"),
+
     EMPTY_ENUM("");
 
     Type(String type) {
@@ -104,6 +106,8 @@ public enum Type {
                 return DNP3;
             case "mqtt":
                 return MQTT;
+            case "sip":
+                return SIP;
 
             default:
                 return null;
