@@ -13,5 +13,8 @@ public enum OSPredictor {
     MODBUS,
     S7PLUS,
     CIP,
-    DNP3
+    DNP3,
+    DHCPOPTIONS,
+    ML,
+    DEFAULT
 }
