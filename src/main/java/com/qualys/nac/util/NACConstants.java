@@ -33,6 +33,8 @@ public class NACConstants {
 
     public final static String NAC_FILE_METADATA_TOPIC_NAME = "nac-file-metadata-topic-producer";
 
+    public final static String NAC_TECHSUPPORT_TOPIC_NAME = "nac-techsupport-topic-producer";
+
     public static String KAFKA_RETRY_MESSAGE = "Retrying kafka message : {} on topic : {} with key : {}. Retry count : {}";
 
     public static final String GENERIC_DEVICE = "generic";
