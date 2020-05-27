@@ -37,6 +37,11 @@ public class AssetDiscovery {
     private Map<String, AssetAttribute> httpUserAgents;
     private Map<String, AssetAttribute> httpServerAgents;
 
+
+    //SSDP User/Server Agent
+    private Map<String, AssetAttribute> ssdpUserAgents;
+    private Map<String, AssetAttribute> ssdpServerAgents;
+
     //TLS fingerprints
     private Map<String, AssetAttribute> sslSignatures;
 
