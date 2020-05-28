@@ -12,23 +12,23 @@ import java.util.Map;
 /**
  * Used as an input for "nac-ua-parser-service" for parsing the given HTTP User agent strings.
  */
-    @Data
-    @Builder
-    @AllArgsConstructor
-    @NoArgsConstructor
-    public class UserAgentAttribute {
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class UserAgentAttribute {
 
-        private String leId;
-        private String leAssetId;
-        private String macAddress;
-        private String hostname;
-        private String address;
-        private Map<String, AssetAttribute> httpUserAgents;
-        private Map<String, AssetAttribute> httpServerAgents;
-        private Long timestamp;
+    private String leId;
+    private String leAssetId;
+    private String macAddress;
+    private String hostname;
+    private String address;
+    private Map<String, AssetAttribute> httpUserAgents;
+    private Map<String, AssetAttribute> httpServerAgents;
+    private Long timestamp;
 
-        @Override
-        public String toString() {
-            return JSONUtil.convertToJson(this);
-        }
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
     }
+}
