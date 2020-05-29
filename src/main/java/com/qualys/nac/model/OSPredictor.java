@@ -2,9 +2,13 @@ package com.qualys.nac.model;
 
 public enum OSPredictor {
     SNMP,
-    SSH,
+    SSH_CLIENT,
+    SSH_SERVER,
     DHCP,
-    HTTP,
+    HTTP_UA,
+    UPNP_UA,
+    HTTP_SA,
+    UPNP_SA,
     PROFINET,
     S7,
     LLDP,

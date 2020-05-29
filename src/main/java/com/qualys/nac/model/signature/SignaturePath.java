@@ -1,6 +1,6 @@
 package com.qualys.nac.model.signature;
 
-public enum SignatureType {
+public enum SignaturePath {
 
     none_none,
     ntp_none,
