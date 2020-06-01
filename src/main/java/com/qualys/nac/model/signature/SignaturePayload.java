@@ -1,5 +1,6 @@
 package com.qualys.nac.model.signature;
 
+import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
@@ -20,7 +21,8 @@ public class SignaturePayload {
     private String macAddress;
     private String hostname;
     private String address;
-    private SignatureType signatureType;
+    private OSPredictor osDeviceHandler;
+    private SignaturePath signaturePath;
     private Map<String, AssetAttribute> signatures;
     private Long timestamp;
 
