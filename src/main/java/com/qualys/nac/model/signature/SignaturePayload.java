@@ -21,6 +21,8 @@ public class SignaturePayload {
     private String macAddress;
     private String hostname;
     private String address;
+    private String protocol;
+    private Integer port;
     private OSPredictor osDeviceHandler;
     private SignaturePath signaturePath;
     private Map<String, AssetAttribute> signatures;
