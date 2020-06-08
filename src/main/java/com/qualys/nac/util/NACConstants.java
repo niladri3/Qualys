@@ -53,6 +53,7 @@ public class NACConstants {
     public static final String MODBUS = "modbus";
     public static final String DNP3 = "Dnp3";
     public static final String MQTT = "MQTT";
+    public static final String IEC104 = "IEC 104";
 
     /**
      * OT Protocol Constants ends here
