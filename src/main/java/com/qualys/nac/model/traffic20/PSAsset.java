@@ -30,6 +30,7 @@ public class PSAsset {
     private String domainName;
     private Long discovered;
     private Long lastSeen;
+    private Long ipLastSeen;
     private Integer port;
     private Set<String> gatewayIp;
     private TCP tcp;
