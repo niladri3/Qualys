@@ -28,6 +28,7 @@ public class AssetTraffic {
     private EventType eventType;
     private Asset client;
     private Asset server;
+    private Set<String> subscriptions;
     private Set<Type> appProtocols;
     private FlowType flowType;
     private String serverApplication;
