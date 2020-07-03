@@ -75,4 +75,7 @@ public class Asset {
     private Boolean isInventoried;
 
     private Integer port;
+
+    //PSC-3504
+    private String cookedUp;
 }
