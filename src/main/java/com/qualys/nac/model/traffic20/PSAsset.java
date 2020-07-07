@@ -33,6 +33,7 @@ public class PSAsset {
     private Long ipLastSeen;
     private Integer port;
     private Set<String> gatewayIp;
+    private Set<String> dnsServers;
     private TCP tcp;
     private SSL ssl;
     /**
