@@ -6,12 +6,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.Set;
 
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AssetPayload implements Serializable {
     private String customerUuid;
     private String leId;
+    private Set<String> subscriptions;
     private Asset asset;
 
 

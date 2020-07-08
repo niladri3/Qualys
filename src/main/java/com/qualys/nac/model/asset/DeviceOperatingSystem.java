@@ -77,6 +77,8 @@ public class DeviceOperatingSystem {
     private String deviceBrandName;
     private String deviceModelName;
     private String deviceType;
+    //PSC-3504
+    private String cookedUp;
 
 
     @Override
