@@ -1,5 +1,6 @@
 package com.qualys.nac.model.traffic20;
 
+import com.qualys.nac.model.DeleteReason;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.asset.Asset;
 import lombok.AllArgsConstructor;
@@ -26,6 +27,7 @@ public class AssetTraffic {
     private Long rxPkts;
     private Long timestamp;
     private EventType eventType;
+    private DeleteReason deleteReason;
     private Asset client;
     private Asset server;
     private Set<String> subscriptions;
