@@ -1,116 +1,32 @@
 package com.qualys.nac.model.traffic20;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonValue;
-
-public enum Type {
-    HTTP("http"),
-
-    SSL("ssl"),
-
-    TCP("tcp"),
-
-    SYNACK("synack"),
-
-    DNS("dns"),
-
-    SSH("ssh"),
-
-    DHCP("dhcp"),
-
-    SNMP("snmp"),
-
-    BACNET("bacnet"),
-
-    ENIP("enip"),
-
-    S7("s7"),
-
-    PROFINET("pndcp"),
-
-    PROFINET_DCE_RPC("pndcerpc"),
-
-    LLDP("lldp"),
-
-    MODBUS("modbus"),
-
-    S7PLUS("s7plus"),
-
-    NETBIOS("netbios"),
-
-    CIP("cip"),
-
-    UPnP("upnpData"),
-
-    DNP3("dnp3"),
-
-    MQTT("mqtt"),
-
-    IEC104("iec104"),
-
-    EMPTY_ENUM("");
-
-    Type(String type) {
-        this.type = type;
-    }
-
-    private String type;
-
-    @JsonValue
-    public String getType() {
-        return type;
-    }
-
-    @JsonCreator
-    public static Type forValues(String type) {
-        switch (type) {
-            case "http":
-                return HTTP;
-            case "ssl":
-                return SSL;
-            case "tcp":
-                return TCP;
-            case "synack":
-                return SYNACK;
-            case "dns":
-                return DNS;
-            case "ssh":
-                return SSH;
-            case "dhcp":
-                return DHCP;
-            case "snmp":
-                return SNMP;
-            case "bacnet":
-                return BACNET;
-            case "enip":
-                return ENIP;
-            case "s7":
-                return S7;
-            case "pndcp":
-                return PROFINET;
-            case "pndcerpc":
-                return PROFINET_DCE_RPC;
-            case "lldp":
-                return LLDP;
-            case "netbios":
-                return NETBIOS;
-            case "modbus":
-                return MODBUS;
-            case "s7plus":
-                return S7PLUS;
-            case "cip":
-                return CIP;
-            case "upnpData":
-                return UPnP;
-            case "dnp3":
-                return DNP3;
-            case "mqtt":
-                return MQTT;
-            case "iec104":
-                return IEC104;
-
-            default:
-                return null;
-        }
-    }
+public final class Type {
+    public static final String HTTP = "http";
+    public static final String SSL = "ssl";
+    public static final String TCP = "tcp";
+    public static final String SYNACK = "synack";
+    public static final String DNS = "dns";
+    public static final String SSH = "ssh";
+    public static final String DHCP = "dhcp";
+    public static final String SNMP = "snmp";
+    public static final String BACNET = "bacnet";
+    public static final String ENIP = "enip";
+    public static final String S7 = "s7";
+    public static final String PROFINET = "pndcp";
+    public static final String PROFINET_DCE_RPC = "pndcerpc";
+    public static final String LLDP = "lldp";
+    public static final String MODBUS = "modbus";
+    public static final String S7PLUS = "s7plus";
+    public static final String NETBIOS = "netbios";
+    public static final String CIP = "cip";
+    public static final String UPnP = "upnpData";
+    public static final String DNP3 = "dnp3";
+    public static final String MQTT = "mqtt";
+    public static final String IEC104 = "iec104";
+    public static final String KRB = "krb";
+    public static final String SMTP = "smtp";
+    public static final String OPCUA = "opcua";
+    public static final String SIP = "sip";
+    public static final String SMB = "smb";
+    public static final String IEC61850_MMS = "mms";
 }
