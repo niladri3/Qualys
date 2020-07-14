@@ -11,7 +11,7 @@ public enum SignaturePath {
     http_server,
     ssh_client_proto_vers,
     ssh_server_proto_vers,
-    upnp_useragent,
-    upnp_serveragent;
+    upnp_user_agent,
+    upnp_server;
 
 }
