@@ -5,7 +5,6 @@ import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.NetworkInterface;
 import com.qualys.nac.model.discovery.OperatingSystem;
-import com.qualys.nac.model.traffic20.Type;
 import lombok.*;
 
 import java.util.Map;
@@ -40,7 +39,7 @@ public class Asset {
 
     private String netbiosName;
 
-    private Set<Type> appProtocols;
+    private Set<String> appProtocols;
 
     private Set<OperatingSystem> probableOperatingSystems;
 
