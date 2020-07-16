@@ -31,7 +31,7 @@ public class AssetTraffic {
     private Asset client;
     private Asset server;
     private Set<String> subscriptions;
-    private Set<Type> appProtocols;
+    private Set<String> appProtocols;
     private FlowType flowType;
     private String serverApplication;
     private Long firstFlowTimestamp;

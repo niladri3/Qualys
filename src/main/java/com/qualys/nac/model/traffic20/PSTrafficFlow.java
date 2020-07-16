@@ -49,7 +49,7 @@ public class PSTrafficFlow {
      * Count of total flows between client and server.
      */
     private int count;
-    private Set<Type> type;
+    private Set<String> type;
     private PSAsset client;
     private PSAsset server;
     private FlowType flowType;
