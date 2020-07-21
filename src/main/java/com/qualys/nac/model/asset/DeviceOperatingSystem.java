@@ -73,10 +73,6 @@ public class DeviceOperatingSystem {
     private String deviceCode;
     private Integer slotNo;
     private Integer rackNo;
-    private String operatingSystemName;
-    private String deviceBrandName;
-    private String deviceModelName;
-    private String deviceType;
     //PSC-3504
     private String cookedUp;
 
