@@ -22,7 +22,6 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class GeneralSettings {
 
-    private Boolean appDetection;
     private Long assetInactivityTime;
     private Long assetReportingInterval;
     private Long trafficReportingInterval;
