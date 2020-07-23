@@ -3,6 +3,7 @@ package com.qualys.nac.model.traffic20;
 import com.qualys.nac.model.DeleteReason;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.asset.Asset;
+import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -40,5 +41,10 @@ public class AssetTraffic {
      * Count of total flows between client and server.
      */
     private int count;
+
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
 
 }
