@@ -116,10 +116,6 @@
                     <groupId>ch.qos.logback</groupId>
                     <artifactId>logback-classic</artifactId>
                 </exclusion>
-                <exclusion>
-                    <groupId>org.codehaus.jackson</groupId>
-                    <artifactId>*</artifactId>
-                </exclusion>
             </exclusions>
         </dependency>
         <!--  Cassandra -->
@@ -152,17 +148,9 @@
                     <groupId>com.ecwid.consul</groupId>
                     <artifactId>consul-api</artifactId>
                 </exclusion>
-                <exclusion>
-                    <groupId>com.thoughtworks.xstream</groupId>
-                    <artifactId>xstream</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>com.netflix.eureka</groupId>
-                    <artifactId>eureka-client</artifactId>
-                </exclusion>
             </exclusions>
         </dependency>
-
+        
         <!-- consul-api dependency compatible with org.springframework.cloud:spring-cloud-starter-consul-discovery:jar:2.0.1.RELEASE  -->
         <dependency>
             <groupId>com.ecwid.consul</groupId>
