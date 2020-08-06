@@ -150,7 +150,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        
+
         <!-- consul-api dependency compatible with org.springframework.cloud:spring-cloud-starter-consul-discovery:jar:2.0.1.RELEASE  -->
         <dependency>
             <groupId>com.ecwid.consul</groupId>
@@ -247,7 +247,20 @@
             <groupId>commons-validator</groupId>
             <artifactId>commons-validator</artifactId>
             <version>${commons-validator.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>commons-beanutils</groupId>
+                    <artifactId>commons-beanutils</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/commons-beanutils/commons-beanutils -->
+        <dependency>
+            <groupId>commons-beanutils</groupId>
+            <artifactId>commons-beanutils</artifactId>
+            <version>1.9.4</version>
+        </dependency>
+
     </dependencies>
 
 </project>
