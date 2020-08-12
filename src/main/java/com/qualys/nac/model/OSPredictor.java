@@ -20,5 +20,6 @@ public enum OSPredictor {
     DNP3,
     DHCPOPTIONS,
     ML,
-    DEFAULT
+    DEFAULT,
+    MMS
 }
