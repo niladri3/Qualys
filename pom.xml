@@ -20,7 +20,7 @@
         <lombok.version>1.16.18</lombok.version>
         <jackson.version>2.11.2</jackson.version>
         <libraries-kafka.version>3.0.0.0-7</libraries-kafka.version>
-        <libraries-common>1.0.0.0-3</libraries-common>
+        <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
         <libraries-dynomite.version>1.11</libraries-dynomite.version>
@@ -33,6 +33,7 @@
         <apache.commons.net.version>3.3</apache.commons.net.version>
         <com.googlecode.java-ipv6.version>0.17</com.googlecode.java-ipv6.version>
         <commons-validator.version>1.6</commons-validator.version>
+        <guava.version>29.0-jre</guava.version>
     </properties>
 
     <repositories>
@@ -134,8 +135,20 @@
                     <artifactId>metrics-core</artifactId>
                     <groupId>io.dropwizard.metrics</groupId>
                 </exclusion>
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
+
+        <!-- https://mvnrepository.com/artifact/com.google.guava/guava -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>com.qualys.platform</groupId>
             <artifactId>libraries-dynomite</artifactId>
@@ -153,6 +166,10 @@
                 <exclusion>
                     <groupId>com.ecwid.consul</groupId>
                     <artifactId>consul-api</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
                 </exclusion>
             </exclusions>
         </dependency>
