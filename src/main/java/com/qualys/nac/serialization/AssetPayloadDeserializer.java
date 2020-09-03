@@ -5,6 +5,7 @@ import com.qualys.common.logging.service.Logger;
 import com.qualys.common.logging.service.LoggingService;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.nac.model.asset.AssetPayload;
+import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.serialization.Deserializer;
 
 import java.util.Map;
@@ -22,7 +23,7 @@ public class AssetPayloadDeserializer implements Deserializer<AssetPayload> {
     @Override
     public void configure(Map<String, ?> configs, boolean isKey) {
         objectMapper = new ObjectMapper();
-        LoggingService loggingService = new LoggingService();
+        LoggingService loggingService = (LoggingService) SpringContextUtil.getBean(LoggingService.class);
         logger = loggingService.getLogger(AssetPayloadDeserializer.class);
     }
 
