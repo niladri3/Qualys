@@ -65,4 +65,12 @@ public class NACConstants {
     //Ceph Bucket
     public static final String PASSIVE_SENSOR_FEEDBACK = "passive-sensor-feedback";
     public static final String PASSIVE_SENSOR_TECHSUPPORT = "passive-sensor-techsupport";
+
+    /**
+     * IP Address subnet limits
+     */
+    public static final int LEAST_ALLOWED_IPv4_CIDR = 8;
+    public static final int LEAST_ALLOWED_IPv6_CIDR = 104;
+    public static final int MAX_ALLOWED_IPv4_CIDR = 32;
+    public static final int MAX_ALLOWED_IPv6_CIDR = 128;
 }
