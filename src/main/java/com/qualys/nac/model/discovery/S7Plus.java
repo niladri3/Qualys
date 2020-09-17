@@ -23,4 +23,21 @@ public class S7Plus {
 
     private Map<String, AssetAttribute> firmwareVersion;
 
+    private Map<String, AssetAttribute> description;
+
+    private Map<String, AssetAttribute> function;
+
+    private Map<String, AssetAttribute> hardwareVersion;
+
+    private Map<String, AssetAttribute> installationDate;
+
+    private Map<String, AssetAttribute> location;
+
+    private Map<String, AssetAttribute> serialNumber;
+
+    private Map<String, Component> components;
+
+
+
+
 }
