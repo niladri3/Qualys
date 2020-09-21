@@ -3,9 +3,7 @@ package com.qualys.nac.model.pnsconfiguration;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.qualys.nac.model.LogLevel;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.qualys.nac.util.SpringContextUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,6 +12,9 @@ import lombok.NoArgsConstructor;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * General Setting contract between PS Cloud and Passive Sensor
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -37,6 +38,7 @@ public class GeneralSettings {
     private Boolean reportAutomaticPrivateIPV6 = false;
     private Set<Integer> upnpDiscPorts;
     private List<InfoUrl> infoUrls;
+    private Set<Long> longLivedFlowPorts;
 
     @Override
     public String toString() {
