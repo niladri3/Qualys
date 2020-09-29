@@ -16,11 +16,12 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AMS {
-
-    private Map<String,AssetAttribute> vendorName;
-    private Map<String,AssetAttribute> majorVersion;
-    private Map<String,AssetAttribute> minorVersion;
-    private Map<String,AssetAttribute> deviceName;
+    private Map<String, AMSDevice> devices;
+    private Map<String, AssetAttribute> vendorName;
+    private Map<String, AssetAttribute> majorVersion;
+    private Map<String, AssetAttribute> minorVersion;
+    private Map<String, AssetAttribute> versionBuild;
+    private Map<String, AssetAttribute> deviceName;
 
 
 }
