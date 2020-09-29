@@ -77,4 +77,6 @@ public class Asset {
 
     //PSC-3504
     private String cookedUp;
+
+    private String relationship;
 }
