@@ -81,6 +81,8 @@ public class Asset {
     //PSC-3504
     private String cookedUp;
 
+    private String relationship;
+
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
     private S7 s7;
