@@ -18,9 +18,16 @@ import java.util.Map;
 public class DNP3 {
 
     private Map<String, AssetAttribute> vendorName;
-
     private Map<String, AssetAttribute> modelName;
-
     private Map<String, AssetAttribute> softwareVersion;
+    private String hostname;
+    private Map<String, AssetAttribute> deviceName;
+    private Map<String, AssetAttribute> subset;
+    private Map<String, AssetAttribute> conformance;
+    private Map<String, AssetAttribute> secureAuthVersion;
+    private Map<String, AssetAttribute> serialNumber;
+    private Map<String, AssetAttribute> deviceId;
+    private Map<String, AssetAttribute> location;
+    private Map<String, AssetAttribute> hardwareVersion;
 
 }
