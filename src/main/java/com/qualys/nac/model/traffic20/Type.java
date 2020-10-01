@@ -28,5 +28,5 @@ public final class Type {
     public static final String OPCUA = "opcua";
     public static final String SIP = "sip";
     public static final String SMB = "smb";
-    public static final String IEC61850_MMS = "mms";
+    public static final String MMS = "mms";
 }

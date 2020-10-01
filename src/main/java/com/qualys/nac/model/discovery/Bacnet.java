@@ -31,5 +31,6 @@ public class Bacnet {
     private Map<String, AssetAttribute> physicalMacLen;
     private Map<String, AssetAttribute> physicalMac;
     private Map<String, AssetAttribute> deviceType;
+    private String hostname;
 
 }

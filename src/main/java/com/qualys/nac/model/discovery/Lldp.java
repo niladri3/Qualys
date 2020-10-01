@@ -18,5 +18,8 @@ import java.util.Map;
 public class Lldp {
 
     private Map<String, AssetAttribute> systemDescription;
+    private String hostname;
+    private Map<String, AssetAttribute> capabilities;
+    private Map<String, AssetAttribute> systemName;
 
 }
