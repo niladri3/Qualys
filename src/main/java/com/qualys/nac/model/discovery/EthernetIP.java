@@ -2,7 +2,6 @@ package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.traffic20.enip.Rack;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,6 +20,12 @@ public class EthernetIP {
     private Map<String, AssetAttribute> vendorId;
 
     private Map<String, AssetAttribute> itemRevision;
+
+    private Map<String, AssetAttribute> assignedName;
+
+    private Map<String, AssetAttribute> assignedDescription;
+
+    private Map<String, AssetAttribute> geographicLocation;
 
     private Map<String, AssetAttribute> deviceType;
 
