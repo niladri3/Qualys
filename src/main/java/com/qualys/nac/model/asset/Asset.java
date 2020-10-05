@@ -93,4 +93,5 @@ public class Asset {
     private ModBus modbus;
     private S7Plus s7plus;
     private DNP3 dnp3;
+    private AMS ams;
 }
