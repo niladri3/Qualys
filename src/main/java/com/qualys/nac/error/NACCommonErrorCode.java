@@ -75,4 +75,8 @@ public class NACCommonErrorCode extends ErrorCode {
 
     public static NACCommonErrorCode ERROR_PARSING_XML = new NACCommonErrorCode("112220",
             "Error in parsing xml : {}. Exception is : {}");
+
+
+    public static NACCommonErrorCode INVALID_XML_NETWORK_RANGE_DATA = new NACCommonErrorCode("112221",
+            "XML : {} in dynamic tag rule from network tag is invalid. Error is : {}");
 }

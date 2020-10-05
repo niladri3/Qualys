@@ -46,13 +46,7 @@ public class NetworkTagUtil {
             NodeList nodeList = doc.getElementsByTagName("RANGE");
             for (int itr = 0; itr < nodeList.getLength(); itr++) {
                 Node node = nodeList.item(itr);
-                //  System.out.println("\nNode Name :" + node.getNodeName());
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
-                    Element eElement = (Element) node;
-
-                  /*  System.out.println("network :" + eElement.getAttribute("network"));
-                    System.out.println("type : " + eElement.getAttribute("type"));
-                    System.out.println("ip : " + node.getChildNodes().item(0).getNodeValue());*/
                     String ipAddress = node.getChildNodes().item(0).getNodeValue();
                     if (StringUtils.isNotEmpty(ipAddress))
                         ipDetails.add(ipAddress);
@@ -95,8 +89,12 @@ public class NetworkTagUtil {
                     Element eElement = (Element) node;
                     String ipAddress = node.getChildNodes().item(0).getNodeValue();
                     String network = eElement.getAttribute("network");
-                    if (StringUtils.isNotEmpty(ipAddress) && StringUtils.isNotEmpty(network))
-                        networkToIPMap.put(network, ipAddress);
+
+                    if (StringUtils.isNotEmpty(ipAddress) || StringUtils.isNotEmpty(network)) {
+                        throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
+                                "IP addresses and/or networks not found");
+                    }
+                    networkToIPMap.put(network, ipAddress);
                 }
             }
 
@@ -105,6 +103,8 @@ public class NetworkTagUtil {
         } catch (SAXException e) {
             throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
         } catch (IOException e) {
+            throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
+        } catch (Exception e) {
             throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
         }
         return networkToIPMap;
