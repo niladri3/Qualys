@@ -71,7 +71,6 @@ public class PSTrafficFlow {
      * Session Initiation Protocol
      */
     private SIPAppProtocol sip;
-
     /**
      * Application layer protocol data ends here.
      */
