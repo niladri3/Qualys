@@ -29,4 +29,10 @@ public class S7 {
     private Map<String, AssetAttribute> moduleType;
 
     private Map<String, HWFWVersion> orderIds;
+
+    private Map<String, AssetAttribute> sdcardInfo;
+
+    private Map<String, AssetAttribute> mode;
+
+    private Map<String, AssetAttribute> components;
 }
