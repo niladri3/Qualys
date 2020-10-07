@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 import lombok.Data;
 
+import java.util.Set;
 import java.util.List;
 
 @Data
@@ -21,4 +22,5 @@ public class NetworkInterface {
     private Boolean seenByDHCP;
     private Long timestamp;
     private List<String> gatewayIp;
+    private Set<String> dnsServers;
 }

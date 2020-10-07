@@ -7,7 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
+import java.util.Set;
 
 @Data
 @AllArgsConstructor
@@ -16,11 +16,11 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SIPAppProtocol {
-    private String cseq;
-    private String callId;
-    private String subject;
-    private String method;
-    private List<String> via;
-    private String from;
-    private String to;
+    private Set<String> cseq;
+    private Set<String> callId;
+    private Set<String> subject;
+    private Set<String> via;
+    private Set<String> from;
+    private Set<String> to;
+    private Set<String> statusCode;
 }

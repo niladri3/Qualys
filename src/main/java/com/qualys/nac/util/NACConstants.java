@@ -33,6 +33,8 @@ public class NACConstants {
 
     public final static String NAC_FILE_METADATA_TOPIC_NAME = "nac-file-metadata-topic-producer";
 
+    public final static String NAC_TECHSUPPORT_TOPIC_NAME = "nac-techsupport-topic-producer";
+
     public static String KAFKA_RETRY_MESSAGE = "Retrying kafka message : {} on topic : {} with key : {}. Retry count : {}";
 
     public static final String GENERIC_DEVICE = "generic";
@@ -51,6 +53,8 @@ public class NACConstants {
     public static final String MODBUS = "modbus";
     public static final String DNP3 = "Dnp3";
     public static final String MQTT = "MQTT";
+    public static final String IEC104 = "IEC 104";
+    public static final String MMS = "MMS";
 
     /**
      * OT Protocol Constants ends here
@@ -58,4 +62,16 @@ public class NACConstants {
 
     public static final String ADD = "add";
     public static final String REMOVE = "remove";
+
+    //Ceph Bucket
+    public static final String PASSIVE_SENSOR_FEEDBACK = "passive-sensor-feedback";
+    public static final String PASSIVE_SENSOR_TECHSUPPORT = "passive-sensor-techsupport";
+
+    /**
+     * IP Address subnet limits
+     */
+    public static final int LEAST_ALLOWED_IPv4_CIDR = 8;
+    public static final int LEAST_ALLOWED_IPv6_CIDR = 104;
+    public static final int MAX_ALLOWED_IPv4_CIDR = 32;
+    public static final int MAX_ALLOWED_IPv6_CIDR = 128;
 }

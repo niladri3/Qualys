@@ -66,4 +66,11 @@ public class NACCommonErrorCode extends ErrorCode {
             "Unable to save the {} data in the Cassandra DB  , Error message {}");
     public static NACCommonErrorCode FAILED_TO_CLOSE_GRAPHITE_TIMER_CONTEXT = new NACCommonErrorCode("112216",
             "Failed to close Graphite Timer, Error message: {}");
+    public static NACCommonErrorCode INVALID_IP_ADDRESS = new NACCommonErrorCode("112217",
+            "Ip address/range {} is invalid.");
+    public static NACCommonErrorCode INVALID_IP_RANGE = new NACCommonErrorCode("112218",
+            "Starting IP :{} cannot be greater than end ip :{} in an IP Range.");
+    public static NACCommonErrorCode INVALID_CIDR = new NACCommonErrorCode("112219",
+            "Please check CIDR number. CIDR for IPv4 cannot be less than /8 and greater than /32. CIDR for IPv6 cannot be less than /104 and greater than /128");
+
 }

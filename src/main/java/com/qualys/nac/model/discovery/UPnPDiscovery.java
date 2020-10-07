@@ -27,9 +27,9 @@ public class UPnPDiscovery {
 
     private String hostname;
 
-    private Map<String, AssetAttribute> userAgents;
+    private Map<String, AssetAttribute> ssdpUserAgents;
 
-    private Map<String, AssetAttribute> serverAgents;
+    private Map<String, AssetAttribute> ssdpServerAgents;
 
     private Long discovered;
 

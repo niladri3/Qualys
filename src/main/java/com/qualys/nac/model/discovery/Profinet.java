@@ -7,7 +7,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
 import java.util.Map;
 
 @Data
@@ -29,11 +28,17 @@ public class Profinet {
 
     private Map<String, AssetAttribute> aliasName;
 
+    //pndcerpc
+    private Map<String, AssetAttribute> slot;
+    //To be removed
     private Map<String, AssetAttribute> firmwareSystem;
-
     private Map<String, AssetAttribute> firmwareVersion;
-
+    private Map<String, AssetAttribute> hardwareVersion;
     private Map<String, AssetAttribute> serialNumber;
-
     private Map<String, AssetAttribute> orderId;
+    private Map<String, AssetAttribute> location;
+    private Map<String, AssetAttribute> function;
+    private Map<String, AssetAttribute> installationDate;
+    private Map<String, AssetAttribute> description;
+
 }

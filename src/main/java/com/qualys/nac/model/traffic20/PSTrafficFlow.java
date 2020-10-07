@@ -48,7 +48,7 @@ public class PSTrafficFlow {
      * Count of total flows between client and server.
      */
     private int count;
-    private Set<Type> type;
+    private Set<String> type;
     private PSAsset client;
     private PSAsset server;
     private FlowType flowType;
@@ -67,6 +67,9 @@ public class PSTrafficFlow {
     private DHCP dhcp;
     private Kerberos krb;
     private SMTP smtp;
+    /**
+     * Session Initiation Protocol
+     */
     private SIPAppProtocol sip;
 
     /**

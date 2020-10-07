@@ -19,8 +19,8 @@ import java.util.Map;
 public class SIP {
     private Map<String, AssetAttribute> sipURI;
     private Map<String, AssetAttribute> contact;
-    private Map<String, AssetAttribute> xntGUID;
-    private Map<String, AssetAttribute> phoneMAC;
+    private Map<String, AssetAttribute> xntGuid;
+    private Map<String, AssetAttribute> phoneMac;
     private Map<String, AssetAttribute> userAgent;
     private Map<String, AssetAttribute> displayName;
     private Map<String, AssetAttribute> server;

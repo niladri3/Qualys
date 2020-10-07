@@ -23,6 +23,12 @@ public class Slot {
 
     private Map<String, AssetAttribute> itemRevision;
 
+    private Map<String, AssetAttribute> assignedName;
+
+    private Map<String, AssetAttribute> assignedDescription;
+
+    private Map<String, AssetAttribute> geographicLocation;
+
     private Map<String, AssetAttribute> deviceType;
 
     private Map<String, AssetAttribute> productName;

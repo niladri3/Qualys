@@ -6,7 +6,6 @@ import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
-import com.qualys.nac.model.traffic20.Type;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
@@ -15,6 +14,7 @@ import java.util.Set;
 /**
  * Output of Operating System and Device prediction.
  * The json string of this is published to nac-asset-os-topic from nac-consolidation-service.
+ * And nac-ot-os-device-topic from asset-service
  */
 @Data
 @Builder
@@ -56,14 +56,14 @@ public class DeviceOperatingSystem {
     private Device device;
 
     /**
-    * Attributes to be send to OTMS
+     * Attributes to be send to OTMS
      */
 
     @Builder.Default
     private EventType eventType = EventType.UPDATE;
     private String description;
     private String firmwareVersion;
-    private Type protocol;
+    private String protocol;
     private String hardwareVersion;
     private String orderId;
     private String vendorName;
@@ -73,10 +73,10 @@ public class DeviceOperatingSystem {
     private String deviceCode;
     private Integer slotNo;
     private Integer rackNo;
-    private String operatingSystemName;
-    private String deviceBrandName;
-    private String deviceModelName;
-    private String deviceType;
+    private String serialNumber;
+    private String relationship;
+    //PSC-3504
+    private String cookedUp;
 
 
     @Override

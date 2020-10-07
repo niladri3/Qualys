@@ -1,7 +1,11 @@
 package com.qualys.nac.model.traffic20;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.DeleteReason;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.asset.Asset;
+import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,6 +19,8 @@ import java.util.Set;
 @Data
 @Builder
 @AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AssetTraffic {
 
     private String leId;
@@ -26,9 +32,11 @@ public class AssetTraffic {
     private Long rxPkts;
     private Long timestamp;
     private EventType eventType;
+    private DeleteReason deleteReason;
     private Asset client;
     private Asset server;
-    private Set<Type> appProtocols;
+    private Set<String> subscriptions;
+    private Set<String> appProtocols;
     private FlowType flowType;
     private String serverApplication;
     private Long firstFlowTimestamp;
@@ -37,5 +45,10 @@ public class AssetTraffic {
      * Count of total flows between client and server.
      */
     private int count;
+
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
 
 }

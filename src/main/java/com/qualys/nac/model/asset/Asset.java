@@ -1,11 +1,11 @@
 package com.qualys.nac.model.asset;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
-import com.qualys.nac.model.discovery.AssetAttribute;
-import com.qualys.nac.model.discovery.Device;
-import com.qualys.nac.model.discovery.NetworkInterface;
-import com.qualys.nac.model.discovery.OperatingSystem;
-import com.qualys.nac.model.traffic20.Type;
+import com.qualys.nac.model.discovery.*;
+import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
+import lombok.Data;
 import lombok.*;
 
 import java.util.Map;
@@ -20,6 +20,8 @@ import java.util.Set;
 @ToString
 @Builder
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Asset {
 
     private EventType eventType;
@@ -40,7 +42,7 @@ public class Asset {
 
     private String netbiosName;
 
-    private Set<Type> appProtocols;
+    private Set<String> appProtocols;
 
     private Set<OperatingSystem> probableOperatingSystems;
 
@@ -75,4 +77,21 @@ public class Asset {
     private Boolean isInventoried;
 
     private Integer port;
+
+    //PSC-3504
+    private String cookedUp;
+
+    private String relationship;
+
+    private EthernetIP enip;
+    private CommonIndustrialProtocol cip;
+    private S7 s7;
+    private Profinet pndcp;
+    private Profinet pndcerpc;
+    private Lldp lldp;
+    private Bacnet bacnet;
+    private ModBus modbus;
+    private S7Plus s7plus;
+    private DNP3 dnp3;
+    private MMS mms;
 }

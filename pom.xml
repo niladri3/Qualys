@@ -18,13 +18,13 @@
         <java.version>1.8</java.version>
         <maven.compiler.version>3.6.1</maven.compiler.version>
         <lombok.version>1.16.18</lombok.version>
-        <jackson.version>2.9.7</jackson.version>
+        <jackson.version>2.11.2</jackson.version>
         <libraries-kafka.version>3.0.0.0-7</libraries-kafka.version>
-        <libraries-common>1.0.0.0-3</libraries-common>
+        <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
-        <libraries-dynomite.version>1.7</libraries-dynomite.version>
-        <springboot-actuator-version>2.0.7.RELEASE</springboot-actuator-version>
+        <libraries-dynomite.version>1.11</libraries-dynomite.version>
+        <springboot-actuator-version>2.3.2.RELEASE</springboot-actuator-version>
         <io.dropwizard.version>3.2.4</io.dropwizard.version>
         <logstash.logback.encoder>4.9</logstash.logback.encoder>
         <ch.qos.logback.version>1.2.3</ch.qos.logback.version>
@@ -33,6 +33,7 @@
         <apache.commons.net.version>3.3</apache.commons.net.version>
         <com.googlecode.java-ipv6.version>0.17</com.googlecode.java-ipv6.version>
         <commons-validator.version>1.6</commons-validator.version>
+        <guava.version>29.0-jre</guava.version>
     </properties>
 
     <repositories>
@@ -102,6 +103,12 @@
             <groupId>com.qualys.common</groupId>
             <artifactId>libraries-common</artifactId>
             <version>${libraries-common}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>com.qualys.platform</groupId>
@@ -128,8 +135,20 @@
                     <artifactId>metrics-core</artifactId>
                     <groupId>io.dropwizard.metrics</groupId>
                 </exclusion>
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
+
+        <!-- https://mvnrepository.com/artifact/com.google.guava/guava -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>com.qualys.platform</groupId>
             <artifactId>libraries-dynomite</artifactId>
@@ -147,6 +166,10 @@
                 <exclusion>
                     <groupId>com.ecwid.consul</groupId>
                     <artifactId>consul-api</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.google.guava</groupId>
+                    <artifactId>guava</artifactId>
                 </exclusion>
             </exclusions>
         </dependency>
@@ -247,7 +270,20 @@
             <groupId>commons-validator</groupId>
             <artifactId>commons-validator</artifactId>
             <version>${commons-validator.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>commons-beanutils</groupId>
+                    <artifactId>commons-beanutils</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/commons-beanutils/commons-beanutils -->
+        <dependency>
+            <groupId>commons-beanutils</groupId>
+            <artifactId>commons-beanutils</artifactId>
+            <version>1.9.4</version>
+        </dependency>
+
     </dependencies>
 
 </project>
