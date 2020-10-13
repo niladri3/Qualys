@@ -24,7 +24,7 @@ public class S7ComponentOS {
     private Set<Device> probableDevices;
     private String orderId;
 
-    public static S7ComponentOS formS7PlusComponentDeviceOS(DeviceOperatingSystem deviceOperatingSystem) {
+    public static S7ComponentOS formS7ComponentDeviceOS(DeviceOperatingSystem deviceOperatingSystem) {
 
         return S7ComponentOS.builder()
                 .orderId(deviceOperatingSystem.getOrderId())
