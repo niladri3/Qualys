@@ -1,6 +1,7 @@
 package com.qualys.nac.model.traffic20;
 
 public final class Type {
+    public static final String AMS = "ams";
     public static final String HTTP = "http";
     public static final String SSL = "ssl";
     public static final String TCP = "tcp";
