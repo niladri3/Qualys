@@ -44,18 +44,24 @@ public class PSAsset {
     private SSH ssh;
     private Snmp snmp;
     private DHCP dhcp;
+    /**
+     * OT protocol attributes
+     */
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
     private S7 s7;
     private Profinet pndcp;
     private Profinet pndcerpc;
     private Lldp lldp;
-    private Kerberos krb;
-    private NetBIOS netbios;
     private Bacnet bacnet;
     private ModBus modbus;
     private S7Plus s7plus;
     private DNP3 dnp3;
+    private MMS mms;
+
+    private Kerberos krb;
+    private NetBIOS netbios;
+    private AMS ams;
     /**
      * UPnP signatures
      */

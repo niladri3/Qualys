@@ -54,6 +54,8 @@ public class NACConstants {
     public static final String DNP3 = "Dnp3";
     public static final String MQTT = "MQTT";
     public static final String IEC104 = "IEC 104";
+    public static final String MMS = "MMS";
+    public static final String AMS = "ams";
 
     /**
      * OT Protocol Constants ends here
