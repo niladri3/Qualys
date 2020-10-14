@@ -61,6 +61,7 @@ public class PSAsset {
 
     private Kerberos krb;
     private NetBIOS netbios;
+    private AMS ams;
     private SIP sip;
     /**
      * UPnP signatures
