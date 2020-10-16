@@ -158,6 +158,16 @@ public class IPAddressUtil {
     }
 
     /**
+     * converts ipv6 string representation into BigInteger format
+     *
+     * @param ipv6
+     * @return BigInteger format of ipv6
+     */
+    public static BigInteger ipToBigInt(String ipv6) {
+        return IPv6Address.fromString(ipv6).toBigInteger();
+    }
+
+    /**
      * Converts the Long representation of IPv4 Address to String.
      *
      * @param ipAddress Long representation of IPv4 Address.
@@ -547,4 +557,71 @@ public class IPAddressUtil {
         }
         return BigInteger.ZERO;
     }
+
+    /**
+     * finds key{@param key} in input array of ip ranges {@param arr}
+     * using binary search
+     *
+     * @return
+     */
+    public static boolean binarySearchIPV4(long key, long[][] arr) {
+        if (null == arr || arr.length == 0)
+            return false;
+
+        return binarySearchIPV4(key, arr, 0, arr.length - 1);
+    }
+
+    /**
+     * finds key{@param key} in input array of ip ranges {@param arr}
+     * using binary search
+     *
+     * @return
+     */
+    public static boolean binarySearchIPV6(BigInteger key, BigInteger[][] arr) {
+        return binarySearchIPV6(key, arr, 0, arr.length - 1);
+    }
+
+
+    /**
+     * finds key{@param key} in input array of ip ranges {@param arr} using binary search
+     *
+     * @param low
+     * @param high
+     * @return
+     */
+    private static boolean binarySearchIPV4(long key, long[][] arr, int low, int high) {
+        if (low < 0 || high >= arr.length || low > high)
+            return false;
+
+        int mid = (low + high) / 2;
+        if (key >= arr[mid][0] && key <= arr[mid][1])
+            return true;
+
+        if (key < arr[mid][0])
+            return binarySearchIPV4(key, arr, low, mid - 1);
+
+        return binarySearchIPV4(key, arr, mid + 1, high);
+    }
+
+    /**
+     * finds key{@param key} in input array of ip ranges {@param arr} using binary search
+     *
+     * @param low
+     * @param high
+     * @return
+     */
+    private static boolean binarySearchIPV6(BigInteger key, BigInteger[][] arr, int low, int high) {
+        if (low < 0 || high >= arr.length || low > high)
+            return false;
+
+        int mid = (low + high) / 2;
+        if (key.compareTo(arr[mid][0]) >= 0 && key.compareTo(arr[mid][1]) <= 0)
+            return true;
+
+        if (key.compareTo(arr[mid][0]) < 0)
+            return binarySearchIPV6(key, arr, low, mid - 1);
+
+        return binarySearchIPV6(key, arr, mid + 1, high);
+    }
+
 }
