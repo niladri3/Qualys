@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.asset.DeviceOperatingSystem;
 import lombok.*;
 import lombok.Data;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Set;
 
@@ -25,6 +26,13 @@ public class S7ComponentOS {
     private String orderId;
 
     public static S7ComponentOS formS7ComponentDeviceOS(DeviceOperatingSystem deviceOperatingSystem) {
+
+        if (null == deviceOperatingSystem || StringUtils.isEmpty(deviceOperatingSystem.getOrderId()) ||
+                (null == deviceOperatingSystem.getOperatingSystem() && null == deviceOperatingSystem.getDevice())) {
+
+            return null;
+
+        }
 
         return S7ComponentOS.builder()
                 .orderId(deviceOperatingSystem.getOrderId())
