@@ -32,6 +32,7 @@ public class PSAsset {
     private Long lastSeen;
     private Long ipLastSeen;
     private Integer port;
+    private String fqdn;
     private Set<String> gatewayIp;
     private Set<String> dnsServers;
     private TCP tcp;
