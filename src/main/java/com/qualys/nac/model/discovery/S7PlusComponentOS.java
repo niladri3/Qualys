@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.asset.DeviceOperatingSystem;
 import lombok.*;
 import lombok.Data;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Set;
 
@@ -24,6 +25,13 @@ public class S7PlusComponentOS {
     private String serialNumber;
 
     public static S7PlusComponentOS formS7PlusComponentDeviceOS(DeviceOperatingSystem deviceOperatingSystem) {
+
+        if (null == deviceOperatingSystem || StringUtils.isEmpty(deviceOperatingSystem.getSerialNumber()) ||
+                (null == deviceOperatingSystem.getOperatingSystem() && null == deviceOperatingSystem.getDevice())) {
+
+            return null;
+
+        }
 
         return S7PlusComponentOS.builder()
                 .serialNumber(deviceOperatingSystem.getSerialNumber())
