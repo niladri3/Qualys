@@ -19,7 +19,7 @@ import java.util.Set;
 public class S7ComponentOS {
 
     private Long osTimestamp;
-    private Set<OperatingSystem> operatingSystem;
+    private Set<OperatingSystem> probableOS;
     private OperatingSystem os;
     private Device device;
     private Set<Device> probableDevices;
@@ -38,7 +38,7 @@ public class S7ComponentOS {
                 .orderId(deviceOperatingSystem.getOrderId())
                 .device(deviceOperatingSystem.getDevice())
                 .os(deviceOperatingSystem.getOperatingSystem())
-                .operatingSystem(deviceOperatingSystem.getProbableOperatingSystems())
+                .probableOS(deviceOperatingSystem.getProbableOperatingSystems())
                 .probableDevices(deviceOperatingSystem.getProbableDevices())
                 .osTimestamp(deviceOperatingSystem.getTimestamp())
                 .build();
