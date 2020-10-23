@@ -1,8 +1,8 @@
 package com.qualys.nac.config;
 
-import com.codahale.metrics.Meter;
-import com.codahale.metrics.Timer;
+import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -35,7 +35,7 @@ public abstract class MonitoringConfiguration {
                 // if yes, check if field has @MetricName annotation
                 // if yes, create metric by that name,
                 // else use the field name as metric name
-                if (field.getType() == Meter.class) {
+                if (field.getType() == Counter.class) {
                     isAccessible = field.isAccessible();
                     field.set(this, this.registry.counter(this.getMetricName(field)));
                     field.setAccessible(isAccessible);
