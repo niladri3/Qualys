@@ -51,10 +51,10 @@ public abstract class MonitoringConfiguration {
     }
 
     private String getMetricName(Field field) {
-        return field.isAnnotationPresent(MetricName.class) ?
+        return applicationName + MonitoringConstants.NAME_SEPARATOR + (field.isAnnotationPresent(MetricName.class) ?
                 (!StringUtils.isEmpty(field.getAnnotation(MetricName.class).value()) ?
                         field.getAnnotation(MetricName.class).value() : field.getName()) :
-                field.getName();
+                field.getName());
     }
 
     /*
