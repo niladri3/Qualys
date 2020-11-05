@@ -32,6 +32,7 @@ public class PSAsset {
     private Long lastSeen;
     private Long ipLastSeen;
     private Integer port;
+    private String fqdn;
     private Set<String> gatewayIp;
     private Set<String> dnsServers;
     private TCP tcp;
@@ -61,6 +62,8 @@ public class PSAsset {
 
     private Kerberos krb;
     private NetBIOS netbios;
+    private AMS ams;
+    private SIP sip;
     /**
      * UPnP signatures
      */
