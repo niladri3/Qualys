@@ -64,7 +64,7 @@ public class PSAsset {
     private NetBIOS netbios;
     private AMS ams;
     private SIP sip;
-    private FOX fox;
+    private Fox fox;
     /**
      * UPnP signatures
      */

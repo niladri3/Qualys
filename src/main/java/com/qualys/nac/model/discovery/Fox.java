@@ -15,7 +15,7 @@ import java.util.Map;
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class FOX {
+public class Fox {
     private String hostname;
     private Map<String, AssetAttribute> brandName;
     private Map<String, AssetAttribute> foxVersion;
