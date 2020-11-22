@@ -59,6 +59,7 @@ public class PSAsset {
     private S7Plus s7plus;
     private DNP3 dnp3;
     private MMS mms;
+    private PCCC pccc;
 
     private Kerberos krb;
     private NetBIOS netbios;
