@@ -75,6 +75,7 @@ public class DeviceOperatingSystem {
     private Integer rackNo;
     private String serialNumber;
     private String relationship;
+    private String unitAddress;
     //PSC-3504
     private String cookedUp;
 
