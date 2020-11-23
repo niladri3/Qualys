@@ -22,5 +22,6 @@ public enum OSPredictor {
     DHCPOPTIONS,
     ML,
     DEFAULT,
-    MMS
+    MMS,
+    FOX
 }
