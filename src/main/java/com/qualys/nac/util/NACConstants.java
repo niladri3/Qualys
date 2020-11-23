@@ -56,7 +56,7 @@ public class NACConstants {
     public static final String IEC104 = "IEC 104";
     public static final String MMS = "MMS";
     public static final String AMS = "ams";
-    public static final String FOX = "fox";
+    public static final String FOX = "Fox";
 
     /**
      * OT Protocol Constants ends here
