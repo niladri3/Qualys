@@ -74,7 +74,8 @@ public class Asset {
 
     private Set<String> ipAddresses;
 
-    private Boolean isInventoried;
+    @Builder.Default
+    private Boolean isInventoried = false;
 
     private Integer port;
 
@@ -95,5 +96,6 @@ public class Asset {
     private DNP3 dnp3;
     private MMS mms;
     private AMS ams;
+    private Fox fox;
     private Fins fins;
 }
