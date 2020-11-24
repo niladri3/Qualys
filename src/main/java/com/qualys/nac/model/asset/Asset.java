@@ -74,7 +74,8 @@ public class Asset {
 
     private Set<String> ipAddresses;
 
-    private Boolean isInventoried;
+    @Builder.Default
+    private Boolean isInventoried = false;
 
     private Integer port;
 
