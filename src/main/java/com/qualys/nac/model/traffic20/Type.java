@@ -31,4 +31,5 @@ public final class Type {
     public static final String SMB = "smb";
     public static final String MMS = "mms";
     public static final String FOX = "fox";
+    public static final String PCCC = "pccc";
 }

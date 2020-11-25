@@ -97,4 +97,5 @@ public class Asset {
     private MMS mms;
     private AMS ams;
     private Fox fox;
+    private PCCC pccc;
 }
