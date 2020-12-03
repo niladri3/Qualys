@@ -95,4 +95,6 @@ public class Asset {
     private DNP3 dnp3;
     private MMS mms;
     private AMS ams;
+    private Fox fox;
+    private PCCC pccc;
 }
