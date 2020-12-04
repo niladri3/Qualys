@@ -25,7 +25,6 @@
         <cassandra.driver>3.7.1</cassandra.driver>
         <libraries-dynomite.version>1.11</libraries-dynomite.version>
         <springboot-actuator-version>2.3.2.RELEASE</springboot-actuator-version>
-        <io.dropwizard.version>3.2.4</io.dropwizard.version>
         <logstash.logback.encoder>4.9</logstash.logback.encoder>
         <ch.qos.logback.version>1.2.3</ch.qos.logback.version>
         <consul-api.version>1.4.2</consul-api.version>
@@ -203,33 +202,6 @@
                     <artifactId>logback-core</artifactId>
                 </exclusion>
             </exclusions>
-        </dependency>
-
-        <!--  Graphite -->
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-core</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-graphite</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-healthchecks</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-jvm</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-servlets</artifactId>
-            <version>${io.dropwizard.version}</version>
         </dependency>
 
         <!-- Apache commons-collections4 -->
