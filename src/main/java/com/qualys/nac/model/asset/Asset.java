@@ -98,4 +98,5 @@ public class Asset {
     private AMS ams;
     private Fox fox;
     private PCCC pccc;
+    private Fins fins;
 }

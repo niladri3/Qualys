@@ -60,12 +60,14 @@ public class PSAsset {
     private DNP3 dnp3;
     private MMS mms;
     private PCCC pccc;
+    private Fox fox;
+    private Fins fins;
 
     private Kerberos krb;
     private NetBIOS netbios;
     private AMS ams;
     private SIP sip;
-    private Fox fox;
+
     /**
      * UPnP signatures
      */

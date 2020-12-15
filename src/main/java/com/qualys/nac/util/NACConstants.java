@@ -58,6 +58,7 @@ public class NACConstants {
     public static final String AMS = "ams";
     public static final String FOX = "Fox";
     public static final String PCCC = "PCCC";
+    public static final String FINS = "Fins";
 
     /**
      * OT Protocol Constants ends here
