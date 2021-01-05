@@ -34,9 +34,6 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
 
     private static final String STATUS = "status";
 
-   // @Autowired
-   // ConsulHealthChecker consulHealthIndicator;
-
     @Autowired
     private LoggingService loggingService;
     private Logger logger;
@@ -59,7 +56,6 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
         } catch (Exception e) {
             builder.down(e);
             healthStatus = false;
-        //    logger.error(new ServiceException(HealthCheckErrorCode.HEALTH_CHECK_ERROR, e));
         }
 
         Health health = builder.build();
@@ -85,7 +81,6 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
         try {
             logger.setContext(name, objectMapper.writeValueAsString(healthMap));
         } catch (Exception e) {
-         //   logger.error(new ServiceException(HealthCheckErrorCode.HEALTH_JSON_ERROR, e));
         }
     }
 }
