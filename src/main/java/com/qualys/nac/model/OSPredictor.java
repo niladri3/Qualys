@@ -24,5 +24,6 @@ public enum OSPredictor {
     DEFAULT,
     MMS,
     FOX,
-    FINS
+    FINS,
+    AMS
 }
