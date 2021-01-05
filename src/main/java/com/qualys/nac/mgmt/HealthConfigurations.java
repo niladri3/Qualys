@@ -1,4 +1,4 @@
-package com.qualys.nac.mgmt;
+/*package com.qualys.nac.mgmt;
 
 import com.ecwid.consul.v1.ConsulClient;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,4 +21,4 @@ public class HealthConfigurations {
     public ConsulHealthChecker consulHealthIndicator() {
         return new ConsulHealthChecker(consulClient, applicationName);
     }
-}
+}*/

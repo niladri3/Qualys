@@ -1,4 +1,4 @@
-package com.qualys.nac.mgmt;
+/*package com.qualys.nac.mgmt;
 
 import com.ecwid.consul.v1.ConsulClient;
 import com.ecwid.consul.v1.QueryParams;
@@ -6,22 +6,22 @@ import com.ecwid.consul.v1.Response;
 import com.ecwid.consul.v1.agent.model.Self;
 
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicInteger;*/
 
-public class ConsulHealthChecker extends AbstractHealthChecker {
+//public class ConsulHealthChecker extends AbstractHealthChecker {
 
-    private AtomicInteger consul_successCounter = new AtomicInteger(0);
-    private AtomicInteger consul_failedCounter = new AtomicInteger(0);
+   // private AtomicInteger consul_successCounter = new AtomicInteger(0);
+    //private AtomicInteger consul_failedCounter = new AtomicInteger(0);
 
-    private ConsulClient consulClient;
-    private String applicationName;
+    //private ConsulClient consulClient;
+    //private String applicationName;
 
-    public ConsulHealthChecker(ConsulClient consulClient, String applicationName) {
-        this.consulClient = consulClient;
-        this.applicationName = applicationName;
-    }
+    //public ConsulHealthChecker(ConsulClient consulClient, String applicationName) {
+      //  this.consulClient = consulClient;
+       // this.applicationName = applicationName;
+    //}
 
-    public boolean doHealthCheck(Map<String, Object> healthMap) {
+   /* public boolean doHealthCheck(Map<String, Object> healthMap) {
         try {
             Response e = consulClient.getAgentSelf();
             Self.Config config = ((Self)e.getValue()).getConfig();
@@ -48,4 +48,4 @@ public class ConsulHealthChecker extends AbstractHealthChecker {
         }
         return true;
     }
-}
+}*/
