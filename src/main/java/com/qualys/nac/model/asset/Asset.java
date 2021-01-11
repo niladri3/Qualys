@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
-import lombok.Data;
 import lombok.*;
+import lombok.Data;
 
 import java.util.Map;
 import java.util.Set;
@@ -74,8 +74,7 @@ public class Asset {
 
     private Set<String> ipAddresses;
 
-    @Builder.Default
-    private Boolean isInventoried = false;
+    private Boolean isInventoried;
 
     private Integer port;
 
