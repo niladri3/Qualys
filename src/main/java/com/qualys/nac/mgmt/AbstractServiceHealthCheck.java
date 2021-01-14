@@ -56,6 +56,7 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
         } catch (Exception e) {
             builder.down(e);
             healthStatus = false;
+            logger.error(new ServiceException(HealthCheckErrorCode.HEALTH_CHECK_ERROR, e));
         }
 
         Health health = builder.build();
@@ -81,6 +82,7 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
         try {
             logger.setContext(name, objectMapper.writeValueAsString(healthMap));
         } catch (Exception e) {
+            logger.error(new ServiceException(HealthCheckErrorCode.HEALTH_JSON_ERROR, e));
         }
     }
 }
