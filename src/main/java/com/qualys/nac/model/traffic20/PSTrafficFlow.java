@@ -4,10 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.traffic.SSL;
-import com.qualys.nac.model.traffic20.protocol.DHCP;
 import com.qualys.nac.model.traffic20.protocol.HTTP;
 import com.qualys.nac.model.traffic20.protocol.Kerberos;
-import com.qualys.nac.model.traffic20.protocol.SMTP;
+import com.qualys.nac.model.traffic20.protocol.*;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -58,16 +57,23 @@ public class PSTrafficFlow {
      */
     private String serverApplication;
 
+    /**
+     * Application layer protocol data starts here.
+     */
     private SSL ssl;
-
     private HTTP http;
-
     // Key in following dns map is DNS Query
     private Map<String, DNS> dns;
-
     private DHCP dhcp;
     private Kerberos krb;
     private SMTP smtp;
+    /**
+     * Session Initiation Protocol
+     */
+    private SIPAppProtocol sip;
+    /**
+     * Application layer protocol data ends here.
+     */
 
     @Override
     public String toString() {

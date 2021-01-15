@@ -7,6 +7,7 @@ public enum OSPredictor {
     DHCP,
     HTTP_UA,
     UPNP_UA,
+    SIP_UA,
     HTTP_SA,
     UPNP_SA,
     PROFINET,
@@ -21,5 +22,7 @@ public enum OSPredictor {
     DHCPOPTIONS,
     ML,
     DEFAULT,
-    MMS
+    MMS,
+    FOX,
+    FINS
 }
