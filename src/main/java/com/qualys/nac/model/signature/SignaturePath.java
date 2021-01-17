@@ -13,6 +13,6 @@ public enum SignaturePath {
     ssh_server_proto_vers,
     upnp_user_agent,
     upnp_server,
-    sip_register_user_agent;
-
+    sip_register_user_agent,
+    sip_server;
 }
