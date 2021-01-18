@@ -16,6 +16,6 @@ public enum SignaturePath {
     sip_register_user_agent,
     dhcp_vendor_class_identifier,
     dhcp_dhcp_option55,
-    dhcp_dhcp_req_options
+    dhcp_dhcp_request_options
 
 }
