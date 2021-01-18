@@ -8,6 +8,7 @@ public enum OSPredictor {
     HTTP_UA,
     UPNP_UA,
     SIP_UA,
+    SIP_SA,
     HTTP_SA,
     UPNP_SA,
     PROFINET,
