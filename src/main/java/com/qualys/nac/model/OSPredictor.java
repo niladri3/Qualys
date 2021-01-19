@@ -8,6 +8,7 @@ public enum OSPredictor {
     HTTP_UA,
     UPNP_UA,
     SIP_UA,
+    SIP_SA,
     HTTP_SA,
     UPNP_SA,
     PROFINET,
@@ -24,5 +25,7 @@ public enum OSPredictor {
     MMS,
     VENDOR_CLASS_IDENTIFIER,
     DHCP_OPTION55,
-    DHCP_REQUEST_OPTIONS
+    DHCP_REQUEST_OPTIONS,
+    FOX,
+    FINS;
 }
