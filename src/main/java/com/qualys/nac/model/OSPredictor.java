@@ -20,10 +20,12 @@ public enum OSPredictor {
     S7PLUS,
     CIP,
     DNP3,
-    DHCPOPTIONS,
     ML,
     DEFAULT,
     MMS,
+    VENDOR_CLASS_IDENTIFIER,
+    DHCP_OPTION55,
+    DHCP_REQUEST_OPTIONS,
     FOX,
-    FINS
+    FINS;
 }
