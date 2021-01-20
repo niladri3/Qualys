@@ -3,8 +3,8 @@ package com.qualys.nac.model.discovery;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.asset.DeviceOperatingSystem;
-import lombok.*;
 import lombok.Data;
+import lombok.*;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Set;
@@ -23,6 +23,8 @@ public class S7PlusComponentOS {
     private Device device;
     private Set<Device> probableDevices;
     private String serialNumber;
+    private Set<String> osProtocols;
+    private Set<String> deviceProtocols;
 
     public static S7PlusComponentOS formS7PlusComponentDeviceOS(DeviceOperatingSystem deviceOperatingSystem) {
 
@@ -40,6 +42,8 @@ public class S7PlusComponentOS {
                 .probableOS(deviceOperatingSystem.getProbableOperatingSystems())
                 .probableDevices(deviceOperatingSystem.getProbableDevices())
                 .osTimestamp(deviceOperatingSystem.getTimestamp())
+                .osProtocols(deviceOperatingSystem.getOsProtocols())
+                .deviceProtocols(deviceOperatingSystem.getDeviceProtocols())
                 .build();
     }
 }

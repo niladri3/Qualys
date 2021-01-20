@@ -27,5 +27,6 @@ public enum OSPredictor {
     DHCP_OPTION55,
     DHCP_REQUEST_OPTIONS,
     FOX,
-    FINS;
+    FINS,
+    AMS;
 }
