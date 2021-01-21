@@ -38,8 +38,8 @@ public class PrometheusMetricsCollectorService {
         logger = loggingService.getLogger(this.getClass());
     }
 
-    @Scheduled(initialDelayString = "${scheduler.prometheusMetricObserver.initialDelay}",
-            fixedRateString = "${scheduler.prometheusMetricObserver.fixedDelay}")
+    @Scheduled(initialDelayString = "${scheduler.prometheusMetricObserver.initialDelay:60000}",
+            fixedRateString = "${scheduler.prometheusMetricObserver.fixedDelay:60000}")
     protected void reportMetrics() {
 
         Iterator<GenericMetrics> metrics = (Iterator<GenericMetrics>) prometheusMetricObserver.getMetrics();
