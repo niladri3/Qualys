@@ -45,6 +45,7 @@ public class PSAsset {
     private SSH ssh;
     private Snmp snmp;
     private DHCP dhcp;
+    private SMTP smtp;
     /**
      * OT protocol attributes
      */
