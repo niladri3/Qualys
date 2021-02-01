@@ -46,8 +46,9 @@ public class NACConstants {
     public static final String OT_PROTOCOL_NAME_SEPARATOR = ",";
     public static final String SPACE_SEPARATOR = " ";
     public static final String PROTOCOL_COLON_SEPARATOR = ": ";
-    public static final String SIEMENS = "Siemens";
     public static final String BACNET = "BACnet";
+    public static final String S7 = "S7";
+    public static final String S7PLUS = "S7 Comm Plus";
     public static final String ETHERNET_IP = "Ethernet IP";
     public static final String PROFINET = "Profinet";
     public static final String MODBUS = "modbus";
