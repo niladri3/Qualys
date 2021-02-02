@@ -42,7 +42,7 @@ public class NACConstants {
     /**
      * OT Protocol Constants starts here
      */
-    public static final String PROTOCOL = "OT Protocol";
+    public static final String OT_PROTOCOL = "OT Protocol";
     public static final String OT_PROTOCOL_NAME_SEPARATOR = ",";
     public static final String SPACE_SEPARATOR = " ";
     public static final String PROTOCOL_COLON_SEPARATOR = ": ";
