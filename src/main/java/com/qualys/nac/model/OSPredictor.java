@@ -28,5 +28,8 @@ public enum OSPredictor {
     DHCP_REQUEST_OPTIONS,
     FOX,
     FINS,
-    AMS;
+    AMS,
+    SMTP_XMAILER,
+    SMTP_WELCOME220;
+
 }
