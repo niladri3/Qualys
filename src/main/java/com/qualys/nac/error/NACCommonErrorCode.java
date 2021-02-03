@@ -74,4 +74,10 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode INVALID_CIDR = new NACCommonErrorCode("112219",
             "Please check CIDR number. CIDR for IPv4 cannot be less than /8 and greater than /32. CIDR for IPv6 cannot be less than /104 and greater than /128");
 
+    public static NACCommonErrorCode ERROR_PARSING_XML = new NACCommonErrorCode("112220",
+            "Error in parsing xml : {}. Exception is : {}");
+
+
+    public static NACCommonErrorCode INVALID_XML_NETWORK_RANGE_DATA = new NACCommonErrorCode("112221",
+            "XML : {} in dynamic tag rule from network tag is invalid. Error is : {}");
 }
