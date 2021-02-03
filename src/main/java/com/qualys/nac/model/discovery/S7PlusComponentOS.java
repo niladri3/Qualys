@@ -3,8 +3,9 @@ package com.qualys.nac.model.discovery;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.asset.DeviceOperatingSystem;
-import lombok.*;
 import lombok.Data;
+import lombok.*;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Set;
 
@@ -17,21 +18,32 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class S7PlusComponentOS {
     private Long osTimestamp;
-    private Set<OperatingSystem> operatingSystem;
+    private Set<OperatingSystem> probableOS;
     private OperatingSystem os;
     private Device device;
     private Set<Device> probableDevices;
     private String serialNumber;
+    private Set<String> osProtocols;
+    private Set<String> deviceProtocols;
 
     public static S7PlusComponentOS formS7PlusComponentDeviceOS(DeviceOperatingSystem deviceOperatingSystem) {
+
+        if (null == deviceOperatingSystem || StringUtils.isEmpty(deviceOperatingSystem.getSerialNumber()) ||
+                (null == deviceOperatingSystem.getOperatingSystem() && null == deviceOperatingSystem.getDevice())) {
+
+            return null;
+
+        }
 
         return S7PlusComponentOS.builder()
                 .serialNumber(deviceOperatingSystem.getSerialNumber())
                 .device(deviceOperatingSystem.getDevice())
                 .os(deviceOperatingSystem.getOperatingSystem())
-                .operatingSystem(deviceOperatingSystem.getProbableOperatingSystems())
+                .probableOS(deviceOperatingSystem.getProbableOperatingSystems())
                 .probableDevices(deviceOperatingSystem.getProbableDevices())
                 .osTimestamp(deviceOperatingSystem.getTimestamp())
+                .osProtocols(deviceOperatingSystem.getOsProtocols())
+                .deviceProtocols(deviceOperatingSystem.getDeviceProtocols())
                 .build();
     }
 }

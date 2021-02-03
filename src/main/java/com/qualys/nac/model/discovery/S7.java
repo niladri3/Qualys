@@ -2,6 +2,7 @@ package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.traffic20.S7Component;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -34,5 +35,5 @@ public class S7 {
 
     private Map<String, AssetAttribute> mode;
 
-    private Map<String, AssetAttribute> components;
+    private Map<String, S7Component> components;
 }

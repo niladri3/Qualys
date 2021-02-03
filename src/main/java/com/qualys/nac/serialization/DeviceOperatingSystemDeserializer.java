@@ -34,7 +34,6 @@ public class DeviceOperatingSystemDeserializer implements Deserializer<DeviceOpe
 
     @Override
     public void close() {
-        // TODO Auto-generated method stub
     }
 
 }

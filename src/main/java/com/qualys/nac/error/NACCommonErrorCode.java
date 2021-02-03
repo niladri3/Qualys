@@ -19,6 +19,7 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112104", "Invalid input - Payload cannot be null or empty.");
     public static NACCommonErrorCode NO_IP_RELEASE_MESSAGES_PROVIDED = new NACCommonErrorCode("112105", "No list of IPs to release is provided from scanner {}");
     public static NACCommonErrorCode IP_RELEASE_TIMESTAMP_NOT_PROVIDED = new NACCommonErrorCode("112106", "No timestamp provided in IP Release message from scanner {}");
+    public static NACCommonErrorCode UNABLE_TO_COMMIT_DATA_TO_KAFKA = new NACCommonErrorCode("112107", "Unable to commit the {} data on topic: {} consumerRecordList: {}, size: {} ,thread : {}, ErrorMessage: ");
 
     public static String INTERNAL_SERVER_ERROR = "Internal Server Error.";
     /*************************************************************************
