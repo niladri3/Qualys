@@ -60,7 +60,7 @@ public class PrometheusMetricsCollectorService {
             } else if (map.getName() instanceof Counter) {
                 meterRegistry.counter(map.getPrefix()).increment((double) map.getValue());
             }
-            logger.info(map.getPrefix() + ":" + map.getValue());
+            logger.debug(map.getPrefix() + ":" + map.getValue());
         }
     }
 
