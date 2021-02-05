@@ -90,7 +90,7 @@ public class NetworkTagUtil {
                     String ipAddress = node.getChildNodes().item(0).getNodeValue();
                     String network = eElement.getAttribute("network");
 
-                    if (StringUtils.isNotEmpty(ipAddress) || StringUtils.isNotEmpty(network)) {
+                    if (StringUtils.isEmpty(ipAddress) || StringUtils.isEmpty(network)) {
                         throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
                                 "IP addresses and/or networks not found");
                     }
@@ -98,12 +98,8 @@ public class NetworkTagUtil {
                 }
             }
 
-        } catch (ParserConfigurationException e) {
-            throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
-        } catch (SAXException e) {
-            throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
-        } catch (IOException e) {
-            throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
+        } catch (ServiceException e) {
+            throw e;
         } catch (Exception e) {
             throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
         }
