@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
-import lombok.Data;
 import lombok.*;
+import lombok.Data;
 
 import java.util.Map;
 import java.util.Set;
@@ -95,4 +95,7 @@ public class Asset {
     private DNP3 dnp3;
     private MMS mms;
     private AMS ams;
+    private Fox fox;
+    private PCCC pccc;
+    private Fins fins;
 }

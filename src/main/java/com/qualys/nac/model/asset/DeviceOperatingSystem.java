@@ -34,6 +34,15 @@ public class DeviceOperatingSystem {
     private String hostname;
     private String address;
     private OSPredictor predictor;
+    /**
+     * Protocol used to predict Operating System {@link OperatingSystem#getName()}
+     */
+    private Set<String> osProtocols;
+
+    /**
+     * Protocols used to predict Device ({@link Device#getBrandName()}, {@link Device#getModelName()} and {@link Device#getType()}
+     */
+    private Set<String> deviceProtocols;
 
     /**
      * Operating System name and its corresponding attributes
@@ -75,6 +84,7 @@ public class DeviceOperatingSystem {
     private Integer rackNo;
     private String serialNumber;
     private String relationship;
+    private String unitAddress;
     //PSC-3504
     private String cookedUp;
 

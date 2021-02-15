@@ -1,7 +1,7 @@
 package com.qualys.nac.config;
 
 public class MonitoringConstants {
-    public static final String NAME_SEPARATOR = ".";
+    public static final String NAME_SEPARATOR = "_";
 
 
     // Cassandra

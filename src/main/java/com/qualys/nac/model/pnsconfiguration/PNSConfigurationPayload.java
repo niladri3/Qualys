@@ -13,6 +13,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Date;
 import java.util.Map;
 import java.util.UUID;
 
@@ -48,7 +49,6 @@ public class PNSConfigurationPayload {
     private Map<String, Map<String, InterfaceDetails>> cpuSockets;
 
 
-
     @Override
     public String toString() {
         try {
@@ -56,6 +56,20 @@ public class PNSConfigurationPayload {
         } catch (JsonProcessingException jpe) {
             return null;
         }
+    }
+
+    public static PNSConfigurationPayload formPNSConfigurationPayload(Boolean trafficReporting, Boolean isOTEnabled) {
+
+        if (null == trafficReporting && null == isOTEnabled)
+            return null;
+
+        return PNSConfigurationPayload.builder()
+                .id(UUID.randomUUID())
+                .action(Action.CONFIGURATION)
+                .type(com.qualys.nac.model.Type.ACTION)
+                .event(ConfigType.UPDATE)
+                .general(GeneralSettings.builder().trafficReporting(trafficReporting).isOTEnabled(isOTEnabled).build())
+                .timestamp(new Date().getTime()).build();
     }
 
 }

@@ -42,12 +42,13 @@ public class NACConstants {
     /**
      * OT Protocol Constants starts here
      */
-    public static final String PROTOCOL = "Protocol";
+    public static final String OT_PROTOCOL = "OT Protocol";
     public static final String OT_PROTOCOL_NAME_SEPARATOR = ",";
     public static final String SPACE_SEPARATOR = " ";
     public static final String PROTOCOL_COLON_SEPARATOR = ": ";
-    public static final String SIEMENS = "Siemens";
     public static final String BACNET = "BACnet";
+    public static final String S7 = "S7";
+    public static final String S7PLUS = "S7 Comm Plus";
     public static final String ETHERNET_IP = "Ethernet IP";
     public static final String PROFINET = "Profinet";
     public static final String MODBUS = "modbus";
@@ -56,6 +57,9 @@ public class NACConstants {
     public static final String IEC104 = "IEC 104";
     public static final String MMS = "MMS";
     public static final String AMS = "ams";
+    public static final String FOX = "Fox";
+    public static final String PCCC = "PCCC";
+    public static final String FINS = "Fins";
 
     /**
      * OT Protocol Constants ends here

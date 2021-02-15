@@ -35,9 +35,6 @@ public abstract class AbstractServiceHealthCheck implements HealthIndicator {
     private static final String STATUS = "status";
 
     @Autowired
-    ConsulHealthChecker consulHealthIndicator;
-
-    @Autowired
     private LoggingService loggingService;
     private Logger logger;
     private ObjectMapper objectMapper;
