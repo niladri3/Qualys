@@ -14,7 +14,7 @@ public interface Cache {
 
     String get(String k) throws RedisException;
 
-    List<String> mget (String... k) throws RedisException;
+    List<String> mget(String... k) throws RedisException;
 
     String hmset(String k, Map<String, String> v) throws RedisException;
 
@@ -26,7 +26,7 @@ public interface Cache {
 
     String hget(String k, String f) throws RedisException;
 
-    List<String> hmget(String k, String ... fields) throws RedisException;
+    List<String> hmget(String k, String... fields) throws RedisException;
 
     Long hincrBy(String k, String field, long value) throws RedisException;
 
@@ -70,5 +70,9 @@ public interface Cache {
 
     Long lrem(String k, long count, String value) throws RedisException;
 
-    Long llen(String k ) throws RedisException;
+    Long llen(String k) throws RedisException;
+
+    Long zadd(String k, Map<String, Double> scoreMembers) throws RedisException;
+
+    Set<String> zrange(String k, long start, long end) throws RedisException;
 }
