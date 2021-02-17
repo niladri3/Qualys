@@ -20,4 +20,5 @@ public class Device {
     private Capacity disk;
     private ScannerState state;
     private Integer maxThroughput;
+    private String serialNumber;
 }
