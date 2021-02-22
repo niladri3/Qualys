@@ -18,4 +18,5 @@ public class EtherCATComponent {
     private String productCode;
     private String revisionNo;
     private String serialNo;
+    private String relationship;
 }

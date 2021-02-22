@@ -16,15 +16,18 @@ import java.util.Set;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class EtherCATComponentDevice {
+public class EtherCATComponentOS {
 
-    private Long deviceTimestamp;
+    private Long osTimestamp;
+    private Set<OperatingSystem> probableOS;
+    private OperatingSystem os;
     private Device device;
     private Set<Device> probableDevices;
     private String slaveAddress;
+    private Set<String> osProtocols;
     private Set<String> deviceProtocols;
 
-    public static EtherCATComponentDevice formEtherCATComponentDevice(DeviceOperatingSystem deviceOperatingSystem) {
+    public static EtherCATComponentOS formEtherCATComponentDeviceOS(DeviceOperatingSystem deviceOperatingSystem) {
 
         if (null == deviceOperatingSystem || StringUtils.isEmpty(deviceOperatingSystem.getSlaveAddress()) ||
                 null == deviceOperatingSystem.getDevice()) {
@@ -33,11 +36,14 @@ public class EtherCATComponentDevice {
 
         }
 
-        return EtherCATComponentDevice.builder()
+        return EtherCATComponentOS.builder()
                 .slaveAddress(deviceOperatingSystem.getSlaveAddress())
                 .device(deviceOperatingSystem.getDevice())
+                .os(deviceOperatingSystem.getOperatingSystem())
+                .probableOS(deviceOperatingSystem.getProbableOperatingSystems())
                 .probableDevices(deviceOperatingSystem.getProbableDevices())
-                .deviceTimestamp(deviceOperatingSystem.getTimestamp())
+                .osTimestamp(deviceOperatingSystem.getTimestamp())
+                .osProtocols(deviceOperatingSystem.getOsProtocols())
                 .deviceProtocols(deviceOperatingSystem.getDeviceProtocols())
                 .build();
     }
