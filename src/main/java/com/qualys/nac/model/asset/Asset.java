@@ -98,4 +98,5 @@ public class Asset {
     private Fox fox;
     private PCCC pccc;
     private Fins fins;
+    private EtherCAT ethercat;
 }

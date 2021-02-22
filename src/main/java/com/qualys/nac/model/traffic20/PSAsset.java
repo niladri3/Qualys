@@ -64,6 +64,7 @@ public class PSAsset {
     private Fox fox;
     private Fins fins;
     private SMB smb;
+    private EtherCAT ethercat;
 
     private Kerberos krb;
     private NetBIOS netbios;
