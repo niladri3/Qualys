@@ -76,10 +76,10 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode CEPH_READ_EXCEPTION = new NACCommonErrorCode("112220", "Unable to read from CEPH , message :{}, error :{}");
     public static NACCommonErrorCode CEPH_WRITE_EXCEPTION = new NACCommonErrorCode("112221", "Unable to write to CEPH , message :{}, error : {}");
 
-    public static NACCommonErrorCode ERROR_PARSING_XML = new NACCommonErrorCode("112220",
+    public static NACCommonErrorCode ERROR_PARSING_XML = new NACCommonErrorCode("112222",
             "Error in parsing xml : {}. Exception is : {}");
 
 
-    public static NACCommonErrorCode INVALID_XML_NETWORK_RANGE_DATA = new NACCommonErrorCode("112221",
+    public static NACCommonErrorCode INVALID_XML_NETWORK_RANGE_DATA = new NACCommonErrorCode("112223",
             "XML : {} in dynamic tag rule from network tag is invalid. Error is : {}");
 }
