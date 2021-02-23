@@ -33,7 +33,7 @@ public class NetworkTagUtil {
      * retrieves IP addresses from rule and puts it in a list
      *
      * @param dynamicTagRule
-     * @return
+     * @return IPs which are comma separated string, retrieved from  xml of dynamicTagRule
      */
     public static String getIpDetailsFromNetworkTagRule(String dynamicTagRule) {
         if (StringUtils.isEmpty(dynamicTagRule))
@@ -68,10 +68,10 @@ public class NetworkTagUtil {
 
     /**
      * accepts dynamicTagRule which in string in XML format
-     * retrieves IP addresses from rule and puts it in a list
+     * and forms a map of ipAddresses against networkUuid as key
      *
      * @param dynamicTagRule
-     * @return
+     * @return map formed
      */
     public static Map<String, String> extractIpDetailsAndNetworkFromTag(String dynamicTagRule) {
         if (StringUtils.isEmpty(dynamicTagRule))
@@ -86,19 +86,22 @@ public class NetworkTagUtil {
             doc.getDocumentElement().normalize();
 
             NodeList nodeList = doc.getElementsByTagName("RANGE");
+            if (null == nodeList)
+                return null;
 
             for (int itr = 0; itr < nodeList.getLength(); itr++) {
                 Node node = nodeList.item(itr);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element eElement = (Element) node;
-                    String ipAddress = node.getChildNodes().item(0).getNodeValue();
-                    String network = eElement.getAttribute("network");
-
-                    if (StringUtils.isEmpty(ipAddress) || StringUtils.isEmpty(network)) {
-                        throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
-                                "IP addresses and/or networks not found");
+                    if (null != node.getChildNodes() && node.getChildNodes().getLength() > 0) {
+                        String ipAddress = node.getChildNodes().item(0).getNodeValue();
+                        String network = eElement.getAttribute("network");
+                        if (StringUtils.isEmpty(ipAddress) || StringUtils.isEmpty(network)) {
+                            throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
+                                    "IP addresses and/or networks not found");
+                        }
+                        networkToIPMap.put(network, ipAddress);
                     }
-                    networkToIPMap.put(network, ipAddress);
                 }
             }
 
@@ -110,6 +113,14 @@ public class NetworkTagUtil {
         return networkToIPMap;
     }
 
+    /**
+     * accepts dynamicTagRule which in string in XML format
+     * and puts networkUuids in set networkUuids and ipAddresses in ipsOfNetwork
+     *
+     * @param dynamicTagRule
+     * @param networkUuids
+     * @param ipsOfNetwork
+     */
     public static void extractIpDetailsAndNetworkFromTag(String dynamicTagRule, Set<String> networkUuids, StringJoiner ipsOfNetwork) {
         if (StringUtils.isEmpty(dynamicTagRule) || null == networkUuids || null == ipsOfNetwork)
             return;
