@@ -83,7 +83,7 @@ public class NetworkTagUtil {
             return;
 
         //parse XML and retrieve IP address details from dynamicTagRule
-        Map<String, String> networkToIPMap = NetworkTagUtil.extractIpDetailsAndNetworkFromTag(dynamicTagRule);
+        Map<String, String> networkToIPMap = extractIpDetailsAndNetworkFromTag(dynamicTagRule);
         if (!CollectionUtils.isEmpty(networkToIPMap)) {
             for (Map.Entry<String, String> entry : networkToIPMap.entrySet()) {
                 networkUuids.add(entry.getKey());
