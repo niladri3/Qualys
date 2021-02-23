@@ -6,6 +6,7 @@ import com.qualys.nac.comparator.IPV4RangeComparator;
 import com.qualys.nac.comparator.IPV6RangeComparator;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.nac.exception.NACIllegalArgumentException;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
@@ -565,7 +566,7 @@ public class IPAddressUtil {
      * @return
      */
     public static boolean binarySearchIPV4(long key, long[][] arr) {
-        if (null == arr || arr.length == 0)
+        if (ArrayUtils.isEmpty(arr))
             return false;
 
         return binarySearchIPV4(key, arr, 0, arr.length - 1);
