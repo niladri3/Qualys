@@ -98,4 +98,6 @@ public class Asset {
     private Fox fox;
     private PCCC pccc;
     private Fins fins;
+
+    private Set<String> networkUuids;
 }
