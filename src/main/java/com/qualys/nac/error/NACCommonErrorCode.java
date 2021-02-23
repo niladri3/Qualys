@@ -73,6 +73,8 @@ public class NACCommonErrorCode extends ErrorCode {
             "Starting IP :{} cannot be greater than end ip :{} in an IP Range.");
     public static NACCommonErrorCode INVALID_CIDR = new NACCommonErrorCode("112219",
             "Please check CIDR number. CIDR for IPv4 cannot be less than /8 and greater than /32. CIDR for IPv6 cannot be less than /104 and greater than /128");
+    public static NACCommonErrorCode CEPH_READ_EXCEPTION = new NACCommonErrorCode("112220", "Unable to read from CEPH , message :{}, error :{}");
+    public static NACCommonErrorCode CEPH_WRITE_EXCEPTION = new NACCommonErrorCode("112221", "Unable to write to CEPH , message :{}, error : {}");
 
     public static NACCommonErrorCode ERROR_PARSING_XML = new NACCommonErrorCode("112220",
             "Error in parsing xml : {}. Exception is : {}");
