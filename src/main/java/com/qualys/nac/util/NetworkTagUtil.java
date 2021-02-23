@@ -4,6 +4,7 @@ import com.qualys.common.exception.ServiceException;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.nac.exception.NACIllegalArgumentException;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -18,12 +19,15 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.StringJoiner;
 
 /**
  * @author prokade
  */
 public class NetworkTagUtil {
+
+
     /**
      * accepts dynamicTagRule which in string in XML format
      * retrieves IP addresses from rule and puts it in a list
@@ -42,7 +46,6 @@ public class NetworkTagUtil {
             DocumentBuilder db = dbf.newDocumentBuilder();
             Document doc = db.parse(new InputSource(new StringReader(dynamicTagRule)));
             doc.getDocumentElement().normalize();
-            //  System.out.println("Root element: " + doc.getDocumentElement().getNodeName());
             NodeList nodeList = doc.getElementsByTagName("RANGE");
             for (int itr = 0; itr < nodeList.getLength(); itr++) {
                 Node node = nodeList.item(itr);
@@ -81,6 +84,7 @@ public class NetworkTagUtil {
             DocumentBuilder db = dbf.newDocumentBuilder();
             Document doc = db.parse(new InputSource(new StringReader(dynamicTagRule)));
             doc.getDocumentElement().normalize();
+
             NodeList nodeList = doc.getElementsByTagName("RANGE");
 
             for (int itr = 0; itr < nodeList.getLength(); itr++) {
@@ -106,4 +110,18 @@ public class NetworkTagUtil {
         return networkToIPMap;
     }
 
+    public static void extractIpDetailsAndNetworkFromTag(String dynamicTagRule, Set<String> networkUuids, StringJoiner ipsOfNetwork) {
+        if (StringUtils.isEmpty(dynamicTagRule) || null == networkUuids || null == ipsOfNetwork)
+            return;
+
+        //parse XML and retrieve IP address details from dynamicTagRule
+        Map<String, String> networkToIPMap = NetworkTagUtil.extractIpDetailsAndNetworkFromTag(dynamicTagRule);
+        if (!CollectionUtils.isEmpty(networkToIPMap)) {
+            for (Map.Entry<String, String> entry : networkToIPMap.entrySet()) {
+                networkUuids.add(entry.getKey());
+                ipsOfNetwork.add(entry.getValue());
+            }
+        }
+
+    }
 }
