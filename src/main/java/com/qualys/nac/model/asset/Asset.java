@@ -99,4 +99,6 @@ public class Asset {
     private PCCC pccc;
     private Fins fins;
     private EtherCAT ethercat;
+
+    private Set<String> networkUuids;
 }
