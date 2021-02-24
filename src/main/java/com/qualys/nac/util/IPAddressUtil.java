@@ -165,6 +165,8 @@ public class IPAddressUtil {
      * @return BigInteger format of ipv6
      */
     public static BigInteger ipToBigInt(String ipv6) {
+        if (StringUtils.isEmpty(ipv6))
+            throw new IllegalArgumentException("IPV6 Address can't be null or empty.");
         return IPv6Address.fromString(ipv6).toBigInteger();
     }
 
