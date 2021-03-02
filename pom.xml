@@ -19,7 +19,7 @@
         <maven.compiler.version>3.6.1</maven.compiler.version>
         <lombok.version>1.16.18</lombok.version>
         <jackson.version>2.11.2</jackson.version>
-        <libraries-kafka.version>3.1.0.0-4</libraries-kafka.version>
+        <libraries-kafka.version>4.0.0-2</libraries-kafka.version>
         <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>

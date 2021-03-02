@@ -8,8 +8,9 @@ import com.qualys.common.exception.RedisException;
 import lombok.extern.slf4j.Slf4j;
 import redis.clients.jedis.Response;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 @Slf4j
 public class RedisCache implements Cache {
@@ -34,19 +35,19 @@ public class RedisCache implements Cache {
         }
     }
 
-    public List<String> mget (String... keys) throws RedisException {
-        if (null == keys || keys.length < 0){
+    public List<String> mget(String... keys) throws RedisException {
+        if (null == keys || keys.length < 0) {
             return null;
         }
         try {
 
             String[] prefixedKeys = new String[keys.length];
-            for(int i = 0 ; i < keys.length ; i++) {
+            for (int i = 0; i < keys.length; i++) {
                 prefixedKeys[i] = (KEY_PREFIX + keys[i]).trim();
             }
 
-           return client.mget(prefixedKeys);
-        }catch (Exception e){
+            return client.mget(prefixedKeys);
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -118,7 +119,7 @@ public class RedisCache implements Cache {
 
         try {
             client.hdel((KEY_PREFIX + partitionKey).trim(), fieldKeys);
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e){
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -163,7 +164,6 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || members.length <= 0)
             return null;
         try {
-
             return client.sadd((KEY_PREFIX + k).trim(), members);
 
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
@@ -286,7 +286,7 @@ public class RedisCache implements Cache {
             return 0L;
         try {
             String[] prefixedKeys = new String[keys.length];
-            for(int i = 0 ; i < keys.length ; i++) {
+            for (int i = 0; i < keys.length; i++) {
                 prefixedKeys[i] = (KEY_PREFIX + keys[i]).trim();
             }
             return client.del(prefixedKeys);
@@ -396,6 +396,30 @@ public class RedisCache implements Cache {
             return null;
         try {
             return client.llen((KEY_PREFIX + k).trim());
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Long zadd(String k, Map<String, Double> scoreMembers) throws RedisException {
+        if (k == null || k.isEmpty() || scoreMembers.size() <= 0)
+            return null;
+        try {
+            return client.zadd((KEY_PREFIX + k).trim(), scoreMembers);
+
+        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
+        }
+    }
+
+    @Override
+    public Set<String> zrange(String k, long start, long end) throws RedisException {
+        if (k == null || k.isEmpty())
+            return null;
+        try {
+            return client.zrange((KEY_PREFIX + k).trim(), start, end);
 
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);

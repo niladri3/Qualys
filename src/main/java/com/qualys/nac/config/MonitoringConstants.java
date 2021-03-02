@@ -3,6 +3,11 @@ package com.qualys.nac.config;
 public class MonitoringConstants {
     public static final String NAME_SEPARATOR = "_";
 
+    public static final String SCANNER_REGISTRATION_FAILURE = "scanner" + NAME_SEPARATOR + "registration"
+            + NAME_SEPARATOR + "failure";
+
+    public static final String SCANNER_DEREGISTRATION_FAILURE = "scanner" + NAME_SEPARATOR + "deregistration"
+            + NAME_SEPARATOR + "failure";
 
     // Cassandra
     public static final String CASSANDRA_PREFIX = "cassandra";
@@ -20,6 +25,8 @@ public class MonitoringConstants {
     public static final String KAFKA_PREFIX = "kafka";
     public static final String KAFKA_WRITE_DROPS_PREFIX = KAFKA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "WRITE_DROPS"
             + MonitoringConstants.NAME_SEPARATOR;
+    public static final String KAFKA_MESSAGE_COMMIT_FAILURES = KAFKA_PREFIX + MonitoringConstants.NAME_SEPARATOR
+            + "COMMIT_FAILURES";
     //-------------------------------------------------------------------------------
 
     // Redis
@@ -40,4 +47,9 @@ public class MonitoringConstants {
     public static final String ORACLE_DB_WRITE_FAILURES = ORACLE_DB_PREFIX + MonitoringConstants.NAME_SEPARATOR +
             "WRITE_FAILURES" + MonitoringConstants.NAME_SEPARATOR;
     //-------------------------------------------------------------------------------
+
+    //Ceph Read/Write failure metrics
+    public static final String CEPH_PREFIX = "ceph";
+    public static final String CEPH_WRITE_FAILURES = CEPH_PREFIX + NAME_SEPARATOR + "WRITE_FAILURES";
+    public static final String CEPH_READ_FAILURES = CEPH_PREFIX + NAME_SEPARATOR + "READ_FAILURES";
 }

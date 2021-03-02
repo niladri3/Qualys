@@ -58,9 +58,9 @@ public class PrometheusMetricsCollectorService {
             if (map.getName() instanceof Gauge) {
                 meterRegistry.gauge(map.getPrefix(), ((Long) map.getValue()).doubleValue());
             } else if (map.getName() instanceof Counter) {
-                meterRegistry.counter(map.getPrefix()).increment((double) map.getValue());
+                meterRegistry.counter(map.getPrefix()).increment((long) map.getValue());
             }
-            logger.info(map.getPrefix() + ":" + map.getValue());
+            logger.debug(map.getPrefix() + ":" + map.getValue());
         }
     }
 
