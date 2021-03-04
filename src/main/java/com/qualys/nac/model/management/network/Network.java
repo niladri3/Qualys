@@ -20,8 +20,6 @@ public class Network {
 
     private String uuid;
 
-    private String name;
-
 
     @Override
     public boolean equals(Object o) {
