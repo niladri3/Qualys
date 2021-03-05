@@ -15,8 +15,8 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ProfinetSlot {
+    private Integer slotNo;
 
-    private String slotNo;
     private String orderId;
     private String serialNumber;
     private String vendorId;
