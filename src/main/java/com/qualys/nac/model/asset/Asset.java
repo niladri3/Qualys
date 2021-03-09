@@ -72,7 +72,9 @@ public class Asset {
 
     private Set<Long> tagIds;
 
-    private Set<String> ipAddresses;
+    //private Set<String> ipAddresses;
+
+    private Map<String, String> ipNetworkMap;
 
     private Boolean isInventoried;
 
@@ -98,6 +100,4 @@ public class Asset {
     private Fox fox;
     private PCCC pccc;
     private Fins fins;
-
-    private Set<String> networkUuids;
 }
