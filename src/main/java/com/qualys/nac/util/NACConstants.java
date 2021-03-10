@@ -9,6 +9,7 @@ public class NACConstants {
     public static final String ASSET_UUID = "assetUuid";
     public static final String TIMESTAMP = "timestamp";
     public static final String NETWORK_UUID = "networkUuid";
+    public static final String NETWORK_ID = "networkId";
 
     //Kafka configuration constants
     public static String NUM_OF_RETRIES = "num.of.tries";

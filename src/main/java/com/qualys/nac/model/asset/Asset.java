@@ -73,7 +73,9 @@ public class Asset {
 
     private Set<Long> tagIds;
 
-    private Set<String> ipAddresses;
+    //private Set<String> ipAddresses;
+
+    private Map<String, String> ipNetworkMap;
 
     private Boolean isInventoried;
 
