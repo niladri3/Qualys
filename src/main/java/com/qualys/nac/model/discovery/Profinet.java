@@ -2,7 +2,7 @@ package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.traffic20.ProfinetComponent;
+import com.qualys.nac.model.traffic20.profinet.ProfinetComponent;
 import com.qualys.nac.model.traffic20.profinet.ProfinetRack;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
