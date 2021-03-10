@@ -1,4 +1,4 @@
-package com.qualys.nac.model.discovery;
+package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
