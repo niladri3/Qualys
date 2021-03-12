@@ -6,8 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.management.network.Network;
 import lombok.*;
 
-import java.util.Set;
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,7 +19,7 @@ public class StatePayload {
     private State state;
     private String name;
     private String location;
-    private Set<Network> networks;
+    private Network network;
 
 
     @Override
