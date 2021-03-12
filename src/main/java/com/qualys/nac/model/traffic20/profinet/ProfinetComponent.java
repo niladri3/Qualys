@@ -13,7 +13,7 @@ import lombok.Data;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ProfinetComponent {
 
-    private String slotNo;
+    private Integer slotNo;
     private String orderId;
     private String serialNumber;
     private String vendorId;
