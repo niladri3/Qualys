@@ -18,6 +18,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Melsoft {
 
+    private Map<String, AssetAttribute> vendorName;
     private Map<String, AssetAttribute> cpuInfo;
 }
 
