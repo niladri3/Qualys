@@ -32,8 +32,6 @@ public class Profinet {
 
     //pndcerpc
     private Map<String, AssetAttribute> slot;
-    //To be removed
-    private Map<String, AssetAttribute> firmwareSystem;
     private Map<String, AssetAttribute> firmwareVersion;
     private Map<String, AssetAttribute> hardwareVersion;
     private Map<String, AssetAttribute> serialNumber;
