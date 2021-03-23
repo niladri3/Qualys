@@ -62,6 +62,7 @@ public class NACConstants {
     public static final String FOX = "Fox";
     public static final String PCCC = "PCCC";
     public static final String FINS = "Fins";
+    public static final String SLMP = "SLMP";
     public static final String ETHERCAT = "EtherCAT";
 
     /**
