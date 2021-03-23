@@ -19,13 +19,12 @@
         <maven.compiler.version>3.6.1</maven.compiler.version>
         <lombok.version>1.16.18</lombok.version>
         <jackson.version>2.11.2</jackson.version>
-        <libraries-kafka.version>3.0.0.0-7</libraries-kafka.version>
+        <libraries-kafka.version>4.0.0-2</libraries-kafka.version>
         <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
-        <libraries-dynomite.version>1.11</libraries-dynomite.version>
-        <springboot-actuator-version>2.3.2.RELEASE</springboot-actuator-version>
-        <io.dropwizard.version>3.2.4</io.dropwizard.version>
+        <libraries-dynomite.version>1.12.1</libraries-dynomite.version>
+        <springboot-actuator-version>2.4.3</springboot-actuator-version>
         <logstash.logback.encoder>4.9</logstash.logback.encoder>
         <ch.qos.logback.version>1.2.3</ch.qos.logback.version>
         <consul-api.version>1.4.2</consul-api.version>
@@ -33,7 +32,7 @@
         <apache.commons.net.version>3.3</apache.commons.net.version>
         <com.googlecode.java-ipv6.version>0.17</com.googlecode.java-ipv6.version>
         <commons-validator.version>1.6</commons-validator.version>
-        <guava.version>29.0-jre</guava.version>
+        <guava.version>30.1-jre</guava.version>
     </properties>
 
     <repositories>
@@ -110,6 +109,9 @@
                 </exclusion>
             </exclusions>
         </dependency>
+        <!-- com.qualys.platform:libraries-kafka dependency -->
+        <!-- com.orbitz.consul:consul-client:1.4.0 dependency comes with
+        com.qualys.platform:libraries-kafka:3.1.0.0-4 -->
         <dependency>
             <groupId>com.qualys.platform</groupId>
             <artifactId>libraries-kafka</artifactId>
@@ -123,8 +125,21 @@
                     <groupId>ch.qos.logback</groupId>
                     <artifactId>logback-classic</artifactId>
                 </exclusion>
+                <exclusion>
+                    <groupId>org.codehaus.jackson</groupId>
+                    <artifactId>jackson-mapper-asl</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>log4j</groupId>
+                    <artifactId>log4j</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.jboss.netty</groupId>
+                    <artifactId>netty</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
+
         <!--  Cassandra -->
         <dependency>
             <groupId>com.datastax.cassandra</groupId>
@@ -157,6 +172,10 @@
                 <exclusion>
                     <groupId>org.slf4j</groupId>
                     <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-simple</artifactId>
                 </exclusion>
                 <exclusion>
                     <groupId>javax.servlet</groupId>
@@ -205,33 +224,6 @@
             </exclusions>
         </dependency>
 
-        <!--  Graphite -->
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-core</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-graphite</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-healthchecks</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-jvm</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.dropwizard.metrics</groupId>
-            <artifactId>metrics-servlets</artifactId>
-            <version>${io.dropwizard.version}</version>
-        </dependency>
-
         <!-- Apache commons-collections4 -->
         <dependency>
             <groupId>org.apache.commons</groupId>
@@ -250,7 +242,7 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.8.1</version>
+            <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
 

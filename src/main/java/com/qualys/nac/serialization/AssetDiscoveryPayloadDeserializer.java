@@ -34,8 +34,6 @@ public class AssetDiscoveryPayloadDeserializer implements Deserializer<AssetDisc
 
     @Override
     public void close() {
-        // TODO Auto-generated method stub
-        
     }
 
 }
