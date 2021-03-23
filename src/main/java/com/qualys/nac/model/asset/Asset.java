@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
-import lombok.Data;
 import lombok.*;
+import lombok.Data;
 
 import java.util.Map;
 import java.util.Set;
@@ -94,5 +94,5 @@ public class Asset {
     private S7Plus s7plus;
     private DNP3 dnp3;
 
-    private Set<String> networkUuids;
+    private String networkUuid;
 }
