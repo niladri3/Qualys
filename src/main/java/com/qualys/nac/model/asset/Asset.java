@@ -102,6 +102,7 @@ public class Asset {
     private Integer rackNo;
     private String serialNumber;
     private String unitAddress;
+    private String slaveAddress;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
