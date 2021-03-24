@@ -85,6 +85,7 @@ public class DeviceOperatingSystem {
     private String serialNumber;
     private String relationship;
     private String unitAddress;
+    private String slaveAddress;
     //PSC-3504
     private String cookedUp;
 
