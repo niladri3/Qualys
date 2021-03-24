@@ -103,4 +103,6 @@ public class Asset {
     private Fins fins;
     private EtherCAT ethercat;
 
+
+    private String networkUuid;
 }
