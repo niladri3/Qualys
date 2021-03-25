@@ -21,7 +21,7 @@ public class TriggerMetadataPayload {
     @NonNull
     private TriggerType triggerType;
 
-    private String triggerDescription;
+    private String description;
 
     private String expression;
 
