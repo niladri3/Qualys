@@ -19,6 +19,7 @@ public class ScheduleAckPayload {
     private String triggerName;
     private String triggerGroup;
     private Long triggerTime;
+    private String description;
     private ScheduleStatus status;
     private String message;
     private Long timestamp;
