@@ -65,6 +65,8 @@ public class NACConstants {
     public static final String SLMP = "SLMP";
     public static final String ETHERCAT = "EtherCAT";
     public static final String CC_LINK_IE = "CC-Link IE";
+    public static final String MELSOFT = "Melsoft";
+
     /**
      * OT Protocol Constants ends here
      */
