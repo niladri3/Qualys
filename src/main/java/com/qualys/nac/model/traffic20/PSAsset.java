@@ -66,6 +66,7 @@ public class PSAsset {
     private SMB smb;
     private EtherCAT ethercat;
     private Melsoft melsoft;
+    private DeltaV deltaV;
 
     private Kerberos krb;
     private NetBIOS netbios;
