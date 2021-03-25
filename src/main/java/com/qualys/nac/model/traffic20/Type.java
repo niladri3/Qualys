@@ -33,5 +33,8 @@ public final class Type {
     public static final String FOX = "fox";
     public static final String PCCC = "pccc";
     public static final String FINS = "fins";
+    public static final String SLMP = "slmp";
+    public static final String ETHERCAT = "ethercat";
+    public static final String CCLINKIE = "cclinkie";
     public static final String MELSOFT = "melsoft";
 }
