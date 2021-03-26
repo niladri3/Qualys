@@ -7,6 +7,8 @@ import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
 import com.qualys.nac.model.traffic20.EtherCAT;
+import com.qualys.nac.model.traffic20.Melsoft;
+import com.qualys.nac.model.traffic20.DeltaV;
 import lombok.*;
 import lombok.Data;
 
@@ -115,6 +117,8 @@ public class Asset {
     private PCCC pccc;
     private Fins fins;
     private EtherCAT ethercat;
+    private Melsoft melsoft;
+    private DeltaV deltaV;
 
 
     private String networkUuid;
