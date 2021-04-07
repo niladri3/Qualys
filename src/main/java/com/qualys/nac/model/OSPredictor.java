@@ -30,6 +30,9 @@ public enum OSPredictor {
     FINS,
     AMS,
     SMTP_XMAILER,
-    SMTP_WELCOME220;
+    SMTP_WELCOME220,
+    ETHERCAT,
+    MELSOFT,
+    DELTAV;
 
 }

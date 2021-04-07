@@ -3,8 +3,12 @@ package com.qualys.nac.model.asset;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
+import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
+import com.qualys.nac.model.traffic20.EtherCAT;
+import com.qualys.nac.model.traffic20.Melsoft;
+import com.qualys.nac.model.traffic20.DeltaV;
 import lombok.*;
 import lombok.Data;
 
@@ -80,10 +84,27 @@ public class Asset {
 
     private Integer port;
 
+    private OSPredictor predictor;
+
     //PSC-3504
     private String cookedUp;
 
     private String relationship;
+    private String description;
+    private String firmwareVersion;
+    private String protocol;
+    private String hardwareVersion;
+    private String orderId;
+    private String vendorName;
+    private String vendorId;
+    private String moduleType;
+    private String moduleName;
+    private String deviceCode;
+    private Integer slotNo;
+    private Integer rackNo;
+    private String serialNumber;
+    private String unitAddress;
+    private String slaveAddress;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
@@ -100,4 +121,10 @@ public class Asset {
     private Fox fox;
     private PCCC pccc;
     private Fins fins;
+    private EtherCAT ethercat;
+    private Melsoft melsoft;
+    private DeltaV deltaV;
+
+
+    private String networkUuid;
 }
