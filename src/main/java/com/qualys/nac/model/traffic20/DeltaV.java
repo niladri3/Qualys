@@ -18,6 +18,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DeltaV {
 
+    private String hostname;
     private Map<String, AssetAttribute> firmware;
     private Map<String, AssetAttribute> hardwareRevision;
     private Map<String, AssetAttribute> partNumber;
