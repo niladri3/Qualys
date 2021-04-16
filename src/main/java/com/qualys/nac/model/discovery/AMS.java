@@ -22,6 +22,6 @@ public class AMS {
     private Map<String, AssetAttribute> minorVersion;
     private Map<String, AssetAttribute> versionBuild;
     private Map<String, AssetAttribute> deviceName;
-
+    private Map<String, AssetAttribute> xmlData;
 
 }
