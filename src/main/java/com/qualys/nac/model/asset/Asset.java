@@ -76,9 +76,7 @@ public class Asset {
 
     private Set<Long> tagIds;
 
-    //private Set<String> ipAddresses;
-
-    private Map<String, String> ipNetworkMap;
+    private Set<String> ipAddresses;
 
     private Boolean isInventoried;
 
@@ -119,7 +117,4 @@ public class Asset {
     private EtherCAT ethercat;
     private Melsoft melsoft;
     private DeltaV deltaV;
-
-
-    private String networkUuid;
 }
