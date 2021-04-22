@@ -33,6 +33,7 @@
         <com.googlecode.java-ipv6.version>0.17</com.googlecode.java-ipv6.version>
         <commons-validator.version>1.6</commons-validator.version>
         <guava.version>30.1-jre</guava.version>
+        <apache.avro.version>1.10.2</apache.avro.version>
     </properties>
 
     <repositories>
@@ -242,7 +243,7 @@
         <dependency>
             <groupId>org.apache.avro</groupId>
             <artifactId>avro</artifactId>
-            <version>1.10.2</version>
+            <version>${apache.avro.version}</version>
         </dependency>
 
         <dependency>
