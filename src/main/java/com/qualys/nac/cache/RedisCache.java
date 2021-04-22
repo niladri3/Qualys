@@ -8,9 +8,8 @@ import com.qualys.common.exception.RedisException;
 import lombok.extern.slf4j.Slf4j;
 import redis.clients.jedis.Response;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 public class RedisCache implements Cache {
@@ -164,6 +163,7 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || members.length <= 0)
             return null;
         try {
+
             return client.sadd((KEY_PREFIX + k).trim(), members);
 
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
@@ -396,30 +396,6 @@ public class RedisCache implements Cache {
             return null;
         try {
             return client.llen((KEY_PREFIX + k).trim());
-
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
-            throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
-        }
-    }
-
-    @Override
-    public Long zadd(String k, Map<String, Double> scoreMembers) throws RedisException {
-        if (k == null || k.isEmpty() || scoreMembers.size() <= 0)
-            return null;
-        try {
-            return client.zadd((KEY_PREFIX + k).trim(), scoreMembers);
-
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
-            throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
-        }
-    }
-
-    @Override
-    public Set<String> zrange(String k, long start, long end) throws RedisException {
-        if (k == null || k.isEmpty())
-            return null;
-        try {
-            return client.zrange((KEY_PREFIX + k).trim(), start, end);
 
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);

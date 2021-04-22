@@ -17,7 +17,6 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DHCP {
     private String hostname;
-    private Long lease;
     //DHCP fingerprints
     private Map<String, AssetAttribute> dhcpReqOptionsSeq;
     private Map<String, AssetAttribute> dhcpReqOpt55Params;
