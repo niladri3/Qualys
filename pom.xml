@@ -19,7 +19,7 @@
         <maven.compiler.version>3.6.1</maven.compiler.version>
         <lombok.version>1.16.18</lombok.version>
         <jackson.version>2.11.2</jackson.version>
-        <libraries-kafka.version>4.0.0-2</libraries-kafka.version>
+        <libraries-kafka.version>4.1.0-3</libraries-kafka.version>
         <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
@@ -238,12 +238,11 @@
             <version>${apache.commons.net.version}</version>
         </dependency>
 
-        <!-- https://mvnrepository.com/artifact/junit/junit -->
+        <!-- https://mvnrepository.com/artifact/org.apache.avro/avro -->
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>4.13.2</version>
-            <scope>test</scope>
+            <groupId>org.apache.avro</groupId>
+            <artifactId>avro</artifactId>
+            <version>1.10.2</version>
         </dependency>
 
         <dependency>
