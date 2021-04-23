@@ -9,6 +9,7 @@ import com.qualys.nac.exception.NACIllegalArgumentException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
+import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
 import java.util.*;
@@ -181,6 +182,9 @@ public class IPAddressUtil {
 
 
     public static Set<long[]> removeOverlappedIPV4Ranges(Set<long[]> ranges) {
+        if (CollectionUtils.isEmpty(ranges))
+            return Collections.EMPTY_SET;
+
         Set<long[]> nonOverlappingRanges = new HashSet<>();
 
         //sort ranges before iterating
@@ -224,6 +228,9 @@ public class IPAddressUtil {
     }
 
     public static Set<BigInteger[]> removeOverlappedIPV6Ranges(Set<BigInteger[]> ranges) {
+        if (CollectionUtils.isEmpty(ranges))
+            return Collections.EMPTY_SET;
+        
         Set<BigInteger[]> nonOverlappingRanges = new HashSet<>();
 
         //sort ranges before iterating
