@@ -53,6 +53,8 @@ public class IoTDeviceOS {
 
     private String uuid;
 
+    private String firmwareVersion;
+
     private Map<String, IotServiceDetails> serviceList;
 
 }

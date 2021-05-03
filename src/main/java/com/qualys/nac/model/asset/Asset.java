@@ -76,9 +76,7 @@ public class Asset {
 
     private Set<Long> tagIds;
 
-    //private Set<String> ipAddresses;
-
-    private Map<String, String> ipNetworkMap;
+    private Set<String> ipAddresses;
 
     private Boolean isInventoried;
 
@@ -90,16 +88,11 @@ public class Asset {
     private String cookedUp;
 
     private String relationship;
-    private String description;
     private String firmwareVersion;
     private String protocol;
-    private String hardwareVersion;
     private String orderId;
     private String vendorName;
     private String vendorId;
-    private String moduleType;
-    private String moduleName;
-    private String deviceCode;
     private Integer slotNo;
     private Integer rackNo;
     private String serialNumber;
@@ -124,7 +117,4 @@ public class Asset {
     private EtherCAT ethercat;
     private Melsoft melsoft;
     private DeltaV deltaV;
-
-
-    private String networkUuid;
 }
