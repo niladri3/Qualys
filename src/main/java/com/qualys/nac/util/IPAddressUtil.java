@@ -14,11 +14,11 @@ import org.springframework.util.CollectionUtils;
 import java.math.BigInteger;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.stream.Collectors;
 
 import static com.qualys.nac.util.IPAddressValidator.isValidIpRange;
 import static com.qualys.nac.util.IPAddressValidator.validateCIDRMask;
-import static com.qualys.nac.util.NACConstants.ADD;
-import static com.qualys.nac.util.NACConstants.REMOVE;
+import static com.qualys.nac.util.NACConstants.*;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
@@ -180,6 +180,274 @@ public class IPAddressUtil {
                 "." + (ipAddress & 0xFF);
     }
 
+    /**
+     * This method converts and IPv4 range into equivalent range of long numbers.
+     *
+     * @param detail - IP range or subnet.
+     * @return - Long range equivalent of IP range/subnet.
+     */
+    public static long[] toLongIPv4Range(String detail) {
+
+        long[] rangeLong = new long[2];
+        if (detail.contains("-")) {
+            String[] range = detail.split("-");
+            rangeLong[0] = ipToLong(range[0]);
+            rangeLong[1] = ipToLong(range[1]);
+        } else if (detail.contains("/")) {
+            SubnetUtils.SubnetInfo subnetInfo = getSubnetInfoForCidr(detail);
+            rangeLong[0] = ipToLong(subnetInfo.getLowAddress());
+            rangeLong[1] = ipToLong(subnetInfo.getHighAddress());
+        } else {
+            rangeLong[0] = ipToLong(detail);
+            rangeLong[1] = rangeLong[0];
+        }
+        return rangeLong;
+    }
+
+    /**
+     * This method converts and IPv6 range into equivalent range of BigIntegers.
+     *
+     * @param detail - IP range or subnet.
+     * @return - Rong range equivalent of IP range/sbnet.
+     */
+    public static BigInteger[] toBigIntegerIPv6Range(String detail) {
+        BigInteger[] rangeBigInteger = new BigInteger[2];
+        if (detail.contains("-")) {
+            String[] range = detail.split("-");
+            IPv6Network ipv6Network = getIPv6NetworkFromIP6Range(range[0], range[1]);
+            rangeBigInteger[0] = ipv6Network.getFirst().toBigInteger();
+            rangeBigInteger[1] = ipv6Network.getLast().toBigInteger();
+        } else if (detail.contains("/")) {
+            IPv6Network ipv6Network = getIPv6NetworkFromCidr(detail);
+            rangeBigInteger[0] = ipv6Network.getFirst().toBigInteger();
+            rangeBigInteger[1] = ipv6Network.getLast().toBigInteger();
+        } else {
+            rangeBigInteger[0] = IPv6Address.fromString(detail).toBigInteger();
+            rangeBigInteger[1] = rangeBigInteger[0];
+        }
+
+        return rangeBigInteger;
+    }
+
+    public static Map<String, Set<String>> getIpAddressesByIPVersion(Collection<String> details) {
+
+        if (null == details || details.isEmpty())
+            return Collections.EMPTY_MAP;
+
+        Map<String, Set<String>> detailsByIPTypeMap = new HashMap<>();
+        Set<String> ipv4Details = new HashSet<>();
+        Set<String> ipv6Details = new HashSet<>();
+
+        detailsByIPTypeMap.put(IPV4, ipv4Details);
+        detailsByIPTypeMap.put(IPV6, ipv6Details);
+
+        for (String detail : details) {
+            if (StringUtils.isNotEmpty(detail)) {
+                if (isIPv4Detail(detail)) {
+                    ipv4Details.add(detail);
+                } else {
+                    ipv6Details.add(detail);
+                }
+            }
+        }
+
+        return detailsByIPTypeMap;
+    }
+
+    public static boolean isIPv4Detail(String detail) {
+        if (detail.contains("-")) {
+            String[] range = detail.split("-");
+            return isIPv4Address(range[0]) && isIPv4Address(range[1]);
+        } else if (detail.contains("/")) {
+            return isIPv4Address(detail.substring(0, detail.lastIndexOf("/")));
+        } else {
+            return isIPv4Address(detail);
+        }
+    }
+
+    /**
+     * returns overlapping IP address ranges that are present in ipRangesToBeChecked & ipRangesToBeCheckedIn
+     *
+     * @param ipRangesToCheck
+     * @param ipRangesToBeCheckedIn
+     * @return map of which ip range from ipRangesToCheck is overlapping with which all ip ranges in ipRangesToBeCheckedIn
+     */
+    public static Map<long[], Set<long[]>> getOverlappingIPV4Ranges(Set<long[]> ipRangesToCheck, Set<long[]> ipRangesToBeCheckedIn) {
+        if (CollectionUtils.isEmpty(ipRangesToCheck) || CollectionUtils.isEmpty(ipRangesToBeCheckedIn))
+            return Collections.EMPTY_MAP;
+
+        Map<long[], Set<long[]>> overlappingRanges = new HashMap<>();
+
+        //remove overlapping IPs from individual set if IPs and sort those IPs first
+        // to achieve better complexity while checking for overlaps
+        Set<long[]> distinctSortedIpRangesToCheck = removeOverlappedIPV4Ranges(ipRangesToCheck).stream()
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
+
+        Set<long[]> distinctSortedIpRangesToBeCheckedIn = removeOverlappedIPV4Ranges(ipRangesToBeCheckedIn).stream()
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
+        distinctSortedIpRangesToCheck.forEach(ipRangeToCheck -> {
+            for (long[] ipRangeToBeCheckedIn : distinctSortedIpRangesToBeCheckedIn) {
+
+                //no need to check for other IP's as further ranges are greater than current
+                if (ipRangeToCheck[1] < ipRangeToBeCheckedIn[0]) break;
+
+                if (isOverlapPresent(ipRangeToCheck, ipRangeToBeCheckedIn)) {
+                    Set<long[]> overlappedIpSet = overlappingRanges.getOrDefault(ipRangeToCheck, new HashSet<>());
+                    overlappedIpSet.add(ipRangeToBeCheckedIn);
+                    overlappingRanges.put(ipRangeToCheck, overlappedIpSet);
+                }
+            }
+        });
+        return overlappingRanges;
+    }
+
+    /**
+     * returns overlapping IP address ranges that are present in ipRangesToBeChecked & ipRangesToBeCheckedIn
+     *
+     * @param ipRangesToCheck
+     * @param ipRangesToBeCheckedIn
+     * @return map of which ip range from ipRangesToCheck is overlapping with which all ip ranges in ipRangesToBeCheckedIn
+     */
+    public static Map<BigInteger[], Set<BigInteger[]>> getOverlappingIPV6Ranges(Set<BigInteger[]> ipRangesToCheck, Set<BigInteger[]> ipRangesToBeCheckedIn) {
+        if (CollectionUtils.isEmpty(ipRangesToCheck) || CollectionUtils.isEmpty(ipRangesToBeCheckedIn))
+            return Collections.EMPTY_MAP;
+
+        Map<BigInteger[], Set<BigInteger[]>> overlappingRanges = new HashMap<>();
+
+        //remove overlapping IPs from individual set if IPs and sort those IPs first
+        // to achieve better complexity while checking for overlaps
+        Set<BigInteger[]> distinctSortedIpRangesToCheck = removeOverlappedIPV6Ranges(ipRangesToCheck).stream()
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV6RangeComparator())));
+
+        Set<BigInteger[]> distinctSortedIpRangesToBeCheckedIn = removeOverlappedIPV6Ranges(ipRangesToBeCheckedIn).stream()
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV6RangeComparator())));
+        distinctSortedIpRangesToCheck.forEach(ipRangeToCheck -> {
+            for (BigInteger[] ipRangeToBeCheckedIn : distinctSortedIpRangesToBeCheckedIn) {
+
+                //no need to check for other IP's as further ranges are greater than current
+                if (ipRangeToCheck[1].compareTo(ipRangeToBeCheckedIn[0]) < 0) break;
+
+                if (isOverlapPresent(ipRangeToCheck, ipRangeToBeCheckedIn)) {
+                    Set<BigInteger[]> overlappedIpSet = overlappingRanges.getOrDefault(ipRangeToCheck, new HashSet<>());
+                    overlappedIpSet.add(ipRangeToBeCheckedIn);
+                    overlappingRanges.put(ipRangeToCheck, overlappedIpSet);
+                }
+            }
+        });
+        return overlappingRanges;
+    }
+
+    /**
+     * method will find all overlapping IP ranges amongst input
+     *
+     * @param ipRanges
+     * @return
+     */
+    public static Set<long[]> getOverlappingIPV4Ranges(List<long[]> ipRanges) {
+
+        Set<long[]> overlappingRanges = new TreeSet<>(new IPV4RangeComparator());
+
+        // sort those IPs first to achieve better complexity while checking for overlaps
+        Collections.sort(ipRanges, new IPV4RangeComparator());
+        /*Set<long[]> sortedIpRangesToCheck = ipRanges.stream()
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
+*/
+        Iterator<long[]> iterator = ipRanges.iterator();
+        if (iterator.hasNext()) {
+            long[] range1 = iterator.next();
+            while (iterator.hasNext()) {
+                long[] range2 = iterator.next();
+                if (range2[0] <= range1[1]) {
+                    long[] overlappedRange = new long[2];
+                    overlappedRange[0] = range2[0];
+                    overlappedRange[1] = range1[1] < range2[1] ? range1[1] : range2[1];
+                    overlappingRanges.add(overlappedRange);
+                    //overlappingRanges.add(range2);
+                }
+                range1 = range2;
+            }
+        }
+        return overlappingRanges;
+    }
+
+    /**
+     * method will find all overlapping IP ranges amongst input
+     *
+     * @param ipRanges
+     * @return
+     */
+    public static Set<BigInteger[]> getOverlappingIPV6Ranges(List<BigInteger[]> ipRanges) {
+
+        Set<BigInteger[]> overlappingRanges = new TreeSet<>(new IPV6RangeComparator());
+
+        // sort those IPs first to achieve better complexity while checking for overlaps
+        Collections.sort(ipRanges, new IPV6RangeComparator());
+        /*Set<long[]> sortedIpRangesToCheck = ipRanges.stream()
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
+*/
+        Iterator<BigInteger[]> iterator = ipRanges.iterator();
+        if (iterator.hasNext()) {
+            BigInteger[] range1 = iterator.next();
+            while (iterator.hasNext()) {
+                BigInteger[] range2 = iterator.next();
+                if (range2[0].compareTo(range1[1]) <= 0) {
+                    BigInteger[] overlappedRange = new BigInteger[2];
+                    overlappedRange[0] = range2[0];
+                    overlappedRange[1] = range1[1].compareTo(range2[1]) < 0 ? range1[1] : range2[1];
+                    overlappingRanges.add(overlappedRange);
+                    //overlappingRanges.add(range2);
+                }
+                range1 = range2;
+            }
+        }
+        return overlappingRanges;
+    }
+
+    /**
+     * method will check if two give ip ranges are overlapping
+     * if yes, will return true
+     *
+     * @param ipRangeToCheck
+     * @param ipRangeToBeCheckedIn
+     * @return
+     */
+    public static boolean isOverlapPresent(long[] ipRangeToCheck, long[] ipRangeToBeCheckedIn) {
+        long startIPToCheck = ipRangeToCheck[0];
+        long endIPToCheck = ipRangeToCheck[1];
+        long startIPToBeCheckedIn = ipRangeToBeCheckedIn[0];
+        long endIPToBeCheckedIn = ipRangeToBeCheckedIn[1];
+        if (endIPToBeCheckedIn - startIPToBeCheckedIn >= endIPToCheck - startIPToCheck
+                && ((startIPToCheck >= startIPToBeCheckedIn && startIPToCheck <= endIPToBeCheckedIn) || (endIPToCheck >= startIPToBeCheckedIn && endIPToCheck <= endIPToBeCheckedIn))) {
+            return true;
+
+        } else return endIPToCheck - startIPToCheck > endIPToBeCheckedIn - startIPToBeCheckedIn
+                && (startIPToBeCheckedIn >= startIPToCheck || (endIPToBeCheckedIn >= startIPToCheck && endIPToBeCheckedIn <= endIPToCheck));
+
+    }
+
+    /**
+     * method will check if two give ip ranges are overlapping
+     * if yes, will return true
+     *
+     * @param ipRangeToCheck
+     * @param ipRangeToBeCheckedIn
+     * @return
+     */
+    public static boolean isOverlapPresent(BigInteger[] ipRangeToCheck, BigInteger[] ipRangeToBeCheckedIn) {
+        BigInteger startIPToCheck = ipRangeToCheck[0];
+        BigInteger endIPToCheck = ipRangeToCheck[1];
+        BigInteger startIPToBeCheckedIn = ipRangeToBeCheckedIn[0];
+        BigInteger endIPToBeCheckedIn = ipRangeToBeCheckedIn[1];
+        if (endIPToBeCheckedIn.compareTo(startIPToBeCheckedIn) >= endIPToCheck.compareTo(startIPToCheck)
+                && ((startIPToCheck.compareTo(startIPToBeCheckedIn) >= 0 && startIPToCheck.compareTo(endIPToBeCheckedIn) <= 0) ||
+                (endIPToCheck.compareTo(startIPToBeCheckedIn) >= 0 && endIPToCheck.compareTo(endIPToBeCheckedIn) <= 0))) {
+            return true;
+
+        } else return endIPToCheck.compareTo(startIPToCheck) > endIPToBeCheckedIn.compareTo(startIPToBeCheckedIn)
+                && (startIPToBeCheckedIn.compareTo(startIPToCheck) >= 0 ||
+                (endIPToBeCheckedIn.compareTo(startIPToCheck) >= 0 && endIPToBeCheckedIn.compareTo(endIPToCheck) <= 0));
+
+    }
 
     public static Set<long[]> removeOverlappedIPV4Ranges(Set<long[]> ranges) {
         if (CollectionUtils.isEmpty(ranges))
@@ -230,7 +498,7 @@ public class IPAddressUtil {
     public static Set<BigInteger[]> removeOverlappedIPV6Ranges(Set<BigInteger[]> ranges) {
         if (CollectionUtils.isEmpty(ranges))
             return Collections.EMPTY_SET;
-        
+
         Set<BigInteger[]> nonOverlappingRanges = new HashSet<>();
 
         //sort ranges before iterating
