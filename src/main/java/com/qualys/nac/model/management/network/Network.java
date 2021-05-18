@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * @author prokade
@@ -21,6 +22,8 @@ public class Network {
     private String uuid;
 
     private String name;
+
+    private Set<String> ipDetails;
 
 
     @Override
