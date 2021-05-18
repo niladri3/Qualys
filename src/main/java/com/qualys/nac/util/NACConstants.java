@@ -86,4 +86,7 @@ public class NACConstants {
     public static final int MAX_ALLOWED_IPv6_CIDR = 128;
     public static final String IPV4 = "ipv4";
     public static final String IPV6 = "ipv6";
+
+    public static final String DYNAMIC_TAG_ENGINE_NETWORK_RANGE = "NETWORK_RANGE";
+    public static final String DYNAMIC_TAG_ENGINE_NETWORK_RANGE_ENHANCED = "NETWORK_RANGE_ENHANCED";
 }

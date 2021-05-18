@@ -5,10 +5,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.*;
+import com.qualys.nac.model.management.network.Network;
 import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
+import com.qualys.nac.model.traffic20.DeltaV;
 import com.qualys.nac.model.traffic20.EtherCAT;
 import com.qualys.nac.model.traffic20.Melsoft;
-import com.qualys.nac.model.traffic20.DeltaV;
 import lombok.*;
 import lombok.Data;
 
@@ -117,4 +118,7 @@ public class Asset {
     private EtherCAT ethercat;
     private Melsoft melsoft;
     private DeltaV deltaV;
+
+
+    private Set<Network> networks;
 }
