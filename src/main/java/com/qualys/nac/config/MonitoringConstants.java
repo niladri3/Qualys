@@ -9,6 +9,10 @@ public class MonitoringConstants {
     public static final String SCANNER_DEREGISTRATION_FAILURE = "scanner" + NAME_SEPARATOR + "deregistration"
             + NAME_SEPARATOR + "failure";
 
+
+    public static final String MANAGEMENT_SERVICE_API_FAILURE = "api" + NAME_SEPARATOR + "management"
+            + NAME_SEPARATOR + "failure";
+
     // Cassandra
     public static final String CASSANDRA_PREFIX = "cassandra";
     public static final String CASSANDRA_UPDATES = CASSANDRA_PREFIX + MonitoringConstants.NAME_SEPARATOR + "updates" +

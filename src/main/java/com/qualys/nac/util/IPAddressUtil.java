@@ -822,4 +822,11 @@ public class IPAddressUtil {
         }
         return BigInteger.ZERO;
     }
+
+    public static Set<String> ipStringToSet(String ipDetails) {
+        if (StringUtils.isEmpty(ipDetails))
+            return Collections.EMPTY_SET;
+
+        return Arrays.stream(ipDetails.trim().split("\\s*,\\s*")).collect(Collectors.toSet());
+    }
 }
