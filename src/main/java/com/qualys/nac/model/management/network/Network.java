@@ -1,11 +1,9 @@
 package com.qualys.nac.model.management.network;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * @author prokade
@@ -14,6 +12,7 @@ import java.util.Objects;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
+@Setter
 public class Network {
 
     private Long id;
@@ -21,6 +20,8 @@ public class Network {
     private String uuid;
 
     private String name;
+
+    private Set<String> ipDetails;
 
 
     @Override
