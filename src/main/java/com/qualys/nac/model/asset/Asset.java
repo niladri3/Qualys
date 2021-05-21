@@ -121,4 +121,5 @@ public class Asset {
 
 
     private Set<Network> networks;
+    private String networkUuid;
 }
