@@ -67,6 +67,7 @@ public class PSAsset {
     private EtherCAT ethercat;
     private Melsoft melsoft;
     private DeltaV deltaV;
+    private Crimson crimson;
 
     private Kerberos krb;
     private NetBIOS netbios;
