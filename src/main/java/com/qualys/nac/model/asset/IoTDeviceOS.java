@@ -55,6 +55,8 @@ public class IoTDeviceOS {
 
     private String firmwareVersion;
 
+    private String hardwareVersion;
+
     private Map<String, IotServiceDetails> serviceList;
 
 }
