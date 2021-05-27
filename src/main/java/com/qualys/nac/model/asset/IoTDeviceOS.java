@@ -57,6 +57,10 @@ public class IoTDeviceOS {
 
     private String hardwareVersion;
 
+    private String iotDeviceMacAddress;
+
+    private String iotDeviceHostName;
+
     private Map<String, IotServiceDetails> serviceList;
 
 }
