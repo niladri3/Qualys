@@ -33,6 +33,7 @@ public enum OSPredictor {
     SMTP_WELCOME220,
     ETHERCAT,
     MELSOFT,
-    DELTAV;
-
+    DELTAV,
+    DHCP_OPTION124,
+    DHCP_OPTION125;
 }

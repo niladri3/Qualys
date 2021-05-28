@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Map;
+import java.util.Set;
 
 @Data
 @Builder
@@ -17,9 +18,14 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DHCP {
     private String hostname;
+    private Long lease;
+    private String subnetMask;
+    private Set<String> dnsServer;
     //DHCP fingerprints
     private Map<String, AssetAttribute> dhcpReqOptionsSeq;
     private Map<String, AssetAttribute> dhcpReqOpt55Params;
+    private Map<String, Map<String, String>> dhcpReqOpt124Params;
+    private Map<String, Map<String, String>> dhcpReqOpt125Params;
     //Vendor Class
     private Map<String, AssetAttribute> vendorClassDHCPReq;
 }
