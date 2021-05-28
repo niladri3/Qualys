@@ -65,7 +65,7 @@ public class NACConstants {
     public static final String CC_LINK_IE = "CC-Link IE";
     public static final String MELSOFT = "Melsoft";
     public static final String DELTAV = "DeltaV";
-
+    public static final String CRIMSON = "Crimson";
     /**
      * OT Protocol Constants ends here
      */

@@ -34,6 +34,7 @@ public enum OSPredictor {
     ETHERCAT,
     MELSOFT,
     DELTAV,
+    CRIMSON,
     DHCP_OPTION124,
     DHCP_OPTION125;
 }
