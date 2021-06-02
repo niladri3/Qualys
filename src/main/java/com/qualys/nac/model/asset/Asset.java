@@ -6,12 +6,9 @@ import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.management.network.Network;
-import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
-import com.qualys.nac.model.traffic20.DeltaV;
-import com.qualys.nac.model.traffic20.EtherCAT;
-import com.qualys.nac.model.traffic20.Melsoft;
-import lombok.*;
+import com.qualys.nac.model.traffic20.*;
 import lombok.Data;
+import lombok.*;
 
 import java.util.Map;
 import java.util.Set;
@@ -118,6 +115,7 @@ public class Asset {
     private EtherCAT ethercat;
     private Melsoft melsoft;
     private DeltaV deltaV;
+    private Crimson crimson;
 
 
     private Set<Network> networks;
