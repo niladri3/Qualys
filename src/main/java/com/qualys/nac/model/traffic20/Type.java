@@ -39,4 +39,5 @@ public final class Type {
     public static final String MELSOFT = "melsoft";
     public static final String DELTAV = "deltaV";
     public static final String CRIMSON = "crimson";
+    public static final String CDP = "cdp";
 }
