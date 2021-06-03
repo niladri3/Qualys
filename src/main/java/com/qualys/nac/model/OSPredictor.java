@@ -34,6 +34,7 @@ public enum OSPredictor {
     ETHERCAT,
     MELSOFT,
     DELTAV,
-    CRIMSON
+    CRIMSON,
+    CDP
 
 }
