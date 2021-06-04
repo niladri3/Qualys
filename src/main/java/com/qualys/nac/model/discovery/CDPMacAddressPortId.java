@@ -10,8 +10,6 @@ import lombok.Data;
 @ToString
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AssetMacaddressAttribute {
-    private String macAddress;
-    private Long count;
-    private Long timestamp;
+public class CDPMacAddressPortId {
+    private String portId;
 }

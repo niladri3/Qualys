@@ -66,6 +66,7 @@ public class NACConstants {
     public static final String MELSOFT = "Melsoft";
     public static final String DELTAV = "DeltaV";
     public static final String CRIMSON = "Crimson";
+    public static final String CDP = "CDP";
     /**
      * OT Protocol Constants ends here
      */

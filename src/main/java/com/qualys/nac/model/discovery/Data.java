@@ -2,6 +2,7 @@ package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.traffic20.protocol.CDP;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
@@ -16,7 +17,7 @@ public class Data {
 
     private Snmp snmp;
 
-    private Cdp cdp;
+    private CDP cdp;
 
     private Lldp lldp;
 
