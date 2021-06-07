@@ -7,6 +7,7 @@ import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.management.network.Network;
 import com.qualys.nac.model.traffic20.*;
+import com.qualys.nac.model.traffic20.protocol.CDP;
 import lombok.Data;
 import lombok.*;
 
@@ -116,6 +117,7 @@ public class Asset {
     private Melsoft melsoft;
     private DeltaV deltaV;
     private Crimson crimson;
+    private CDP cdp;
 
 
     private Set<Network> networks;

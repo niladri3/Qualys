@@ -3,6 +3,7 @@ package com.qualys.nac.model.traffic20;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.*;
+import com.qualys.nac.model.traffic20.protocol.CDP;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -68,6 +69,7 @@ public class PSAsset {
     private Melsoft melsoft;
     private DeltaV deltaV;
     private Crimson crimson;
+    private CDP cdp;
 
     private Kerberos krb;
     private NetBIOS netbios;
