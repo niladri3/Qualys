@@ -71,4 +71,8 @@ public interface Cache {
     Long lrem(String k, long count, String value) throws RedisException;
 
     Long llen(String k) throws RedisException;
+
+    Long zadd(String k, Map<String, Double> scoreMembers) throws RedisException;
+
+    Set<String> zrange(String k, long start, long end) throws RedisException;
 }

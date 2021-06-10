@@ -50,6 +50,7 @@ public class PNSConfigurationPayload {
 
     private Map<String, Map<String, InterfaceDetails>> cpuSockets;
 
+    @JsonIgnoreProperties("ipDetails")
     private Set<Network> networks;
 
 
