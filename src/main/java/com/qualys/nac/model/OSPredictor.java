@@ -35,6 +35,7 @@ public enum OSPredictor {
     MELSOFT,
     DELTAV,
     CRIMSON,
-    CDP
-
+    CDP,
+    DHCP_OPTION124,
+    DHCP_OPTION125;
 }
