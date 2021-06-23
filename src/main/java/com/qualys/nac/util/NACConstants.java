@@ -53,7 +53,9 @@ public class NACConstants {
     public static final String S7 = "S7";
     public static final String S7PLUS = "S7 Comm Plus";
     public static final String ETHERNET_IP = "Ethernet IP";
+    public static final String CIP = "CIP";
     public static final String PROFINET = "Profinet";
+    public static final String PROFINET_DCE_RPC = "Profinet DCE-RPC";
     public static final String MODBUS = "modbus";
     public static final String DNP3 = "Dnp3";
     public static final String MQTT = "MQTT";
