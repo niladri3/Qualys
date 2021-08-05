@@ -70,6 +70,7 @@ public class PSAsset {
     private DeltaV deltaV;
     private Crimson crimson;
     private CDP cdp;
+    private Toyopuc toyopuc;
 
     private Kerberos krb;
     private NetBIOS netbios;

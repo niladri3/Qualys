@@ -118,6 +118,7 @@ public class Asset {
     private DeltaV deltaV;
     private Crimson crimson;
     private CDP cdp;
+    private Toyopuc toyopuc;
 
 
     private Set<Network> networks;
