@@ -72,6 +72,8 @@ public class NACConstants {
     public static final String DELTAV = "DeltaV";
     public static final String CRIMSON = "Crimson";
     public static final String CDP = "CDP";
+    public static final String MICROSOFT_DISCOVERY_PROTOCOL = "Microsoft Discovery Protocol";
+    public static final String METASYS_PRIVATE_MESSAGE = "Metasys Private Message";
     /**
      * OT Protocol Constants ends here
      */
