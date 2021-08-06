@@ -37,5 +37,6 @@ public enum OSPredictor {
     CRIMSON,
     CDP,
     DHCP_OPTION124,
-    DHCP_OPTION125;
+    DHCP_OPTION125,
+    TOYOPUC;
 }
