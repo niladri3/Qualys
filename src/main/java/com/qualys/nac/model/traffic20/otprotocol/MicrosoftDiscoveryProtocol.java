@@ -23,5 +23,6 @@ public class MicrosoftDiscoveryProtocol {
     private Map<String, AssetAttribute> osVersion;
     private Map<String, AssetAttribute> modelNumber;
     private String deviceType;
+    private String hostname;
 
 }
