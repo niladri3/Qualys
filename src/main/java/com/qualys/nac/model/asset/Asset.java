@@ -97,6 +97,7 @@ public class Asset {
     private String serialNumber;
     private String unitAddress;
     private String slaveAddress;
+    private String additionalModelInfo;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
