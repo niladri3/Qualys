@@ -24,5 +24,6 @@ public class DeltaV {
     private Map<String, AssetAttribute> partNumber;
     private Map<String, AssetAttribute> nodeNumber;
     private Map<String, AssetAttribute> vendorName;
+    private Map<String, AssetAttribute> modelName;
 
 }
