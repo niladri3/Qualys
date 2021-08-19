@@ -40,4 +40,7 @@ public final class Type {
     public static final String DELTAV = "deltaV";
     public static final String CRIMSON = "crimson";
     public static final String CDP = "cdp";
+    public static final String TOYOPUC = "toyopuc";
+    public static final String MICROSOFT_DISCOVERY_PROTOCOL = "microsoftdiscoveryprotocol";
+    public static final String METASYS_PRIVATE_MESSAGE = "metasysprivatemessage";
 }
