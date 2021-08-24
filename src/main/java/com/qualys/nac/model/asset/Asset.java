@@ -7,6 +7,8 @@ import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.management.network.Network;
 import com.qualys.nac.model.traffic20.*;
+import com.qualys.nac.model.traffic20.otprotocol.MetasysPrivateMessage;
+import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
 import com.qualys.nac.model.traffic20.protocol.CDP;
 import lombok.Data;
 import lombok.*;
@@ -97,6 +99,7 @@ public class Asset {
     private String serialNumber;
     private String unitAddress;
     private String slaveAddress;
+    private String additionalModelInfo;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
@@ -119,6 +122,8 @@ public class Asset {
     private Crimson crimson;
     private CDP cdp;
     private Toyopuc toyopuc;
+    private MicrosoftDiscoveryProtocol microsoftDiscoveryProtocol;
+    private MetasysPrivateMessage metasysPrivateMessage;
 
 
     private Set<Network> networks;
