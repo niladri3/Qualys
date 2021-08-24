@@ -89,6 +89,9 @@ public class DeviceOperatingSystem {
     //PSC-3504
     private String cookedUp;
 
+    //feedback given by customer
+    private Feedback feedback;
+
 
     @Override
     public String toString() {
