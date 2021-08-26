@@ -22,9 +22,4 @@ public class Feedback {
     private SuggestedChanges suggestedChanges;
 
     private Pcap pcap;
-
-    private Os os;
-
-    private Hardware device;
-
 }
