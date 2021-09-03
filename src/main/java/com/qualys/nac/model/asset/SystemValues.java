@@ -17,5 +17,5 @@ public class SystemValues {
 
     private Os os;
 
-    private Hardware device;
+    private Hardware hw;
 }

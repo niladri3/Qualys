@@ -18,7 +18,7 @@ public class SuggestedChanges {
 
     private Os os;
 
-    private Hardware device;
+    private Hardware hw;
 
     private String website;
 
