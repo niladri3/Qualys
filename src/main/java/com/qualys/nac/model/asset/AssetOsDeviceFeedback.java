@@ -12,5 +12,5 @@ import lombok.Data;
 public class AssetOsDeviceFeedback {
 
     private Os os;
-    private Hardware device;
+    private Hardware hw;
 }
