@@ -91,7 +91,7 @@ public class DeviceOperatingSystem {
     private String cookedUp;
 
     //feedback given by customer
-    private AssetOsDeviceFeedback feedback;
+    private Feedback feedback;
 
 
     @Override
