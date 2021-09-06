@@ -66,6 +66,8 @@ public class NetworkTagUtil {
                     }
                 }
             }
+            networkToIPMap.put(NACConstants.NETWORKS, networks);
+            networkToIPMap.put(NACConstants.IPDETAILS, ipAddresses);
 
         } catch (ServiceException e) {
             throw e;
