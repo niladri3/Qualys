@@ -2,6 +2,7 @@ package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.management.network.Network;
 import lombok.*;
 import lombok.Data;
 
@@ -23,4 +24,6 @@ public class NetworkInterface {
     private Long timestamp;
     private List<String> gatewayIp;
     private Set<String> dnsServers;
+    private Network network;
+    private String source;
 }

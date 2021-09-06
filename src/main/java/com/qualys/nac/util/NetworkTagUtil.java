@@ -13,10 +13,15 @@ import org.xml.sax.InputSource;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.StringReader;
+<<<<<<< Updated upstream
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.StringJoiner;
+=======
+import java.util.*;
+import java.util.stream.Collectors;
+>>>>>>> Stashed changes
 
 /**
  * @author prokade
@@ -30,11 +35,21 @@ public class NetworkTagUtil {
      * @param dynamicTagRule
      * @return map formed
      */
+<<<<<<< Updated upstream
     public static Map<String, String> extractIpDetailsAndNetworkFromTag(String dynamicTagRule) {
         if (StringUtils.isEmpty(dynamicTagRule))
             return null;
 
         Map<String, String> networkToIPMap = new HashMap<>();
+=======
+    public static Map<String, Object> extractIpDetailsAndNetworkFromTag(String dynamicTagRule) {
+        if (StringUtils.isEmpty(dynamicTagRule))
+            return null;
+
+        Map<String, Object> networkIPDetails = new HashMap<>();
+        Set<Network> networks = new HashSet<>();
+        Set<String> ipAddresses = new HashSet<>();
+>>>>>>> Stashed changes
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
 
         try {
@@ -57,17 +72,34 @@ public class NetworkTagUtil {
                             throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
                                     "IP addresses and/or networks not found");
                         }
+<<<<<<< Updated upstream
                         networkToIPMap.put(network, ipAddress);
                     }
                 }
             }
+=======
+
+                        networks.add(Network.builder().uuid(network)
+                                //.ipDetails(IPAddressUtil.ipStringToSet(ipDetails))
+                                .build());
+                        ipAddresses.addAll(IPAddressUtil.ipStringToSet(ipDetails));
+                    }
+                }
+            }
+            networkIPDetails.put("NETWORKS", networks);
+            networkIPDetails.put("IP_DETAILS", ipAddresses);
+>>>>>>> Stashed changes
 
         } catch (ServiceException e) {
             throw e;
         } catch (Exception e) {
             throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
         }
+<<<<<<< Updated upstream
         return networkToIPMap;
+=======
+        return networkIPDetails;
+>>>>>>> Stashed changes
     }
 
     /**
@@ -91,5 +123,17 @@ public class NetworkTagUtil {
             }
         }
 
+<<<<<<< Updated upstream
+=======
+    public static String getIPDetailsFromNetworks(Collection<Network> networks) {
+        if (CollectionUtils.isEmpty(networks))
+            return null;
+
+        return networks.stream().filter(Objects::nonNull)
+                .map(Network::getIpDetails)
+                .filter(Objects::nonNull)
+                .flatMap(Collection::stream)
+                .collect(Collectors.joining(","));
+>>>>>>> Stashed changes
     }
 }
