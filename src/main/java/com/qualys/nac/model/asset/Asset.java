@@ -3,10 +3,15 @@ package com.qualys.nac.model.asset;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
+import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.*;
-import com.qualys.nac.model.traffic20.CommonIndustrialProtocol;
-import lombok.*;
+import com.qualys.nac.model.management.network.Network;
+import com.qualys.nac.model.traffic20.*;
+import com.qualys.nac.model.traffic20.otprotocol.MetasysPrivateMessage;
+import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
+import com.qualys.nac.model.traffic20.protocol.CDP;
 import lombok.Data;
+import lombok.*;
 
 import java.util.Map;
 import java.util.Set;
@@ -78,10 +83,23 @@ public class Asset {
 
     private Integer port;
 
+    private OSPredictor predictor;
+
     //PSC-3504
     private String cookedUp;
 
     private String relationship;
+    private String firmwareVersion;
+    private String protocol;
+    private String orderId;
+    private String vendorName;
+    private String vendorId;
+    private Integer slotNo;
+    private Integer rackNo;
+    private String serialNumber;
+    private String unitAddress;
+    private String slaveAddress;
+    private String additionalModelInfo;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
@@ -98,6 +116,16 @@ public class Asset {
     private Fox fox;
     private PCCC pccc;
     private Fins fins;
+    private EtherCAT ethercat;
+    private Melsoft melsoft;
+    private DeltaV deltaV;
+    private Crimson crimson;
+    private CDP cdp;
+    private Toyopuc toyopuc;
+    private MicrosoftDiscoveryProtocol microsoftDiscoveryProtocol;
+    private MetasysPrivateMessage metasysPrivateMessage;
 
-    private Set<String> networkUuids;
+
+    private Set<Network> networks;
+    private String networkUuid;
 }

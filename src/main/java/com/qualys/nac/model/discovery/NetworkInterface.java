@@ -6,8 +6,8 @@ import com.qualys.nac.model.management.network.Network;
 import lombok.*;
 import lombok.Data;
 
-import java.util.Set;
 import java.util.List;
+import java.util.Set;
 
 @Data
 @NoArgsConstructor

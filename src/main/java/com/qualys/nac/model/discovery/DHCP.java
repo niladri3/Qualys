@@ -21,6 +21,8 @@ public class DHCP {
     //DHCP fingerprints
     private Map<String, AssetAttribute> dhcpReqOptionsSeq;
     private Map<String, AssetAttribute> dhcpReqOpt55Params;
+    private Map<String, Map<String, String>> dhcpReqOpt124Params;
+    private Map<String, Map<String, String>> dhcpReqOpt125Params;
     //Vendor Class
     private Map<String, AssetAttribute> vendorClassDHCPReq;
 }

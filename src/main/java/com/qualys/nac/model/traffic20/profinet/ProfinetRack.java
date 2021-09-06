@@ -1,4 +1,4 @@
-package com.qualys.nac.model.discovery;
+package com.qualys.nac.model.traffic20.profinet;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -10,17 +10,15 @@ import lombok.NoArgsConstructor;
 import java.util.Map;
 
 @Data
-@Builder
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
+@Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Cdp {
-    private Map<String, AssetAttribute> softwareVersion;
-
-    private Map<String, AssetAttribute> platform;
-
-    private Map<String, AssetMacaddressAttribute> portId;
-
-    private Map<String, AssetAttribute> capabilities;
+public class ProfinetRack {
+    private Integer rackNo;
+    /**
+     * Key of Map is "slot<slotNo>", for e.g. slot0, slot1
+     */
+    private Map<String, ProfinetSlot> slots;
 }

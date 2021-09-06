@@ -8,6 +8,9 @@ public class NACConstants {
     public static final String LE_ASSET_ID = "leAssetIdList";
     public static final String ASSET_UUID = "assetUuid";
     public static final String TIMESTAMP = "timestamp";
+    public static final String NETWORK_ID = "id";
+    public static final String NETWORK_NAME = "name";
+    public static final String NETWORK_UUID = "networkUuid";
 
     //Kafka configuration constants
     public static String NUM_OF_RETRIES = "num.of.tries";
@@ -50,7 +53,9 @@ public class NACConstants {
     public static final String S7 = "S7";
     public static final String S7PLUS = "S7 Comm Plus";
     public static final String ETHERNET_IP = "Ethernet IP";
+    public static final String CIP = "CIP";
     public static final String PROFINET = "Profinet";
+    public static final String PROFINET_DCE_RPC = "Profinet DCE-RPC";
     public static final String MODBUS = "modbus";
     public static final String DNP3 = "Dnp3";
     public static final String MQTT = "MQTT";
@@ -60,7 +65,16 @@ public class NACConstants {
     public static final String FOX = "Fox";
     public static final String PCCC = "PCCC";
     public static final String FINS = "Fins";
-
+    public static final String SLMP = "SLMP";
+    public static final String ETHERCAT = "EtherCAT";
+    public static final String CC_LINK_IE = "CC-Link IE";
+    public static final String MELSOFT = "Melsoft";
+    public static final String DELTAV = "DeltaV";
+    public static final String CRIMSON = "Crimson";
+    public static final String CDP = "CDP";
+    public static final String TOYOPUC = "Toyopuc";
+    public static final String MICROSOFT_DISCOVERY_PROTOCOL = "Microsoft Discovery Protocol";
+    public static final String METASYS_PRIVATE_MESSAGE = "Metasys Private Message";
     /**
      * OT Protocol Constants ends here
      */
@@ -79,4 +93,9 @@ public class NACConstants {
     public static final int LEAST_ALLOWED_IPv6_CIDR = 104;
     public static final int MAX_ALLOWED_IPv4_CIDR = 32;
     public static final int MAX_ALLOWED_IPv6_CIDR = 128;
+    public static final String IPV4 = "ipv4";
+    public static final String IPV6 = "ipv6";
+
+    public static final String DYNAMIC_TAG_ENGINE_NETWORK_RANGE = "NETWORK_RANGE";
+    public static final String DYNAMIC_TAG_ENGINE_NETWORK_RANGE_ENHANCED = "NETWORK_RANGE_ENHANCED";
 }

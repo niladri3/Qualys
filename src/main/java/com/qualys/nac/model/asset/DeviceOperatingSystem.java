@@ -85,8 +85,13 @@ public class DeviceOperatingSystem {
     private String serialNumber;
     private String relationship;
     private String unitAddress;
+    private String slaveAddress;
+    private String additionalModelInfo;
     //PSC-3504
     private String cookedUp;
+
+    //feedback given by customer
+    private Feedback feedback;
 
 
     @Override

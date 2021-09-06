@@ -8,6 +8,7 @@ import com.qualys.nac.model.Action;
 import com.qualys.nac.model.ConfigType;
 import com.qualys.nac.model.Type;
 import com.qualys.nac.model.management.State;
+import com.qualys.nac.model.management.network.Network;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,6 +16,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.Date;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 @Data
@@ -47,6 +49,9 @@ public class PNSConfigurationPayload {
     private GeneralSettings general;
 
     private Map<String, Map<String, InterfaceDetails>> cpuSockets;
+
+    @JsonIgnoreProperties("ipDetails")
+    private Set<Network> networks;
 
 
     @Override

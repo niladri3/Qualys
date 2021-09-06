@@ -164,6 +164,7 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || members.length <= 0)
             return null;
         try {
+
             return client.sadd((KEY_PREFIX + k).trim(), members);
 
         } catch (IllegalArgumentException | IllegalStateException | DynoException e) {

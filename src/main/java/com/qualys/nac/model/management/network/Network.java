@@ -1,13 +1,5 @@
 package com.qualys.nac.model.management.network;
 
-<<<<<<< Updated upstream
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-
-import java.util.Objects;
-=======
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.Tag;
@@ -20,7 +12,6 @@ import java.util.stream.Collectors;
 
 import static com.qualys.nac.util.NACConstants.NETWORK_ID;
 import static com.qualys.nac.util.NACConstants.NETWORK_NAME;
->>>>>>> Stashed changes
 
 /**
  * @author prokade
@@ -29,6 +20,9 @@ import static com.qualys.nac.util.NACConstants.NETWORK_NAME;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
+@Setter
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Network {
 
     private Long id;
@@ -36,10 +30,6 @@ public class Network {
     private String uuid;
 
     private String name;
-
-<<<<<<< Updated upstream
-=======
-    //private Set<String> ipDetails;
 
     private Set<Tag> tags;
 
@@ -73,7 +63,7 @@ public class Network {
         this.setName(attributesMap.get(NETWORK_NAME));
 
     }
->>>>>>> Stashed changes
+
 
     @Override
     public boolean equals(Object o) {

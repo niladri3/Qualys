@@ -33,4 +33,14 @@ public final class Type {
     public static final String FOX = "fox";
     public static final String PCCC = "pccc";
     public static final String FINS = "fins";
+    public static final String SLMP = "slmp";
+    public static final String ETHERCAT = "ethercat";
+    public static final String CCLINKIE = "cclinkie";
+    public static final String MELSOFT = "melsoft";
+    public static final String DELTAV = "deltaV";
+    public static final String CRIMSON = "crimson";
+    public static final String CDP = "cdp";
+    public static final String TOYOPUC = "toyopuc";
+    public static final String MICROSOFT_DISCOVERY_PROTOCOL = "microsoftdiscoveryprotocol";
+    public static final String METASYS_PRIVATE_MESSAGE = "metasysprivatemessage";
 }
