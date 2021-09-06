@@ -11,16 +11,12 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.util.CollectionUtils;
 
-import java.util.Collections;
-import java.util.Date;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.qualys.nac.util.NACConstants.DYNAMIC_TAG_ENGINE_NETWORK_RANGE;
 import static com.qualys.nac.util.NACConstants.DYNAMIC_TAG_ENGINE_NETWORK_RANGE_ENHANCED;
 import static com.qualys.nac.util.NetworkTagUtil.extractIpDetailsAndNetworkFromTag;
-import static com.qualys.nac.util.NetworkTagUtil.getIPDetailsFromNetworks;
 
 @Data
 @Builder
@@ -105,8 +101,18 @@ public class Tag {
             this.setIpDetails(this.getDynamicTagRule());
         } else if (DYNAMIC_TAG_ENGINE_NETWORK_RANGE_ENHANCED.equals(this.getDynamicTagEngine())) {
             //set networks in tag from dynamic tag rule
-            this.setNetworks(extractIpDetailsAndNetworkFromTag(this.getDynamicTagRule()));
-            this.setIpDetails(getIPDetailsFromNetworks(this.getNetworks()));
+            Map<String, Object> networkIPDetails = extractIpDetailsAndNetworkFromTag(this.getDynamicTagRule());
+            if (networkIPDetails.containsKey("NETWORKS"))
+                this.setNetworks((Set<Network>) networkIPDetails.get("NETWORKS"));
+
+            if (networkIPDetails.containsKey("IP_DETAILS")) {
+                Set<String> ipDetailsSet = (Set<String>) networkIPDetails.get("IP_DETAILS");
+                this.setIpDetails(ipDetailsSet.stream().collect(Collectors.joining(",")));
+            }
+
+
+            //this.setNetworks(extractIpDetailsAndNetworkFromTag(this.getDynamicTagRule()));
+            // this.setIpDetails(getIPDetailsFromNetworks(this.getNetworks()));
         }
     }
 
