@@ -13,11 +13,10 @@ import org.xml.sax.InputSource;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.StringReader;
-import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Objects;
+import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * @author prokade
@@ -29,13 +28,15 @@ public class NetworkTagUtil {
      * and forms a map of ipAddresses against networkUuid as key
      *
      * @param dynamicTagRule
-     * @return set of network object
+     * @return map formed
      */
-    public static Set<Network> extractIpDetailsAndNetworkFromTag(String dynamicTagRule) {
+    public static Map<String, Object> extractIpDetailsAndNetworkFromTag(String dynamicTagRule) {
         if (StringUtils.isEmpty(dynamicTagRule))
             return null;
 
+        Map<String, Object> networkToIPMap = new HashMap<>();
         Set<Network> networks = new HashSet<>();
+        Set<String> ipAddresses = new HashSet<>();
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
 
         try {
@@ -58,28 +59,44 @@ public class NetworkTagUtil {
                             throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
                                     "IP addresses and/or networks not found");
                         }
-
                         networks.add(Network.builder().uuid(network)
-                                .ipDetails(IPAddressUtil.ipStringToSet(ipDetails)).build());
+                                //.ipDetails(IPAddressUtil.ipStringToSet(ipDetails))
+                                .build());
+                        ipAddresses.addAll(IPAddressUtil.ipStringToSet(ipDetails));
                     }
                 }
             }
-
+            networkToIPMap.put(NACConstants.NETWORKS, networks);
+            networkToIPMap.put(NACConstants.IPDETAILS, ipAddresses);
 
         } catch (ServiceException e) {
             throw e;
         } catch (Exception e) {
             throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
         }
-        return networks;
+        return networkToIPMap;
     }
 
+    /* *//**
+     * accepts dynamicTagRule which in string in XML format
+     * and puts networkUuids in set networkUuids and ipAddresses in ipsOfNetwork
+     *
+     * @param dynamicTagRule
+     * @param networkUuids
+     * @param ipsOfNetwork
+     *//*
+    public static void extractIpDetailsAndNetworkFromTag(String dynamicTagRule, Set<String> networkUuids, StringJoiner ipsOfNetwork) {
+        if (StringUtils.isEmpty(dynamicTagRule) || null == networkUuids || null == ipsOfNetwork)
+            return;
 
-    public static String getIPDetailsFromNetworks(Collection<Network> networks) {
-        return networks.stream().filter(Objects::nonNull)
-                .map(Network::getIpDetails)
-                .filter(Objects::nonNull)
-                .flatMap(Collection::stream)
-                .collect(Collectors.joining(","));
-    }
+        //parse XML and retrieve IP address details from dynamicTagRule
+        Map<String, Object> networkToIPMap = extractIpDetailsAndNetworkFromTag(dynamicTagRule);
+        if (!CollectionUtils.isEmpty(networkToIPMap)) {
+            for (Map.Entry<String, String> entry : networkToIPMap.entrySet()) {
+                networkUuids.add(entry.getKey());
+                ipsOfNetwork.add(entry.getValue());
+            }
+        }
+
+    }*/
 }
