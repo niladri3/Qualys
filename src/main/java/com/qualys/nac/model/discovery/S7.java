@@ -36,4 +36,6 @@ public class S7 {
     private Map<String, AssetAttribute> mode;
 
     private Map<String, S7Component> components;
+
+    private String hostname;
 }
