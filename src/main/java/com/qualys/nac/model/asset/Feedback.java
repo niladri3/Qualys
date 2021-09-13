@@ -17,8 +17,6 @@ public class Feedback {
 
     private Long timestamp;
 
-    private SystemValues systemValues;
-
     private SuggestedChanges suggestedChanges;
 
     private Pcap pcap;
