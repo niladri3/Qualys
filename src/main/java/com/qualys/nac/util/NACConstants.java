@@ -98,4 +98,8 @@ public class NACConstants {
 
     public static final String DYNAMIC_TAG_ENGINE_NETWORK_RANGE = "NETWORK_RANGE";
     public static final String DYNAMIC_TAG_ENGINE_NETWORK_RANGE_ENHANCED = "NETWORK_RANGE_ENHANCED";
+
+    public static final String NETWORKS = "NETWORKS";
+    public static final String IPDETAILS = "IP_DETAILS";
+
 }

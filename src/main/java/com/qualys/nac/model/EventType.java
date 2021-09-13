@@ -5,5 +5,6 @@ public enum EventType {
     UPDATE,
     DELETE,
     RELEASE_IP,
-    FEEDBACK
+    FEEDBACK,
+    DELETE_MAC
 }

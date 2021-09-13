@@ -2,14 +2,13 @@ package com.qualys.nac.model.management.network;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.Tag;
 import lombok.*;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.qualys.nac.util.NACConstants.NETWORK_ID;
 import static com.qualys.nac.util.NACConstants.NETWORK_NAME;
@@ -32,7 +31,19 @@ public class Network {
 
     private String name;
 
-    private Set<String> ipDetails;
+    private Set<Tag> tags;
+
+    public Set<String> getIpDetails() {
+        if (CollectionUtils.isEmpty(tags))
+            return null;
+
+        return tags.stream().filter(tag -> StringUtils.isNotEmpty(tag.getIpDetails()))
+                .map(tag -> Arrays.stream(tag.getIpDetails().trim().split("\\s*,\\s*"))
+                        .filter(StringUtils::isNotEmpty)
+                        .collect(Collectors.toSet()))
+                .flatMap(Collection::stream).collect(Collectors.toSet());
+
+    }
 
     public Map<String, String> formAttributesMap() {
         Map<String, String> attributesMap = new HashMap<>();
@@ -52,6 +63,7 @@ public class Network {
         this.setName(attributesMap.get(NETWORK_NAME));
 
     }
+
 
     @Override
     public boolean equals(Object o) {

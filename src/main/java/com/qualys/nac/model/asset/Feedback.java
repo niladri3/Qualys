@@ -11,9 +11,9 @@ import lombok.Data;
 @Builder
 public class Feedback {
 
-    private boolean agrees;
+    private Boolean agrees;
 
-    private boolean isNew;
+    private Boolean isNew;
 
     private Long timestamp;
 
