@@ -73,8 +73,8 @@ public class PSAsset {
     private Crimson crimson;
     private CDP cdp;
     private Toyopuc toyopuc;
-    private MicrosoftDiscoveryProtocol microsoftDiscoveryProtocol;
-    private MetasysPrivateMessage metasysPrivateMessage;
+    private MicrosoftDiscoveryProtocol microsoftdiscoveryprotocol;
+    private MetasysPrivateMessage metasysprivatemessage;
 
     private Kerberos krb;
     private NetBIOS netbios;
