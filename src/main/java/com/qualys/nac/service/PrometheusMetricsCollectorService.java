@@ -48,7 +48,7 @@ public class PrometheusMetricsCollectorService {
 
             try {
                 Search search = meterRegistry.find(map.getPrefix());
-                if (null != search && (null != search.counter()) || null != search.gauge()) {
+                if (null != search && (null != search.counter() || null != search.gauge())) {
                     meterRegistry.remove(search.meter());
                 }
             } catch (MeterNotFoundException m) {

@@ -13,6 +13,6 @@ public class UUIDUtil {
      * @return
      */
     public static String generateNameBasedUUID(String inputStr) {
-        return UUID.nameUUIDFromBytes(inputStr.getBytes()).toString();
+        return UUID.fromString(inputStr).toString();
     }
 }
