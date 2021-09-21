@@ -122,8 +122,8 @@ public class Asset {
     private Crimson crimson;
     private CDP cdp;
     private Toyopuc toyopuc;
-    private MicrosoftDiscoveryProtocol microsoftDiscoveryProtocol;
-    private MetasysPrivateMessage metasysPrivateMessage;
+    private MicrosoftDiscoveryProtocol microsoftdiscoveryprotocol;
+    private MetasysPrivateMessage metasysprivatemessage;
 
 
     private Set<Network> networks;
