@@ -27,7 +27,6 @@ import static com.qualys.nac.util.NACConstants.*;
 public class IPAddressUtil {
     private static InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
 
-
     /**
      * Returns true if the given IP Address is valid IP v4 Address.
      *
