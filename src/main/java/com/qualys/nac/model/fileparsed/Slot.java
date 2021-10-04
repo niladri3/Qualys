@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Slot {
 
-    private String slotNo;
+    private Integer slotNo;
     private String trueSlotNo;
     private String catalogNumber;
     private String majorRevision;
@@ -22,5 +22,12 @@ public class Slot {
     private String moduleName;
     private String deviceType;
     private FileExtension fileExtension;
-
+    private String manufacturer;
+    private String relationship;
+    private String ipAddress;
+    private String firmwareVersion;
+    private String modelName;
+    private String vendorName;
+    private String slotWidth;
+    private String gatewayIp;
 }

@@ -12,12 +12,13 @@ import lombok.*;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class File {
-    Long fileCreationDate;
-    Long fileLastModifiedDate;
-    String hash1;
-    String fileName;
-    String extension;
-    Long timeStamp;
-    String fileManufacturer;
-    String hash2;
+    private Long fileCreationDate;
+    private Long fileLastModifiedDate;
+    private String hash1;
+    private String fileName;
+    private String extension;
+    private Long timestamp;
+    private String fileManufacturer;
+    private String hash2;
+    private String fileVersion;
 }

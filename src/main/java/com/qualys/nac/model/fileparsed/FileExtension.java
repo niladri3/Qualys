@@ -13,4 +13,8 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class FileExtension {
     private String parentModuleName;
+    private String assetId;
+    private String MPIAddress;
+    private String localInAddress;
+    private String localOutAddress;
 }
