@@ -3,7 +3,6 @@ package com.qualys.nac.cache;
 import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
 import com.qualys.platform.client.commands.Command;
-import com.qualys.platform.client.core.RedisClient;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
@@ -16,8 +15,8 @@ public class RedisCache implements Cache {
     private Command command;
     private String KEY_PREFIX;
 
-    public RedisCache(String cachePrefix, RedisClient redisClient) throws RedisException {
-        command = redisClient.subscribe();
+    public RedisCache(String cachePrefix, Command command) throws RedisException {
+        this.command = command;
         KEY_PREFIX = cachePrefix;
     }
 
@@ -28,7 +27,7 @@ public class RedisCache implements Cache {
         try {
             return command.get((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }

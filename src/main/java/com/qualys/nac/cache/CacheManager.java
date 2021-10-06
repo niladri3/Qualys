@@ -6,7 +6,6 @@ import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
 import com.qualys.platform.client.core.RedisClient;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
@@ -15,52 +14,49 @@ import org.springframework.util.StringUtils;
 public class CacheManager {
 
     private static final String GLOBAL_PREFIX = "NAC-";
+
     private static RedisClient client = null;
-    @Value("${spring.cloud.consul.host}")
     private String consulHost;
 
-    @Value("${spring.cloud.consul.port}")
     private String consulPort;
 
-    @Value("${spring.cloud.consul.config.prefix}")
-    private String consulPrefix = " nac-asset-service/debug";
+    private String consulPrefix;
 
-    @Value("${dynoConfigFileName}")
     private String configFileName;
 
     public CacheManager() throws RedisException {
-        //   String consulHost = System.getProperty("spring.cloud.consul.host");
+        String consulHost = System.getProperty("spring.cloud.consul.host");
         log.info("consulHost System Property value is -- " + consulHost);
-        if (null == consulHost)
-            consulHost = "localhost";
+        if (null != consulHost) {
+            String consulPort = System.getProperty("spring.cloud.consul.port");
+            if (consulPort == null)
+                consulPort = "80";
 
-        // String consulPort = System.getProperty("spring.cloud.consul.port");
-        if (consulPort == null)
-            consulPort = "8500";
+            String consulBaseURL = "http://" + consulHost + ":" + consulPort;
+            String consulPrefix = System.getProperty("spring.cloud.consul.config.prefix");
 
-        String consulBaseURL = "http://" + consulHost + ":" + consulPort;
-        // String consulPrefix = System.getProperty("spring.cloud.consul.config.prefix");
+            log.info("Setting the consulBaseURL for Cache -- " + consulBaseURL);
+            log.info("Setting the consulPrefix for Cache -- " + consulPrefix);
 
-        log.info("Setting the consulBaseURL for Cache -- " + consulBaseURL);
-        log.info("Setting the consulPrefix for Cache -- " + consulPrefix);
+            String configFileName = System.getProperty("dynoConfigFileName");
 
-        //    String configFileName = System.getProperty("dynoConfigFileName");
+            if (StringUtils.isEmpty(configFileName))
+                configFileName = "dyno-config.yml";
 
-        if (StringUtils.isEmpty(configFileName))
-            configFileName = "dyno-config.yml";
-
-        log.info("Setting the dynoConfigFileName for Cache -- " + configFileName);
-        if (isRedisConfigured(consulPrefix, consulBaseURL, configFileName)) {
-            try {
-                client = new RedisClient(consulBaseURL,
-                        consulPrefix, configFileName);
-                log.debug("Remote Redis cache initialize successfully.");
-            } catch (Exception ex) {
-                throw new RedisException(RedisErrorCode.REDIS_CONFIGURATION_EXCEPTION, ex);
+            log.info("Setting the dynoConfigFileName for Cache -- " + configFileName);
+            if (isRedisConfigured(consulPrefix, consulBaseURL, configFileName)) {
+                try {
+                    client = new RedisClient(consulBaseURL,
+                            consulPrefix, configFileName);
+                    log.debug("Remote Redis cache initialize successfully.");
+                } catch (Exception ex) {
+                    throw new RedisException(RedisErrorCode.REDIS_CONFIGURATION_EXCEPTION, ex);
+                }
+            } else {
+                log.info("Redis may not require or not configured properly");
             }
-        } else {
-            log.info("Redis may not require or not configured properly");
         }
+
 
     }
 
@@ -72,8 +68,8 @@ public class CacheManager {
     }
 
     public Cache getCache(CacheEnum cacheConstant, String prefix) {
-        if (cacheConstant.getCache().equalsIgnoreCase(CacheEnum.REMOTE.getCache())) {
-            return new RedisCache(GLOBAL_PREFIX.concat(prefix == null ? "" : prefix), client);
+        if (cacheConstant.getCache().equalsIgnoreCase(CacheEnum.REMOTE.getCache()) && null != client) {
+            return new RedisCache(GLOBAL_PREFIX.concat(prefix == null ? "" : prefix), client.subscribe());
         } else
             return null;
     }
