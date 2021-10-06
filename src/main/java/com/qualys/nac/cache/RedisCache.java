@@ -1,12 +1,10 @@
 package com.qualys.nac.cache;
 
-import com.netflix.dyno.connectionpool.exception.DynoException;
-import com.netflix.dyno.jedis.DynoJedisClient;
-import com.netflix.dyno.jedis.DynoJedisPipeline;
 import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
+import com.qualys.platform.client.commands.Command;
+import com.qualys.platform.client.core.RedisClient;
 import lombok.extern.slf4j.Slf4j;
-import redis.clients.jedis.Response;
 
 import java.util.List;
 import java.util.Map;
@@ -15,11 +13,11 @@ import java.util.Set;
 @Slf4j
 public class RedisCache implements Cache {
 
-    private DynoJedisClient client = null;
+    private Command command;
     private String KEY_PREFIX;
 
-    public RedisCache(String cachePrefix, DynoJedisClient dynoJedisClient) throws RedisException {
-        client = dynoJedisClient;
+    public RedisCache(String cachePrefix, RedisClient redisClient) throws RedisException {
+        command = redisClient.subscribe();
         KEY_PREFIX = cachePrefix;
     }
 
@@ -28,9 +26,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.get((KEY_PREFIX + k).trim());
+            return command.get((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (IllegalArgumentException | IllegalStateException e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -46,7 +44,7 @@ public class RedisCache implements Cache {
                 prefixedKeys[i] = (KEY_PREFIX + keys[i]).trim();
             }
 
-            return client.mget(prefixedKeys);
+            return command.mget(prefixedKeys);
         } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
@@ -57,9 +55,9 @@ public class RedisCache implements Cache {
         if (k == null || v == null || k.isEmpty())
             return null;
         try {
-            return client.set((KEY_PREFIX + k).trim(), v);
+            return command.set((KEY_PREFIX + k).trim(), v);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -70,9 +68,9 @@ public class RedisCache implements Cache {
         if (k == null || v == null || k.isEmpty())
             return null;
         try {
-            return client.setex((KEY_PREFIX + k).trim(), seconds, v);
+            return command.setex((KEY_PREFIX + k).trim(), seconds, v);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -82,9 +80,9 @@ public class RedisCache implements Cache {
         if (k == null || v == null || k.isEmpty())
             return null;
         try {
-            return client.hmset((KEY_PREFIX + k).trim(), v);
+            return command.hmset((KEY_PREFIX + k).trim(), v);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -94,9 +92,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || field == null || field.isEmpty() || value == null)
             return null;
         try {
-            return client.hset((KEY_PREFIX + k).trim(), field, value);
+            return command.hset((KEY_PREFIX + k).trim(), field, value);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -106,9 +104,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.hgetAll((KEY_PREFIX + k).trim());
+            return command.hgetAll((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -118,8 +116,8 @@ public class RedisCache implements Cache {
             return;
 
         try {
-            client.hdel((KEY_PREFIX + partitionKey).trim(), fieldKeys);
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            command.hdel((KEY_PREFIX + partitionKey).trim(), fieldKeys);
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -129,9 +127,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || f == null || f.isEmpty())
             return null;
         try {
-            return client.hget((KEY_PREFIX + k).trim(), f);
+            return command.hget((KEY_PREFIX + k).trim(), f);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -141,9 +139,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.hmget((KEY_PREFIX + k).trim(), fields);
+            return command.hmget((KEY_PREFIX + k).trim(), fields);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -153,8 +151,8 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || null == field || field.isEmpty())
             return null;
         try {
-            return client.hincrBy((KEY_PREFIX + k).trim(), field, value);
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            return command.hincrBy((KEY_PREFIX + k).trim(), field, value);
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -165,9 +163,9 @@ public class RedisCache implements Cache {
             return null;
         try {
 
-            return client.sadd((KEY_PREFIX + k).trim(), members);
+            return command.sadd((KEY_PREFIX + k).trim(), members);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -177,13 +175,10 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || members.length <= 0)
             return null;
         try {
-            DynoJedisPipeline pipeline = client.pipelined();
-            Response<Long> delResponse = pipeline.del((KEY_PREFIX + k).trim());
-            Response<Long> addResponse = pipeline.sadd((KEY_PREFIX + k).trim(), members);
-            pipeline.sync();
-            return addResponse.get();
+            command.del((KEY_PREFIX + k).trim());
+            return command.sadd((KEY_PREFIX + k).trim(), members);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -193,9 +188,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || null == member)
             return null;
         try {
-            return client.sismember((KEY_PREFIX + k).trim(), member);
+            return command.sismember((KEY_PREFIX + k).trim(), member);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -205,9 +200,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.srandmember((KEY_PREFIX + k).trim());
+            return command.srandmember((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -217,9 +212,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.spop((KEY_PREFIX + k).trim());
+            return command.spop((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -229,9 +224,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.scard((KEY_PREFIX + k).trim());
+            return command.scard((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -241,9 +236,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.smembers((KEY_PREFIX + k).trim());
+            return command.smembers((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -254,8 +249,8 @@ public class RedisCache implements Cache {
             return null;
         }
         try {
-            return client.srem((KEY_PREFIX + k).trim(), members);
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            return command.srem((KEY_PREFIX + k).trim(), members);
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.getInstance("4005", "RedisException occurred while " +
                     "removing the members from set."), e);
         }
@@ -264,8 +259,8 @@ public class RedisCache implements Cache {
     @Override
     public Boolean exists(String k) throws RedisException {
         try {
-            return client.exists((KEY_PREFIX + k).trim());
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            return command.exists((KEY_PREFIX + k).trim());
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -275,8 +270,8 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return 0L;
         try {
-            return client.del((KEY_PREFIX + k).trim());
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            return command.del((KEY_PREFIX + k).trim());
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -290,8 +285,8 @@ public class RedisCache implements Cache {
             for (int i = 0; i < keys.length; i++) {
                 prefixedKeys[i] = (KEY_PREFIX + keys[i]).trim();
             }
-            return client.del(prefixedKeys);
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            return command.del(prefixedKeys);
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -299,7 +294,7 @@ public class RedisCache implements Cache {
     @Override
     public void stop() {
 
-        client.stopClient();
+        command.unsubscribe();
     }
 
     @Override
@@ -313,8 +308,8 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || seconds < -1)
             return 0L;
         try {
-            return client.expire((KEY_PREFIX + k).trim(), seconds);
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            return command.expire((KEY_PREFIX + k).trim(), seconds);
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -324,8 +319,8 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || unixTime <= 0L)
             return 0L;
         try {
-            return client.expireAt((KEY_PREFIX + k).trim(), unixTime);
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+            return command.expireAt((KEY_PREFIX + k).trim(), unixTime);
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -335,9 +330,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || strings.length <= 0)
             return null;
         try {
-            return client.rpush((KEY_PREFIX + k).trim(), strings);
+            return command.rpush((KEY_PREFIX + k).trim(), strings);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -347,9 +342,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || strings.length <= 0)
             return null;
         try {
-            return client.lpush((KEY_PREFIX + k).trim(), strings);
+            return command.lpush((KEY_PREFIX + k).trim(), strings);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -360,9 +355,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.lpop((KEY_PREFIX + k).trim());
+            return command.lpop((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -372,9 +367,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.lrange((KEY_PREFIX + k).trim(), start, end);
+            return command.lrange((KEY_PREFIX + k).trim(), start, end);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -384,9 +379,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.lrem((KEY_PREFIX + k).trim(), count, value);
+            return command.lrem((KEY_PREFIX + k).trim(), count, value);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -396,9 +391,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.llen((KEY_PREFIX + k).trim());
+            return command.llen((KEY_PREFIX + k).trim());
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
@@ -408,9 +403,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || scoreMembers.size() <= 0)
             return null;
         try {
-            return client.zadd((KEY_PREFIX + k).trim(), scoreMembers);
+            return command.zadd((KEY_PREFIX + k).trim(), scoreMembers);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_WRITE_EXCEPTION, e);
         }
     }
@@ -420,9 +415,9 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty())
             return null;
         try {
-            return client.zrange((KEY_PREFIX + k).trim(), start, end);
+            return command.zrange((KEY_PREFIX + k).trim(), start, end);
 
-        } catch (IllegalArgumentException | IllegalStateException | DynoException e) {
+        } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
     }
