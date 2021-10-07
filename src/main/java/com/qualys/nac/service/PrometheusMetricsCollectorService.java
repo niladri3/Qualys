@@ -2,20 +2,18 @@ package com.qualys.nac.service;
 
 import com.qualys.common.logging.service.Logger;
 import com.qualys.common.logging.service.LoggingService;
-import com.qualys.libraries.dynomite.metrics.prometheus.GenericMetrics;
-import com.qualys.libraries.dynomite.metrics.prometheus.PrometheusMetricObserver;
+import com.qualys.platform.client.commands.Command;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.search.MeterNotFoundException;
 import io.micrometer.core.instrument.search.Search;
 import io.prometheus.client.Counter;
-import io.prometheus.client.Gauge;
+import io.prometheus.client.Summary;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
-import java.util.Iterator;
 
 @Service
 @EnableScheduling
@@ -23,7 +21,11 @@ public class PrometheusMetricsCollectorService {
 
     @Autowired
     private LoggingService loggingService;
+
     private Logger logger;
+
+    @Autowired
+    private Command command;
 
     private MeterRegistry meterRegistry;
 
@@ -31,10 +33,9 @@ public class PrometheusMetricsCollectorService {
         this.meterRegistry = meterRegistry;
     }
 
-    private PrometheusMetricObserver prometheusMetricObserver = new PrometheusMetricObserver("");
-
     @PostConstruct
     public void init() {
+
         logger = loggingService.getLogger(this.getClass());
     }
 
@@ -42,12 +43,9 @@ public class PrometheusMetricsCollectorService {
             fixedRateString = "${scheduler.prometheusMetricObserver.fixedDelay:60000}")
     protected void reportMetrics() {
 
-        Iterator<GenericMetrics> metrics = (Iterator<GenericMetrics>) prometheusMetricObserver.getMetrics();
-        while (metrics.hasNext()) {
-            GenericMetrics map = metrics.next();
-
+        command.getMetrics().forEach((k, v) -> {
             try {
-                Search search = meterRegistry.find(map.getPrefix());
+                Search search = meterRegistry.find((String) k);
                 if (null != search && (null != search.counter() || null != search.gauge())) {
                     meterRegistry.remove(search.meter());
                 }
@@ -55,13 +53,16 @@ public class PrometheusMetricsCollectorService {
 
             }
 
-            if (map.getName() instanceof Gauge) {
-                meterRegistry.gauge(map.getPrefix(), ((Long) map.getValue()).doubleValue());
-            } else if (map.getName() instanceof Counter) {
-                meterRegistry.counter(map.getPrefix()).increment((long) map.getValue());
+            if (v instanceof Counter) {
+                Counter counter = (Counter) v;
+                meterRegistry.counter((String) k).increment((long) counter.get());
             }
-            logger.debug(map.getPrefix() + ":" + map.getValue());
-        }
+            if (v instanceof Summary) {
+                Summary summary = (Summary) v;
+                meterRegistry.gauge((String) k, (long) summary.get().count);
+            }
+        });
     }
-
 }
+
+
