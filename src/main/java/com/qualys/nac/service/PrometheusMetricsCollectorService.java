@@ -24,7 +24,7 @@ public class PrometheusMetricsCollectorService {
 
     private Logger logger;
 
-    @Autowired
+    @Autowired(required = false)
     private Command command;
 
     private MeterRegistry meterRegistry;
