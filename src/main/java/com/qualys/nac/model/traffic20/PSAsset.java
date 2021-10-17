@@ -3,6 +3,7 @@ package com.qualys.nac.model.traffic20;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.*;
+import com.qualys.nac.model.traffic20.otprotocol.HoneywellCeentcomm;
 import com.qualys.nac.model.traffic20.otprotocol.MetasysPrivateMessage;
 import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
 import com.qualys.nac.model.traffic20.protocol.CDP;
@@ -75,6 +76,7 @@ public class PSAsset {
     private Toyopuc toyopuc;
     private MicrosoftDiscoveryProtocol microsoftdiscoveryprotocol;
     private MetasysPrivateMessage metasysprivatemessage;
+    private HoneywellCeentcomm honeywellceentcomm;
 
     private Kerberos krb;
     private NetBIOS netbios;
