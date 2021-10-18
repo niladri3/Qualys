@@ -23,7 +23,7 @@
         <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
-        <libraries-dynomite.version>1.13.1</libraries-dynomite.version>
+        <libraries-dynomite.version>1.13.2-SNAPSHOT</libraries-dynomite.version>
         <springboot-actuator-version>2.4.8</springboot-actuator-version>
         <logstash.logback.encoder>4.9</logstash.logback.encoder>
         <ch.qos.logback.version>1.2.3</ch.qos.logback.version>
