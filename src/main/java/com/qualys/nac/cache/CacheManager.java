@@ -4,8 +4,10 @@ import com.orbitz.consul.Consul;
 import com.orbitz.consul.KeyValueClient;
 import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
+import com.qualys.platform.client.commands.Command;
 import com.qualys.platform.client.core.RedisClient;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
@@ -23,6 +25,15 @@ public class CacheManager {
     private String consulPrefix;
 
     private String configFileName;
+
+    private Command command;
+
+
+    @Value("${redisUsername}")
+    private String username;
+
+    @Value("${redisPassword}")
+    private String password;
 
     public CacheManager() throws RedisException {
         String consulHost = System.getProperty("spring.cloud.consul.host");
@@ -48,6 +59,7 @@ public class CacheManager {
                 try {
                     client = new RedisClient(consulBaseURL,
                             consulPrefix, configFileName);
+                    command = client.subscribe(username, password);
                     log.debug("Remote Redis cache initialize successfully.");
                 } catch (Exception ex) {
                     throw new RedisException(RedisErrorCode.REDIS_CONFIGURATION_EXCEPTION, ex);
@@ -68,8 +80,8 @@ public class CacheManager {
     }
 
     public Cache getCache(CacheEnum cacheConstant, String prefix) {
-        if (cacheConstant.getCache().equalsIgnoreCase(CacheEnum.REMOTE.getCache()) && null != client) {
-            return new RedisCache(GLOBAL_PREFIX.concat(prefix == null ? "" : prefix), client.subscribe());
+        if (cacheConstant.getCache().equalsIgnoreCase(CacheEnum.REMOTE.getCache()) && null != command) {
+            return new RedisCache(GLOBAL_PREFIX.concat(prefix == null ? "" : prefix), command);
         } else
             return null;
     }
