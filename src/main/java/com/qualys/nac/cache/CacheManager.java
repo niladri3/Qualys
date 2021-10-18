@@ -29,10 +29,10 @@ public class CacheManager {
     private Command command;
 
 
-    @Value("${redisUsername}")
+    @Value("${redisUsername : null}")
     private String username;
 
-    @Value("${redisPassword}")
+    @Value("${redisPassword : null}")
     private String password;
 
     public CacheManager() throws RedisException {
