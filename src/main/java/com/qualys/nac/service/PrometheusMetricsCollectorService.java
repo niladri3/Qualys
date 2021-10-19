@@ -61,7 +61,8 @@ public class PrometheusMetricsCollectorService {
             }
             if (v instanceof Summary) {
                 Summary summary = (Summary) v;
-                meterRegistry.gauge((String) k, summary.get().quantiles.get(0.9));
+				meterRegistry.gauge((String) k+"_90th", summary.get().quantiles.get(0.90));
+				meterRegistry.gauge((String) k+"_95th", summary.get().quantiles.get(0.95));
             }
         });
     }
