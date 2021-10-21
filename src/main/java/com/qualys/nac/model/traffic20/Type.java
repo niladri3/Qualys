@@ -43,5 +43,6 @@ public final class Type {
     public static final String TOYOPUC = "toyopuc";
     public static final String MICROSOFT_DISCOVERY_PROTOCOL = "microsoftdiscoveryprotocol";
     public static final String METASYS_PRIVATE_MESSAGE = "metasysprivatemessage";
+    public static final String PROCONOS = "proconos";
     public static final String HONEYWELL_CEENTCOMM = "honeywellceentcomm";
 }
