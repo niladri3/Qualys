@@ -78,7 +78,7 @@ public class PSAsset {
     private MicrosoftDiscoveryProtocol microsoftdiscoveryprotocol;
     private MetasysPrivateMessage metasysprivatemessage;
     private Proconos proconos;
-    private HoneywellCeentcomm honeywellceentcomm;
+    private HoneywellCeentcomm honeywellCeentcomm;
 
     private Kerberos krb;
     private NetBIOS netbios;
