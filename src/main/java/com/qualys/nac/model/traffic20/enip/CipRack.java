@@ -15,10 +15,10 @@ import java.util.Map;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Rack {
+public class CipRack {
     private Integer rackNo;
     /**
      * Key of Map is "slot<slotNo>", for e.g. slot0, slot1
      */
-    private Map<String, Slot> slots;
+    private Map<String, CipSlot> slots;
 }

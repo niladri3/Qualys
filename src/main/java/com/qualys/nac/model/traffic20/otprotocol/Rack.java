@@ -1,4 +1,4 @@
-package com.qualys.nac.model.traffic20.profinet;
+package com.qualys.nac.model.traffic20.otprotocol;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -15,10 +15,10 @@ import java.util.Map;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class ProfinetRack {
+public class Rack {
     private Integer rackNo;
     /**
      * Key of Map is "slot<slotNo>", for e.g. slot0, slot1
      */
-    private Map<String, ProfinetSlot> slots;
+    private Map<String, Slot> slots;
 }
