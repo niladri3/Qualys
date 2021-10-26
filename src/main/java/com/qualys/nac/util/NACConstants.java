@@ -76,6 +76,7 @@ public class NACConstants {
     public static final String MICROSOFT_DISCOVERY_PROTOCOL = "Microsoft Discovery Protocol";
     public static final String METASYS_PRIVATE_MESSAGE = "Metasys Private Message";
     public static final String PROCONOS = "Proconos";
+    public static final String HONEYWELL_CEENTCOMM = "Honeywell Ceentcomm";
     /**
      * OT Protocol Constants ends here
      */

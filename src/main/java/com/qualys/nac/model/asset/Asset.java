@@ -7,6 +7,7 @@ import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.management.network.Network;
 import com.qualys.nac.model.traffic20.*;
+import com.qualys.nac.model.traffic20.otprotocol.HoneywellCeentcomm;
 import com.qualys.nac.model.traffic20.otprotocol.MetasysPrivateMessage;
 import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
 import com.qualys.nac.model.traffic20.otprotocol.Proconos;
@@ -126,6 +127,7 @@ public class Asset {
     private MicrosoftDiscoveryProtocol microsoftdiscoveryprotocol;
     private MetasysPrivateMessage metasysprivatemessage;
     private Proconos proconos;
+    private HoneywellCeentcomm honeywellCeentcomm;
 
 
     private Set<Network> networks;
