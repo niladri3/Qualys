@@ -16,7 +16,7 @@ import java.util.Map;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Slot {
+public class CipSlot {
     private Integer slotNo;
 
     private Map<String, AssetAttribute> vendorId;

@@ -9,6 +9,7 @@ import io.micrometer.core.instrument.search.Search;
 import io.prometheus.client.Counter;
 import io.prometheus.client.Summary;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -17,6 +18,7 @@ import javax.annotation.PostConstruct;
 
 @Service
 @EnableScheduling
+@ConditionalOnBean(value = Command.class)
 public class PrometheusMetricsCollectorService {
 
     @Autowired
@@ -59,7 +61,8 @@ public class PrometheusMetricsCollectorService {
             }
             if (v instanceof Summary) {
                 Summary summary = (Summary) v;
-                meterRegistry.gauge((String) k, (long) summary.get().count);
+				meterRegistry.gauge((String) k+"_90th", summary.get().quantiles.get(0.90));
+				meterRegistry.gauge((String) k+"_95th", summary.get().quantiles.get(0.95));
             }
         });
     }
