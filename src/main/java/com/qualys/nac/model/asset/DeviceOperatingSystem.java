@@ -87,6 +87,10 @@ public class DeviceOperatingSystem {
     private String unitAddress;
     private String slaveAddress;
     private String additionalModelInfo;
+    private String uniqueIdentifier;
+    private String firmwarePatch;
+    private String bootVersion;
+    private String bootPatch;
     //PSC-3504
     private String cookedUp;
 
