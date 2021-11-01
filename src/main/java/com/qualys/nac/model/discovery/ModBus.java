@@ -24,5 +24,6 @@ public class ModBus {
     private Map<String,AssetAttribute> productName;
     private Map<String,AssetAttribute> modelName;
     private Map<String,AssetAttribute> userApplicationName;
+    private Map<String,AssetAttribute> hardwareId;
 
 }
