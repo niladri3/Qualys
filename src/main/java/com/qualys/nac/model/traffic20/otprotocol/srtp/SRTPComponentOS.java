@@ -6,6 +6,7 @@ import com.qualys.nac.model.asset.DeviceOperatingSystem;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
 import lombok.*;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Set;
 
@@ -23,13 +24,15 @@ public class SRTPComponentOS {
     private Device device;
     private Set<Device> probableDevices;
     private String uniqueIdentifier;
+    private Integer slotNo;
     private Set<String> osProtocols;
     private Set<String> deviceProtocols;
 
     public static SRTPComponentOS formSRTPComponentDeviceOS(DeviceOperatingSystem deviceOperatingSystem) {
 
-        if (null == deviceOperatingSystem || null == deviceOperatingSystem.getUniqueIdentifier() ||
-                null == deviceOperatingSystem.getOperatingSystem()) {
+        if (null == deviceOperatingSystem ||
+                StringUtils.isEmpty(deviceOperatingSystem.getUniqueIdentifier()) || null == deviceOperatingSystem.getSlotNo() ||
+                (null == deviceOperatingSystem.getOperatingSystem() && null == deviceOperatingSystem.getDevice())) {
 
             return null;
 
@@ -37,6 +40,7 @@ public class SRTPComponentOS {
 
         return SRTPComponentOS.builder()
                 .uniqueIdentifier(deviceOperatingSystem.getUniqueIdentifier())
+                .slotNo(deviceOperatingSystem.getSlotNo())
                 .os(deviceOperatingSystem.getOperatingSystem())
                 .probableOS(deviceOperatingSystem.getProbableOperatingSystems())
                 .device(deviceOperatingSystem.getDevice())
