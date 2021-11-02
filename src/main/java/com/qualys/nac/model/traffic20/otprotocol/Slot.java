@@ -27,4 +27,8 @@ public class Slot {
     private String description;
     private String relationship;
     private String modelName;
+    private String model;
+    private String firmwarePatch;
+    private String bootVersion;
+    private String bootPatch;
 }

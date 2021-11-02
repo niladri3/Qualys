@@ -45,4 +45,5 @@ public final class Type {
     public static final String METASYS_PRIVATE_MESSAGE = "metasysprivatemessage";
     public static final String PROCONOS = "proconos";
     public static final String HONEYWELL_CEENTCOMM = "honeywellCeentcomm";
+    public static final String SRTP = "srtp";
 }
