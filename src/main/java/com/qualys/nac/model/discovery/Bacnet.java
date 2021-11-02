@@ -32,5 +32,7 @@ public class Bacnet {
     private Map<String, AssetAttribute> physicalMac;
     private Map<String, AssetAttribute> deviceType;
     private String hostname;
+    private Map<String, AssetAttribute> serialNumber;
+    private Map<String, AssetAttribute> uuid;
 
 }
