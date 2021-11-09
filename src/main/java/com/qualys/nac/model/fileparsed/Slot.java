@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Map;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -21,7 +23,7 @@ public class Slot {
     private String UUID;
     private String moduleName;
     private String deviceType;
-    private FileExtension fileExtension;
+    private Map<String, String> extensionAttrs;
     private String manufacturer;
     private String relationship;
     private String ipAddress;

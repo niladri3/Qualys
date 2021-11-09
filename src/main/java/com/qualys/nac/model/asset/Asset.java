@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
+import com.qualys.nac.model.Source;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.management.network.Network;
 import com.qualys.nac.model.traffic20.*;
@@ -128,4 +129,5 @@ public class Asset {
 
     private Set<Network> networks;
     private String networkUuid;
+    private Source source;
 }

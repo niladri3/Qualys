@@ -14,8 +14,9 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 
-public class FileParsedAsset {
-    private String filePathToCeph;
+public class FileParsedAssets {
+    private String cephFileName;
+    private String cephBucketName;
     private File file;
     private EngineeringTool engineeringTool;
     private Map<String, Device> devices;

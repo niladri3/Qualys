@@ -26,4 +26,5 @@ public class NetworkInterface {
     private Set<String> dnsServers;
     private Network network;
     private String source;
+    private String subnetMask;
 }

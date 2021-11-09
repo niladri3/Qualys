@@ -23,7 +23,7 @@ public class Device {
     private String deviceType;
     private String ipAddress;
     private String manufacturer;
-    private FileExtension fileExtension;
+    private Map<String, String> extensionAttrs;
     private Map<String, Rack> racks;
     private Map<String, Component> components;
     private String firmwareVersion;

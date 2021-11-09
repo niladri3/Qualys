@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
+import java.util.Map;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
@@ -16,6 +18,6 @@ public class Component {
     private String subSlotNo;
     private String UUID;
     private String moduleName;
-    private FileExtension fileExtension;
+    private Map<String, String> extensionAttrs;
 
 }

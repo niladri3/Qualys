@@ -21,6 +21,6 @@ public class Rack {
     private String firmwareVersion;
     private String vendorName;
     private String deviceType;
-    private FileExtension fileExtension;
+    private Map<String, String> extensionAttrs;
     private String manufacturer;
 }
