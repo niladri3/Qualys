@@ -49,6 +49,7 @@ public class NACConstants {
     public static final String OT_PROTOCOL_NAME_SEPARATOR = ",";
     public static final String SPACE_SEPARATOR = " ";
     public static final String PROTOCOL_COLON_SEPARATOR = ": ";
+    public static final String FIRMWARE_VERSION_AND_PATCH_SEPARATOR = ":";
     public static final String BACNET = "BACnet";
     public static final String S7 = "S7";
     public static final String S7PLUS = "S7 Comm Plus";
@@ -77,6 +78,7 @@ public class NACConstants {
     public static final String METASYS_PRIVATE_MESSAGE = "Metasys Private Message";
     public static final String PROCONOS = "Proconos";
     public static final String HONEYWELL_CEENTCOMM = "Honeywell Ceentcomm";
+    public static final String SRTP = "SRTP";
     /**
      * OT Protocol Constants ends here
      */
