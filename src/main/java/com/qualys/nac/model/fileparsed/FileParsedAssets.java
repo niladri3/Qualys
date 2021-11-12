@@ -15,6 +15,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 
 public class FileParsedAssets {
+    private String customerUuid;
     private String cephFileName;
     private String cephBucketName;
     private File file;
