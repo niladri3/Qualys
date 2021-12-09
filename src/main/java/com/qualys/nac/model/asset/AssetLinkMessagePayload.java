@@ -29,6 +29,10 @@ public class AssetLinkMessagePayload {
 
     private Long timestamp;
 
+    private String fileHash;
+
+    private String deviceUuid;
+
 
     @Override
     public String toString() {
