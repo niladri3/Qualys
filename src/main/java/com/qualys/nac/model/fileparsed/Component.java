@@ -14,10 +14,11 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Component {
-    private String slotNo;
-    private String subSlotNo;
+    private Integer slotNo;
+    private Integer subSlotNo;
     private String UUID;
     private String moduleName;
+    private String relationship;
     private Map<String, String> extensionAttrs;
 
 }

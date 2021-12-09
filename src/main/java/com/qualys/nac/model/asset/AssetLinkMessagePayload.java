@@ -3,6 +3,7 @@ package com.qualys.nac.model.asset;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.Source;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -32,6 +33,8 @@ public class AssetLinkMessagePayload {
     private String fileHash;
 
     private String deviceUuid;
+
+    private Source source;
 
 
     @Override
