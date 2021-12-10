@@ -16,7 +16,7 @@ import java.util.Map;
 public class Slot {
 
     private Integer slotNo;
-    private String trueSlotNo;
+    private Integer trueSlotNo;
     private String catalogNumber;
     private String majorRevision;
     private String minorRevision;
