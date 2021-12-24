@@ -326,6 +326,12 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
             <version>${springboot-actuator-version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.logging.log4j</groupId>
+                    <artifactId>log4j-to-slf4j</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
@@ -353,11 +359,11 @@
         </dependency>
 
         <!-- https://mvnrepository.com/artifact/io.prometheus/client -->
-         <dependency>
-             <groupId>io.prometheus</groupId>
-             <artifactId>simpleclient</artifactId>
-             <version>0.9.0</version>
-         </dependency>
+        <dependency>
+            <groupId>io.prometheus</groupId>
+            <artifactId>simpleclient</artifactId>
+            <version>0.9.0</version>
+        </dependency>
 
 
     </dependencies>
