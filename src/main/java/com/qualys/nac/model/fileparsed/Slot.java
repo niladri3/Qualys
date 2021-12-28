@@ -27,9 +27,14 @@ public class Slot {
     private String manufacturer;
     private String relationship;
     private String ipAddress;
+    private String ipAddress1;
+    private String ipAddress2;
     private String firmwareVersion;
     private String modelName;
     private String vendorName;
     private String slotWidth;
     private String gatewayIp;
+    private String subnetMask;
+    private String subnetMask1;
+    private String subnetMas2;
 }

@@ -25,6 +25,5 @@ public class NetworkInterface {
     private List<String> gatewayIp;
     private Set<String> dnsServers;
     private Network network;
-    private String source;
     private String subnetMask;
 }
