@@ -36,5 +36,5 @@ public class Slot {
     private String gatewayIp;
     private String subnetMask;
     private String subnetMask1;
-    private String subnetMas2;
+    private String subnetMask2;
 }
