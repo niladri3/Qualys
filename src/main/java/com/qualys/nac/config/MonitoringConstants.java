@@ -36,8 +36,6 @@ public class MonitoringConstants {
     //IP Release Event and Delete Event metrics
     public static final String IP_RELEASE_EVENT_REPORTED = "ip" + NAME_SEPARATOR + "release" + NAME_SEPARATOR + "event";
     public static final String DELETE_EVENT_REPORTED = "delete" + NAME_SEPARATOR + "event";
-    public static final String ASSET_LINK_EVENT_REPORTED = "asset" + NAME_SEPARATOR + "link" + NAME_SEPARATOR + "event";
-
 
     // Redis
     public static final String REDIS_PREFIX = "redis";
