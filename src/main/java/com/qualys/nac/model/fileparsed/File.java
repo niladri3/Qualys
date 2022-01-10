@@ -17,7 +17,7 @@ public class File {
     private String hash1;
     private String fileName;
     private String extension;
-    private Long timestamp;
+    private Long timeStamp;
     private String fileManufacturer;
     private String hash2;
     private String fileVersion;
