@@ -29,6 +29,7 @@ public class Slot {
     private String ipAddress;
     private String ipAddress1;
     private String ipAddress2;
+    private String firmwareRevision;
     private String firmwareVersion;
     private String modelName;
     private String vendorName;

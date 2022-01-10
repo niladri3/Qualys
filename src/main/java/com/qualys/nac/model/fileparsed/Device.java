@@ -27,6 +27,7 @@ public class Device {
     private Map<String, Rack> racks;
     private Map<String, Component> components;
     private String firmwareVersion;
+    private String firmwareRevision;
     private String subnetMask;
     private String gatewayIp;
     private String modelName;
