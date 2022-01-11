@@ -1,12 +1,13 @@
 package com.qualys.nac.cache;
 
-import com.netflix.dyno.jedis.DynoJedisClient;
 import com.orbitz.consul.Consul;
 import com.orbitz.consul.KeyValueClient;
 import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
-import com.qualys.libraries.dynomite.client.DynomiteClient;
+import com.qualys.platform.client.commands.Command;
+import com.qualys.platform.client.core.RedisClient;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
@@ -15,15 +16,31 @@ import org.springframework.util.StringUtils;
 public class CacheManager {
 
     private static final String GLOBAL_PREFIX = "NAC-";
-    private static DynoJedisClient client = null;
+
+    private static RedisClient client = null;
+    private String consulHost;
+
+    private String consulPort;
+
+    private String consulPrefix;
+
+    private String configFileName;
+
+    private Command command;
+
+
+    @Value("${redisUsername : null}")
+    private String username;
+
+    @Value("${redisPassword : null}")
+    private String password;
 
     public CacheManager() throws RedisException {
         String consulHost = System.getProperty("spring.cloud.consul.host");
         log.info("consulHost System Property value is -- " + consulHost);
-
-        if (consulHost != null) {
+        if (null != consulHost) {
             String consulPort = System.getProperty("spring.cloud.consul.port");
-            if(consulPort == null)
+            if (consulPort == null)
                 consulPort = "80";
 
             String consulBaseURL = "http://" + consulHost + ":" + consulPort;
@@ -34,14 +51,15 @@ public class CacheManager {
 
             String configFileName = System.getProperty("dynoConfigFileName");
 
-            if(StringUtils.isEmpty(configFileName))
+            if (StringUtils.isEmpty(configFileName))
                 configFileName = "dyno-config.yml";
 
             log.info("Setting the dynoConfigFileName for Cache -- " + configFileName);
-            if(isRedisConfigured(consulPrefix, consulBaseURL, configFileName)) {
+            if (isRedisConfigured(consulPrefix, consulBaseURL, configFileName)) {
                 try {
-                    client = new DynomiteClient.Builder().withConsulConfiguration(consulBaseURL,
-                            consulPrefix, configFileName).build().getRedisClient();
+                    client = new RedisClient(consulBaseURL,
+                            consulPrefix, configFileName);
+                    command = client.subscribe(username, password);
                     log.debug("Remote Redis cache initialize successfully.");
                 } catch (Exception ex) {
                     throw new RedisException(RedisErrorCode.REDIS_CONFIGURATION_EXCEPTION, ex);
@@ -50,6 +68,8 @@ public class CacheManager {
                 log.info("Redis may not require or not configured properly");
             }
         }
+
+
     }
 
     private boolean isRedisConfigured(String consulPrefix, String consulBaseURL, String configFileName) {
@@ -60,8 +80,8 @@ public class CacheManager {
     }
 
     public Cache getCache(CacheEnum cacheConstant, String prefix) {
-        if (cacheConstant.getCache().equalsIgnoreCase(CacheEnum.REMOTE.getCache())) {
-            return new RedisCache(GLOBAL_PREFIX.concat(prefix == null ? "" : prefix), client);
+        if (cacheConstant.getCache().equalsIgnoreCase(CacheEnum.REMOTE.getCache()) && null != command) {
+            return new RedisCache(GLOBAL_PREFIX.concat(prefix == null ? "" : prefix), command);
         } else
             return null;
     }
