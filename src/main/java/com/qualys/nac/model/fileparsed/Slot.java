@@ -32,7 +32,6 @@ public class Slot {
     private String firmwareRevision;
     private String firmwareVersion;
     private String modelName;
-    private String vendorName;
     private String slotWidth;
     private String gatewayIp;
     private String subnetMask;
