@@ -33,6 +33,12 @@ public class MonitoringConstants {
             + "COMMIT_FAILURES";
     //-------------------------------------------------------------------------------
 
+    //IP Release Event and Delete Event metrics
+    public static final String IP_RELEASE_EVENT_REPORTED = "ip" + NAME_SEPARATOR + "release" + NAME_SEPARATOR + "event";
+    public static final String DELETE_EVENT_REPORTED = "delete" + NAME_SEPARATOR + "event";
+    public static final String ASSET_LINK_EVENT_REPORTED = "asset" + NAME_SEPARATOR + "link" + NAME_SEPARATOR + "event";
+
+
     // Redis
     public static final String REDIS_PREFIX = "redis";
     public static final String REDIS_WRITE_FAILURES = REDIS_PREFIX + MonitoringConstants.NAME_SEPARATOR +
@@ -56,4 +62,6 @@ public class MonitoringConstants {
     public static final String CEPH_PREFIX = "ceph";
     public static final String CEPH_WRITE_FAILURES = CEPH_PREFIX + NAME_SEPARATOR + "WRITE_FAILURES";
     public static final String CEPH_READ_FAILURES = CEPH_PREFIX + NAME_SEPARATOR + "READ_FAILURES";
+
+
 }
