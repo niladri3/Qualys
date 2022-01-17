@@ -101,6 +101,7 @@ public class DeviceOperatingSystem {
     private String firmwarePatch;
     private String bootVersion;
     private String bootPatch;
+    private String componentKey;
     //PSC-3504
     private String cookedUp;
 
