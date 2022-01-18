@@ -37,6 +37,8 @@ public class Asset {
 
     private String leId;
 
+    private String fileHash;
+
     private String assetUuid;
 
     private String customerUuid;
@@ -100,6 +102,7 @@ public class Asset {
     private String vendorId;
     private Integer slotNo;
     private Integer rackNo;
+    private Integer trueSlotNo;
     private String serialNumber;
     private String unitAddress;
     private String slaveAddress;
