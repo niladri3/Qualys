@@ -108,6 +108,7 @@ public class Asset {
     private String firmwarePatch;
     private String bootVersion;
     private String bootPatch;
+    private String componentKey;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
