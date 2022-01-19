@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
+import com.qualys.nac.model.Source;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
@@ -34,6 +35,15 @@ public class DeviceOperatingSystem {
     private String hostname;
     private String address;
     private OSPredictor predictor;
+    /**
+     * Used for fileParsedAssets
+     */
+    private Source source;
+    private String deviceUuid;
+    private String fileHash;
+    private Integer subSlotNo;
+    private Integer trueSlotNo;
+
     /**
      * Protocol used to predict Operating System {@link OperatingSystem#getName()}
      */
@@ -91,6 +101,7 @@ public class DeviceOperatingSystem {
     private String firmwarePatch;
     private String bootVersion;
     private String bootPatch;
+    private String componentKey;
     //PSC-3504
     private String cookedUp;
 

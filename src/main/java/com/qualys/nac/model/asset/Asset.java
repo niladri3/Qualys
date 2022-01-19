@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
+import com.qualys.nac.model.Source;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.management.network.Network;
 import com.qualys.nac.model.traffic20.*;
@@ -13,8 +14,8 @@ import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
 import com.qualys.nac.model.traffic20.otprotocol.Proconos;
 import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
 import com.qualys.nac.model.traffic20.protocol.CDP;
-import lombok.Data;
 import lombok.*;
+import lombok.Data;
 
 import java.util.Map;
 import java.util.Set;
@@ -35,6 +36,8 @@ public class Asset {
     private EventType eventType;
 
     private String leId;
+
+    private String fileHash;
 
     private String assetUuid;
 
@@ -99,6 +102,7 @@ public class Asset {
     private String vendorId;
     private Integer slotNo;
     private Integer rackNo;
+    private Integer trueSlotNo;
     private String serialNumber;
     private String unitAddress;
     private String slaveAddress;
@@ -107,6 +111,7 @@ public class Asset {
     private String firmwarePatch;
     private String bootVersion;
     private String bootPatch;
+    private String componentKey;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
@@ -135,7 +140,8 @@ public class Asset {
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
 
-
     private Set<Network> networks;
     private String networkUuid;
+    private Source source;
+    private FileParsedAttr fileParsedAttrs;
 }

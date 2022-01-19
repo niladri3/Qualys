@@ -19,6 +19,11 @@ public class SpringContextUtil implements ApplicationContextAware {
         return applicationContext.getBean(serviceName);
     }
 
+    public static Object getBean(String beanName) {
+        return applicationContext.getBean(beanName);
+    }
+
+
     public static ObjectMapper getObjectMapper() {
         return applicationContext.getBean(ObjectMapper.class);
     }
