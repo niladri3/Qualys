@@ -6,5 +6,5 @@ package com.qualys.nac.model;
 public enum Source {
 
     NPS,
-    INDUSTRIAL_FILE
+    IPF
 }
