@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.asset.Pcap;
 import com.qualys.nac.model.asset.SuggestedChanges;
+import com.qualys.nac.model.asset.SystemValues;
 import lombok.*;
 
 @Builder
@@ -16,6 +17,7 @@ public class FeedbackPayload {
     private Long timestamp;
     private Boolean agrees;
     private Boolean isNew;
+    private SystemValues systemValues;
     private SuggestedChanges suggestedChanges;
     private Pcap pcap;
 
