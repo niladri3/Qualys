@@ -102,6 +102,7 @@ public class DeviceOperatingSystem {
     private String bootVersion;
     private String bootPatch;
     private String componentKey;
+    private String macAddressFromSignature;
     //PSC-3504
     private String cookedUp;
 
