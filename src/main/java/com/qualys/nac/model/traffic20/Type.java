@@ -46,4 +46,5 @@ public final class Type {
     public static final String PROCONOS = "proconos";
     public static final String HONEYWELL_CEENTCOMM = "honeywellCeentcomm";
     public static final String SRTP = "srtp";
+    public static final String TELNET = "telnet";
 }

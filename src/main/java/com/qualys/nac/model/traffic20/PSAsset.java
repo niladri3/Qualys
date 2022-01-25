@@ -3,10 +3,7 @@ package com.qualys.nac.model.traffic20;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.*;
-import com.qualys.nac.model.traffic20.otprotocol.HoneywellCeentcomm;
-import com.qualys.nac.model.traffic20.otprotocol.MetasysPrivateMessage;
-import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
-import com.qualys.nac.model.traffic20.otprotocol.Proconos;
+import com.qualys.nac.model.traffic20.otprotocol.*;
 import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
 import com.qualys.nac.model.traffic20.protocol.CDP;
 import com.qualys.nac.util.JSONUtil;
@@ -81,6 +78,7 @@ public class PSAsset {
     private Proconos proconos;
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
+    private Telnet telnet;
 
     private Kerberos krb;
     private NetBIOS netbios;
