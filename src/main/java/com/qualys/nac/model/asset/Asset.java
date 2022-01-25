@@ -103,6 +103,7 @@ public class Asset {
     private Integer slotNo;
     private Integer rackNo;
     private Integer trueSlotNo;
+    private Integer subSlotNo;
     private String serialNumber;
     private String unitAddress;
     private String slaveAddress;
