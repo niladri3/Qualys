@@ -90,6 +90,11 @@ public class PSAsset {
      */
     private Map<String, AssetAttribute> upnpData;
 
+    /**
+     * Qualys Cloud Agent Correlation Id will be reported in this param
+     */
+    private String qcaCorrelationId;
+
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
