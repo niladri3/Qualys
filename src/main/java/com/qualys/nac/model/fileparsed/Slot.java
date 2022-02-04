@@ -20,7 +20,7 @@ public class Slot {
     private String catalogNumber;
     private String majorRevision;
     private String minorRevision;
-    private String UUID;
+    private String uuid;
     private String moduleName;
     private String deviceType;
     private Map<String, String> extensionAttrs;
