@@ -102,7 +102,7 @@ public class Asset {
     private String vendorId;
     private Integer slotNo;
     private Integer rackNo;
-    private Integer trueSlotNo;
+    private String fullRackPosition;
     private Integer subSlotNo;
     private String serialNumber;
     private String unitAddress;
