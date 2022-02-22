@@ -49,16 +49,16 @@ public class CacheManager {
             log.info("Setting the consulBaseURL for Cache -- " + consulBaseURL);
             log.info("Setting the consulPrefix for Cache -- " + consulPrefix);
 
-            String configFileName = System.getProperty("dynoConfigFileName");
+            String jedisClientFileName = System.getProperty("jedisClientFileName");
 
-            if (StringUtils.isEmpty(configFileName))
-                configFileName = "dyno-config.yml";
+            if (StringUtils.isEmpty(jedisClientFileName))
+                jedisClientFileName = "jedis-client.yml";
 
-            log.info("Setting the dynoConfigFileName for Cache -- " + configFileName);
-            if (isRedisConfigured(consulPrefix, consulBaseURL, configFileName)) {
+            log.info("Setting the jedisClientFileName for Cache -- " + jedisClientFileName);
+            if (isRedisConfigured(consulPrefix, consulBaseURL, jedisClientFileName)) {
                 try {
                     client = new RedisClient(consulBaseURL,
-                            consulPrefix, configFileName);
+                            consulPrefix, jedisClientFileName);
                     command = client.subscribe(username, password);
                     log.debug("Remote Redis cache initialize successfully.");
                 } catch (Exception ex) {
