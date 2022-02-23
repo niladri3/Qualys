@@ -13,7 +13,7 @@ import lombok.*;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class File {
     private Long fileCreationDate;
-    private Long fileLastModifiedDate;
+    private Long fileModificationDate ;
     private String hash1;
     private String fileName;
     private String extension;
