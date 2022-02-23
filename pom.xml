@@ -35,6 +35,7 @@
         <guava.version>30.1-jre</guava.version>
         <apache.avro.version>1.11.0</apache.avro.version>
         <jedis.version>3.6.0</jedis.version>
+        <commons.io.version>2.11.0</commons.io.version>
     </properties>
 
     <repositories>
@@ -365,6 +366,12 @@
             <version>0.9.0</version>
         </dependency>
 
+        <!--apache commons -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>${commons.io.version}</version>
+        </dependency>
 
     </dependencies>
 

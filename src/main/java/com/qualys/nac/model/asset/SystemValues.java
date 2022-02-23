@@ -9,10 +9,9 @@ import lombok.Data;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @AllArgsConstructor
 @Builder
-public class Os {
+public class SystemValues {
 
-    private String publisher;
-    private String name;
-    private String update;
+    private String operatingSystem;
 
+    private String hardware;
 }

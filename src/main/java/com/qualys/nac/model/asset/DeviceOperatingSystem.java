@@ -42,7 +42,7 @@ public class DeviceOperatingSystem {
     private String deviceUuid;
     private String fileHash;
     private Integer subSlotNo;
-    private Integer trueSlotNo;
+    private String fullRackPosition;
 
     /**
      * Protocol used to predict Operating System {@link OperatingSystem#getName()}
@@ -104,9 +104,6 @@ public class DeviceOperatingSystem {
     private String componentKey;
     //PSC-3504
     private String cookedUp;
-
-    //feedback given by customer
-    private Feedback feedback;
 
 
     @Override

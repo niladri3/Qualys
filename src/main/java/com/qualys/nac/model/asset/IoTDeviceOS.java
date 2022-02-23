@@ -63,4 +63,6 @@ public class IoTDeviceOS {
 
     private Map<String, IotServiceDetails> serviceList;
 
+    private QualysCloudAgentDetails qualysCloudAgentDetails;
+
 }

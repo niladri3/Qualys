@@ -16,7 +16,7 @@ import java.util.Map;
 public class Component {
     private Integer slotNo;
     private Integer subSlotNo;
-    private String UUID;
+    private String uuid;
     private String moduleName;
     private String relationship;
     private Map<String, String> extensionAttrs;
