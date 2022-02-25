@@ -5,5 +5,6 @@ package com.qualys.nac.model;
  */
 public enum DeleteReason {
     LINK,
-    IP_MOVEMENT
+    IP_MOVEMENT,
+    IPF_PURGE
 }
