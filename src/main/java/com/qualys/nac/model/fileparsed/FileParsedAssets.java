@@ -16,8 +16,6 @@ import java.util.Map;
 
 public class FileParsedAssets {
     private String customerUuid;
-    private String cephFileName;
-    private String cephBucketName;
     private File file;
     private EngineeringTool engineeringTool;
     private Map<String, Device> devices;
