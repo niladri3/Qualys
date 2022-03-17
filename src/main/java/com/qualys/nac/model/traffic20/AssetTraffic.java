@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.DeleteReason;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.asset.Asset;
+import com.qualys.nac.model.traffic20.link.AssetLink;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -33,6 +34,7 @@ public class AssetTraffic {
     private Long timestamp;
     private EventType eventType;
     private DeleteReason deleteReason;
+    private AssetLink assetLink;
     private Asset client;
     private Asset server;
     private Set<String> subscriptions;
