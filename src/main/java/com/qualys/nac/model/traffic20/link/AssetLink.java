@@ -12,7 +12,6 @@ import lombok.Data;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AssetLink {
-    private String customerUuid;
     private String assetUuid;
     private String oldAssetUuid;
     private LinkReason linkReason;
