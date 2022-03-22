@@ -4,6 +4,7 @@ public enum LinkReason {
     QCA_CORRELATIONID,
     MACADDRESS,
     HOSTNAME,
-    IPADDRESS
+    IPADDRESS,
+    MANAGED_TO_UNMANAGED
 
 }
