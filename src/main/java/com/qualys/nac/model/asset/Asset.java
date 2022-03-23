@@ -14,8 +14,8 @@ import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
 import com.qualys.nac.model.traffic20.otprotocol.Proconos;
 import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
 import com.qualys.nac.model.traffic20.protocol.CDP;
-import lombok.*;
 import lombok.Data;
+import lombok.*;
 
 import java.util.Map;
 import java.util.Set;
@@ -33,14 +33,23 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Asset {
 
+    /**
+     * eventType will be deprecated in the future release
+     */
     private EventType eventType;
 
+    /**
+     * leId will be deprecated in the future release
+     */
     private String leId;
 
     private String fileHash;
 
     private String assetUuid;
 
+    /**
+     * customerUuid will be deprecated in the future release
+     */
     private String customerUuid;
 
     private String address;
