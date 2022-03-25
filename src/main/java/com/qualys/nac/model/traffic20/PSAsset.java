@@ -81,6 +81,10 @@ public class PSAsset {
     private Proconos proconos;
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
+    /**
+     * Common otProtocol use for all new ot Protocols.
+     */
+    private Map<String, Object> otProtocol;
 
     private Kerberos krb;
     private NetBIOS netbios;
