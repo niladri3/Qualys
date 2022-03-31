@@ -10,12 +10,12 @@ import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
+import java.util.Map;
 import java.util.Set;
 
 /**
  * Output of Operating System and Device prediction.
  * The json string of this is published to nac-asset-os-topic from nac-consolidation-service.
- * And nac-ot-os-device-topic from asset-service
  */
 @Data
 @Builder
@@ -104,6 +104,9 @@ public class DeviceOperatingSystem {
     private String componentKey;
     //PSC-3504
     private String cookedUp;
+
+    Map<String, ComponentDeviceOS> componentDeviceOS;
+    Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
 
 
     @Override
