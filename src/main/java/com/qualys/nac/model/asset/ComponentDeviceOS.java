@@ -6,6 +6,7 @@ import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.Source;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
+import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
 import java.util.Set;
@@ -54,4 +55,9 @@ public class ComponentDeviceOS {
     private String bootVersion;
     private String bootPatch;
     private String componentKey;
+
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
 }

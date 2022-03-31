@@ -105,8 +105,8 @@ public class DeviceOperatingSystem {
     //PSC-3504
     private String cookedUp;
 
-    Map<String, ComponentDeviceOS> componentDeviceOS;
-    Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
+    private Map<String, ComponentDeviceOS> componentDeviceOS;
+    private Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
 
 
     @Override

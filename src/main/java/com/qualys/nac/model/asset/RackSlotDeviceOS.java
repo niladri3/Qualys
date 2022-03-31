@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
+import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
 import java.util.Set;
@@ -56,6 +57,8 @@ public class RackSlotDeviceOS {
     private String bootVersion;
     private String bootPatch;
     private String componentKey;
-    //PSC-3504
-    private String cookedUp;
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
 }
