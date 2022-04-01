@@ -85,4 +85,7 @@ public class NACCommonErrorCode extends ErrorCode {
 
     public static NACCommonErrorCode INVALID_XML_NETWORK_RANGE_DATA = new NACCommonErrorCode("112223",
             "XML : {} in dynamic tag rule from network tag is invalid. Error is : {}");
+
+    public static NACCommonErrorCode UNABLE_TO_PROCESS =
+            new NACCommonErrorCode("112224", "Unable to process {}. Error: {}");
 }
