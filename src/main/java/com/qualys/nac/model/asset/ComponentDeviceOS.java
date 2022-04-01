@@ -23,9 +23,6 @@ public class ComponentDeviceOS {
     /**
      * Used for fileParsedAssets
      */
-    private Source source;
-    private String deviceUuid;
-    private String fileHash;
     private Integer subSlotNo;
     private String fullRackPosition;
 
@@ -44,7 +41,6 @@ public class ComponentDeviceOS {
     private String moduleType;
     private String moduleName;
     private Integer slotNo;
-    private Integer rackNo;
     private String serialNumber;
     private String relationship;
     private String unitAddress;
