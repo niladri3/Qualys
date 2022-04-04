@@ -38,14 +38,11 @@ public class ComponentDeviceOS {
     private String orderId;
     private String vendorName;
     private String vendorId;
-    private String moduleType;
-    private String moduleName;
     private Integer slotNo;
     private String serialNumber;
     private String relationship;
     private String unitAddress;
     private String slaveAddress;
-    private String additionalModelInfo;
     private String uniqueIdentifier;
     private String firmwarePatch;
     private String bootVersion;
