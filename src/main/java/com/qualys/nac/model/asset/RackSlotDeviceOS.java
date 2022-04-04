@@ -56,7 +56,6 @@ public class RackSlotDeviceOS {
     private String firmwarePatch;
     private String bootVersion;
     private String bootPatch;
-    private String componentKey;
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
