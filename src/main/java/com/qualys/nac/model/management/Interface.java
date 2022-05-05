@@ -4,6 +4,10 @@ import lombok.Data;
 
 import java.io.Serializable;
 
+/**
+ * Interface model contract receive from appliance init message
+ */
+
 @Data
 public class Interface implements Serializable {
 
@@ -12,4 +16,6 @@ public class Interface implements Serializable {
     private Integer speed;
     private Integer maxSpeed;
     private String duplex;
+    private String ipAddress;
+    private Mode mode;
 }
