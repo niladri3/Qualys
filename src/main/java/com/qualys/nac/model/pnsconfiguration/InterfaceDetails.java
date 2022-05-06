@@ -9,7 +9,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * Interface contract for the passive network sensor configuration
+ * Interface contract defined in passive network sensor configuration
  */
 
 @Data

@@ -5,7 +5,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * Interface model contract receive from appliance init message
+ * Interface contract defined in init message
  */
 
 @Data
