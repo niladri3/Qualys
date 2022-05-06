@@ -2,6 +2,7 @@ package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.qualys.nac.model.DeleteReason;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.asset.Asset;
@@ -51,6 +52,19 @@ public class AssetTraffic {
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
+    }
+
+    //TODO remove this once nac service start sending OT device type (NORMAL/MODULE/COMPONENT) NPS-6777
+    @JsonProperty
+    public Asset getClient() {
+        if (null != client && EventType.OS_UPDATE.equals(eventType)) {
+            if (null == client.getSlotNo())
+                client.setSlotNo(Integer.MIN_VALUE);
+
+            if (null == client.getRackNo())
+                client.setRackNo(Integer.MIN_VALUE);
+        }
+        return client;
     }
 
 }
