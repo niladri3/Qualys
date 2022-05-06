@@ -39,6 +39,8 @@ public class GeneralSettings {
     private Set<Integer> upnpDiscPorts;
     private List<InfoUrl> infoUrls;
     private Set<Long> longLivedFlowPorts;
+    private Boolean macLearningFromEthernetHeader;
+    private Boolean macLearningFromArpResponse;
 
     @Override
     public String toString() {
