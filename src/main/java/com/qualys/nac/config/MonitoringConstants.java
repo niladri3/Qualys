@@ -63,5 +63,9 @@ public class MonitoringConstants {
     public static final String CEPH_WRITE_FAILURES = CEPH_PREFIX + NAME_SEPARATOR + "WRITE_FAILURES";
     public static final String CEPH_READ_FAILURES = CEPH_PREFIX + NAME_SEPARATOR + "READ_FAILURES";
 
+    //kafka consumer thread metrics
+    public static final String KAFKA_CONSUMER_COMMIT_TIME = "kafka_consumer_commit_time";
+    public static final String CONSUMERNAME_TAG = "consumer";
+
 
 }
