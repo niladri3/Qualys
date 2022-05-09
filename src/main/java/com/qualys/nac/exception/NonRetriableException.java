@@ -20,13 +20,15 @@ public class NonRetriableException extends RuntimeException {
     public NonRetriableException(ErrorCode errorCode) {
         this.errorCode = errorCode;
     }
+
     public NonRetriableException(ErrorCode errorCode, Object... messageParams) {
         this.errorCode = errorCode;
         this.messageParams = messageParams;
     }
 
     public String getMessage() {
-        return this.messageParams != null ? MessageFormatter.arrayFormat(this.errorCode.getMessage(), this.messageParams).getMessage() : this.errorCode.getMessage();
+        return (this.messageParams != null && null != errorCode) ? MessageFormatter.arrayFormat(this.errorCode.getMessage(), this.messageParams).getMessage() :
+                null != errorCode ? errorCode.getMessage() : null;
     }
 
     public String getErrorCode() {
