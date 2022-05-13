@@ -1,7 +1,9 @@
 package com.qualys.nac.model.configuration;
 
-public enum AssetGroupEventType {
-    INSERT,
+/**
+ * @author prokade
+ */
+public enum Event {
     UPDATE,
-    DELETE
+    FULL
 }
