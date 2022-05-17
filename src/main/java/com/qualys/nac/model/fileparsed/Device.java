@@ -35,5 +35,6 @@ public class Device {
     private String ipAddress2;
     private String subnetMask1;
     private String subnetMask2;
+    private String serialNumber;
 
 }

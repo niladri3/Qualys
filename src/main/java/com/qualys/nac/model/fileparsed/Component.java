@@ -20,5 +20,8 @@ public class Component {
     private String moduleName;
     private String relationship;
     private Map<String, String> extensionAttrs;
+    private String serialNumber;
+    private String catalogNumber;
+    private String manufacturer;
 
 }

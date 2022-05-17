@@ -35,4 +35,5 @@ public class Slot {
     private String subnetMask;
     private String subnetMask1;
     private String subnetMask2;
+    private String serialNumber;
 }
