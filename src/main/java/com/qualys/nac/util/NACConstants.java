@@ -79,6 +79,8 @@ public class NACConstants {
     public static final String PROCONOS = "Proconos";
     public static final String HONEYWELL_CEENTCOMM = "Honeywell Ceentcomm";
     public static final String SRTP = "SRTP";
+    public static final String OPTO = "Opto";
+    public static final String PCWORX = "Pcworx";
     /**
      * OT Protocol Constants ends here
      */
