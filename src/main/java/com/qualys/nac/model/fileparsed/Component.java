@@ -23,5 +23,8 @@ public class Component {
     private String serialNumber;
     private String catalogNumber;
     private String manufacturer;
-
+    private String majorRevision;
+    private String minorRevision;
+    private String firmwareRevision;
+    private String firmwareVersion;
 }
