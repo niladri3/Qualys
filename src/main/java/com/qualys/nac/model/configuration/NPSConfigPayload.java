@@ -23,6 +23,8 @@ public class NPSConfigPayload {
     @NonNull
     private String leId;
 
+    private String activationCode;
+
     @NonNull
     private Long timestamp;
 
@@ -33,7 +35,7 @@ public class NPSConfigPayload {
     private Event event;
 
     @NonNull
-    private Map<String, Map<String, Sources>> learntDomains;
+    private Map<String, Map<String, SourceAttributes>> learntDomains;
 
     private String customerUuid;
 

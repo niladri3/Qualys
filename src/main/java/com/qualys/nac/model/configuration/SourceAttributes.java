@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class Sources {
+public class SourceAttributes {
 
     private Long firstSeen;
     private Long lastSeen;
