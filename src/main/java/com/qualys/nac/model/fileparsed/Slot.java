@@ -1,7 +1,9 @@
 package com.qualys.nac.model.fileparsed;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.util.NACConstants;
 import lombok.*;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Map;
 
@@ -36,4 +38,28 @@ public class Slot {
     private String subnetMask1;
     private String subnetMask2;
     private String serialNumber;
+
+    public String getIpAddress() {
+        if (StringUtils.isNotEmpty(ipAddress) && NACConstants.EXTERNAL_ASSET_IP_ADDRESS.equals(ipAddress)) {
+            this.ipAddress = null;
+            return null;
+        }
+        return ipAddress;
+    }
+
+    public String getIpAddress1() {
+        if (StringUtils.isNotEmpty(ipAddress1) && NACConstants.EXTERNAL_ASSET_IP_ADDRESS.equals(ipAddress1)) {
+            this.ipAddress1 = null;
+            return null;
+        }
+        return ipAddress1;
+    }
+
+    public String getIpAddress2() {
+        if (StringUtils.isNotEmpty(ipAddress2) && NACConstants.EXTERNAL_ASSET_IP_ADDRESS.equals(ipAddress2)) {
+            this.ipAddress2 = null;
+            return null;
+        }
+        return ipAddress;
+    }
 }
