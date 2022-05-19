@@ -7,6 +7,8 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.util.Map;
 
+import static com.qualys.nac.util.IPAddressUtil.setNullIPForAllZeros;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -40,26 +42,14 @@ public class Slot {
     private String serialNumber;
 
     public String getIpAddress() {
-        if (StringUtils.isNotEmpty(ipAddress) && NACConstants.EXTERNAL_ASSET_IP_ADDRESS.equals(ipAddress)) {
-            this.ipAddress = null;
-            return null;
-        }
-        return ipAddress;
+        return setNullIPForAllZeros(ipAddress);
     }
 
     public String getIpAddress1() {
-        if (StringUtils.isNotEmpty(ipAddress1) && NACConstants.EXTERNAL_ASSET_IP_ADDRESS.equals(ipAddress1)) {
-            this.ipAddress1 = null;
-            return null;
-        }
-        return ipAddress1;
+        return setNullIPForAllZeros(ipAddress1);
     }
 
     public String getIpAddress2() {
-        if (StringUtils.isNotEmpty(ipAddress2) && NACConstants.EXTERNAL_ASSET_IP_ADDRESS.equals(ipAddress2)) {
-            this.ipAddress2 = null;
-            return null;
-        }
-        return ipAddress;
+        return setNullIPForAllZeros(ipAddress2);
     }
 }
