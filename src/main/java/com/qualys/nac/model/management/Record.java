@@ -113,7 +113,7 @@ public class Record {
     @JsonProperty("MANUFACTURING_DAY")
     private String manufacturingDay;
 
-    // Model name of the scanner
+    // Model domainName of the scanner
     @JsonProperty("MODEL")
     private String model;
 

@@ -41,6 +41,7 @@ public class GeneralSettings {
     private Set<Long> longLivedFlowPorts;
     private Boolean macLearningFromEthernetHeader;
     private Boolean macLearningFromArpResponse;
+    private Set<Domain> domains;
 
     @Override
     public String toString() {
