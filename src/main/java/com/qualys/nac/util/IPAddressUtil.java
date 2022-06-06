@@ -907,4 +907,16 @@ public class IPAddressUtil {
 
         return binarySearchIPV6(key, arr, mid + 1, high);
     }
+
+    /**
+     * returns IP address as null if 0.0.0.0
+     * @param ipAddress
+     * @return
+     */
+    public static String setNullIPForAllZeros(String ipAddress) {
+        if (StringUtils.isNotEmpty(ipAddress) && EXTERNAL_ASSET_IP_ADDRESS.equals(ipAddress))
+            return null;
+
+        return ipAddress;
+    }
 }
