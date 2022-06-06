@@ -4,17 +4,20 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.traffic.SSL;
+import com.qualys.nac.model.traffic20.protocol.DHCP;
 import com.qualys.nac.model.traffic20.protocol.HTTP;
 import com.qualys.nac.model.traffic20.protocol.Kerberos;
-import com.qualys.nac.model.traffic20.protocol.*;
+import com.qualys.nac.model.traffic20.protocol.SIPAppProtocol;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * This contract represents messages from Passive Scanner Appliance to Passive Scanner Services as per Traffic2.0 contract.
@@ -71,6 +74,7 @@ public class PSTrafficFlow {
      * Session Initiation Protocol
      */
     private SIPAppProtocol sip;
+
     /**
      * Application layer protocol data ends here.
      */
@@ -78,5 +82,17 @@ public class PSTrafficFlow {
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
+    }
+
+    public Set<String> getType() {
+        return null == type ? type : type.stream().filter(Objects::nonNull).collect(Collectors.toSet());
+    }
+
+    public String getClientLeAssetId() {
+        return null == client || null == client.getId() ? null : client.getId().toString() + eventType;
+    }
+
+    public String getServerLeAssetId() {
+        return null == server || null == server.getId() ? null : server.getId().toString() + eventType;
     }
 }
