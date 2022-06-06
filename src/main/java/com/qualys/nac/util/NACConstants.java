@@ -107,4 +107,7 @@ public class NACConstants {
     public static final String IPDETAILS = "IP_DETAILS";
     public static final String COLON = ":";
 
+    //Kafka EnforceSecurityProtocol property
+    public static final String AUTO = "AUTO";
+
 }
