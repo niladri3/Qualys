@@ -19,6 +19,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import static com.qualys.nac.util.NACConstants.ASSET_MAP_KEY_SEPARATOR;
+
 /**
  * This contract represents messages from Passive Scanner Appliance to Passive Scanner Services as per Traffic2.0 contract.
  */
@@ -88,11 +90,11 @@ public class PSTrafficFlow {
         return null == type ? type : type.stream().filter(Objects::nonNull).collect(Collectors.toSet());
     }
 
-    public String getClientLeAssetId() {
-        return null == client || null == client.getId() ? null : client.getId().toString() + eventType;
+    public String getClientKey() {
+        return null == client || null == client.getId() ? null : client.getId().toString() + ASSET_MAP_KEY_SEPARATOR + eventType;
     }
 
-    public String getServerLeAssetId() {
-        return null == server || null == server.getId() ? null : server.getId().toString() + eventType;
+    public String getServerKey() {
+        return null == server || null == server.getId() ? null : server.getId().toString() + ASSET_MAP_KEY_SEPARATOR + eventType;
     }
 }
