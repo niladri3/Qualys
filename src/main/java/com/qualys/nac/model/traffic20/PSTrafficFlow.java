@@ -91,10 +91,14 @@ public class PSTrafficFlow {
     }
 
     public String getClientKey() {
+        if (EventType.RELEASE_IP.equals(eventType))
+            return null == client || null == client.getId() ? null : client.getId().toString() + ASSET_MAP_KEY_SEPARATOR + eventType + client.getAddress();
         return null == client || null == client.getId() ? null : client.getId().toString() + ASSET_MAP_KEY_SEPARATOR + eventType;
     }
 
     public String getServerKey() {
+        if (EventType.RELEASE_IP.equals(eventType))
+            return null == server || null == server.getId() ? null : server.getId().toString() + ASSET_MAP_KEY_SEPARATOR + eventType + server.getAddress();
         return null == server || null == server.getId() ? null : server.getId().toString() + ASSET_MAP_KEY_SEPARATOR + eventType;
     }
 }
