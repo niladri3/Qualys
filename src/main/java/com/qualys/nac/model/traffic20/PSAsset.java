@@ -82,7 +82,7 @@ public class PSAsset {
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
     /**
-     * Common otProtocol use for all new ot Protocols.
+     * Common for all new OT protocols
      */
     private Map<String, Object> otProtocol;
 
