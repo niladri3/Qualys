@@ -14,9 +14,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * This contract represents messages from Passive Scanner Appliance to Passive Scanner Services as per Traffic2.0 contract.
@@ -104,5 +102,13 @@ public class PSAsset {
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
+    }
+
+    public List<String> getGatewayIPList() {
+        return null != gatewayIp ? new ArrayList<>(gatewayIp) : Collections.EMPTY_LIST;
+    }
+
+    public boolean isInventoried() {
+        return null != discovered && discovered > 0;
     }
 }
