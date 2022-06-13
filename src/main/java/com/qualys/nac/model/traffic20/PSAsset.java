@@ -104,10 +104,6 @@ public class PSAsset {
         return JSONUtil.convertToJson(this);
     }
 
-    public List<String> getGatewayIPList() {
-        return null != gatewayIp ? new ArrayList<>(gatewayIp) : Collections.EMPTY_LIST;
-    }
-
     public boolean isInventoried() {
         return null != discovered && discovered > 0;
     }
