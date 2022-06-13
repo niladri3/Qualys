@@ -149,6 +149,7 @@ public class Asset {
     private Proconos proconos;
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
+    private Map<String, Object> otProtocol;
 
     private Set<Network> networks;
     private String networkUuid;
