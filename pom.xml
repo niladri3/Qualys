@@ -19,7 +19,7 @@
         <maven.compiler.version>3.6.1</maven.compiler.version>
         <lombok.version>1.16.18</lombok.version>
         <jackson.version>2.12.7</jackson.version>
-        <libraries-kafka.version>4.2.0-5</libraries-kafka.version>
+        <libraries-kafka.version>4.2.1-1</libraries-kafka.version>
         <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
@@ -45,7 +45,6 @@
         <jnr-posix.version>3.1.15</jnr-posix.version>
         <bcprov-jdk15on.version>1.70</bcprov-jdk15on.version>
         <guava.version>31.1-jre</guava.version>
-        <kafka-clients.version>3.2.0</kafka-clients.version>
         <logback-core.version>1.2.11</logback-core.version>
         <netty.version>4.1.78.Final</netty.version>
         <spring.version>5.3.21</spring.version>
@@ -420,11 +419,6 @@
             <version>${guava.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.kafka</groupId>
-            <artifactId>kafka-clients</artifactId>
-            <version>${kafka-clients.version}</version>
-        </dependency>
-        <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-core</artifactId>
             <version>${logback-core.version}</version>
@@ -469,12 +463,6 @@
             <artifactId>spring-webmvc</artifactId>
             <version>${spring.version}</version>
         </dependency>
-        <dependency>
-            <groupId>io.springfox</groupId>
-            <artifactId>springfox-swagger2</artifactId>
-            <version>${springfox-swagger2.version}</version>
-        </dependency>
-
     </dependencies>
 
     <dependencyManagement>
