@@ -14,8 +14,8 @@ import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
 import com.qualys.nac.model.traffic20.otprotocol.Proconos;
 import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
 import com.qualys.nac.model.traffic20.protocol.CDP;
-import lombok.Data;
 import lombok.*;
+import lombok.Data;
 
 import java.util.Map;
 import java.util.Set;
@@ -149,6 +149,7 @@ public class Asset {
     private Proconos proconos;
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
+    private Map<String, Object> otProtocol;
 
     private Set<Network> networks;
     private String networkUuid;

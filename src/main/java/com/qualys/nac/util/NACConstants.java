@@ -79,6 +79,8 @@ public class NACConstants {
     public static final String PROCONOS = "Proconos";
     public static final String HONEYWELL_CEENTCOMM = "Honeywell Ceentcomm";
     public static final String SRTP = "SRTP";
+    public static final String OPTO = "Opto";
+    public static final String PCWORX = "Pcworx";
     /**
      * OT Protocol Constants ends here
      */
@@ -106,5 +108,9 @@ public class NACConstants {
     public static final String NETWORKS = "NETWORKS";
     public static final String IPDETAILS = "IP_DETAILS";
     public static final String COLON = ":";
+    public static final String ASSET_MAP_KEY_SEPARATOR = "#";
+
+    //Kafka EnforceSecurityProtocol property
+    public static final String AUTO = "AUTO";
 
 }

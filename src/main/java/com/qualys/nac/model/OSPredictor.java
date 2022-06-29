@@ -43,5 +43,6 @@ public enum OSPredictor {
     METASYS_PRIVATE_MESSAGE,
     PROCONOS,
     HONEYWELL_CEENTCOMM,
-    SRTP
+    SRTP,
+    GENERIC_OT_HANDLER
 }
