@@ -33,8 +33,8 @@ public abstract class MonitoringConfiguration {
             try {
                 // check first if the field is a metric,
                 // if yes, check if field has @MetricName annotation
-                // if yes, create metric by that domainName,
-                // else use the field domainName as metric domainName
+                // if yes, create metric by that name,
+                // else use the field name as metric name
                 if (field.getType() == Counter.class) {
                     isAccessible = field.isAccessible();
                     field.set(this, this.registry.counter(this.getMetricName(field)));
@@ -58,7 +58,7 @@ public abstract class MonitoringConfiguration {
     }
 
     /*
-     * Annotation class to give metric domainName,
+     * Annotation class to give metric name,
      * the metric with value of this annotation would be created dynamically
      */
     @Target({ElementType.FIELD})

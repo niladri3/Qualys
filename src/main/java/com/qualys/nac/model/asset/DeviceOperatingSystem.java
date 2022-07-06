@@ -55,12 +55,12 @@ public class DeviceOperatingSystem {
     private Set<String> deviceProtocols;
 
     /**
-     * Operating System domainName and its corresponding attributes
+     * Operating System name and its corresponding attributes
      */
     private Set<OperatingSystem> probableOperatingSystems;
 
     /**
-     * Device domainName and its corresponding attributes
+     * Device name and its corresponding attributes
      */
     private Set<Device> probableDevices;
 
