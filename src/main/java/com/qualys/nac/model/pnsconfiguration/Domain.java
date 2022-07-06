@@ -1,8 +1,10 @@
 package com.qualys.nac.model.pnsconfiguration;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -11,6 +13,8 @@ import org.apache.commons.lang3.StringUtils;
 @Data
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@NoArgsConstructor
+@AllArgsConstructor
 public class Domain {
     String name;
     Long firstSeen;
