@@ -20,6 +20,11 @@ public class Domain {
     Long firstSeen;
     Long lastSeen;
     Long mergeCount;
+    Boolean isSelected;
+
+    public Domain(String name) {
+        this.name = name;
+    }
 
     public String getName() {
         return StringUtils.isEmpty(name) ? name : name.toLowerCase();
