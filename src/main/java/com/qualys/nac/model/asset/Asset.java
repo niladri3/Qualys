@@ -2,6 +2,7 @@ package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.EntityType;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.Source;
@@ -122,6 +123,7 @@ public class Asset {
     private String bootVersion;
     private String bootPatch;
     private String componentKey;
+    private EntityType entityType;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
