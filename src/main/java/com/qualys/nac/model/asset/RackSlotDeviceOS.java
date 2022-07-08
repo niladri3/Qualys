@@ -2,6 +2,7 @@ package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.EntityType;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
@@ -50,6 +51,8 @@ public class RackSlotDeviceOS {
     private String firmwarePatch;
     private String bootVersion;
     private String bootPatch;
+    private EntityType entityType;
+
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
