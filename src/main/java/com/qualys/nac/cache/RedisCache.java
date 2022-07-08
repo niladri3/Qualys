@@ -4,7 +4,6 @@ import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
 import com.qualys.platform.client.commands.Command;
 import lombok.extern.slf4j.Slf4j;
-import redis.clients.jedis.params.ZAddParams;
 
 import java.util.List;
 import java.util.Map;
@@ -403,7 +402,6 @@ public class RedisCache implements Cache {
         if (k == null || k.isEmpty() || scoreMembers.size() <= 0)
             return null;
         try {
-           // command.zadd((KEY_PREFIX + k).trim(), scoreMembers, ZAddParams.zAddParams().nx())
             return command.zadd((KEY_PREFIX + k).trim(), scoreMembers);
 
         } catch (Exception e) {
