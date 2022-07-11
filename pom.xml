@@ -7,7 +7,7 @@
     <artifactId>nac-common</artifactId>
     <version>${application.version}-${release.number}</version>
     <packaging>jar</packaging>
-    <name>NAC: Common</name>
+    <name>NAC Common</name>
     <url>http://maven.apache.org</url>
 
     <properties>
