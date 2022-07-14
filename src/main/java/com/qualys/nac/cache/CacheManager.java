@@ -7,9 +7,11 @@ import com.qualys.common.exception.RedisException;
 import com.qualys.platform.client.commands.Command;
 import com.qualys.platform.client.core.RedisClient;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
+
+import javax.annotation.PreDestroy;
 
 @Component
 @Slf4j
@@ -35,6 +37,13 @@ public class CacheManager {
     @Value("${redisPassword : null}")
     private String password;
 
+    // For future use
+    @Value("${trustStoreLocation}")
+    private String trustStoreLocation;
+
+    @Value("${trustStorePassword}")
+    private String trustStorePassword;
+
     public CacheManager() throws RedisException {
         String consulHost = System.getProperty("spring.cloud.consul.host");
         log.info("consulHost System Property value is -- " + consulHost);
@@ -49,18 +58,18 @@ public class CacheManager {
             log.info("Setting the consulBaseURL for Cache -- " + consulBaseURL);
             log.info("Setting the consulPrefix for Cache -- " + consulPrefix);
 
-            String configFileName = System.getProperty("dynoConfigFileName");
+            String jedisClientFileName = System.getProperty("jedisClientFileName");
 
-            if (StringUtils.isEmpty(configFileName))
-                configFileName = "dyno-config.yml";
+            if (StringUtils.isEmpty(jedisClientFileName))
+                jedisClientFileName = "jedis-client.yml";
 
-            log.info("Setting the dynoConfigFileName for Cache -- " + configFileName);
-            if (isRedisConfigured(consulPrefix, consulBaseURL, configFileName)) {
+            log.info("Setting the jedisClientFileName for Cache -- " + jedisClientFileName);
+            if (isRedisConfigured(consulPrefix, consulBaseURL, jedisClientFileName)) {
                 try {
-                    client = new RedisClient(consulBaseURL,
-                            consulPrefix, configFileName);
+                    client = new RedisClient(consulBaseURL, consulPrefix, jedisClientFileName)
+                            .withTrustStorePassword(trustStorePassword);
                     command = client.subscribe(username, password);
-                    log.debug("Remote Redis cache initialize successfully.");
+                    log.debug("Remote Redis cache is initialized successfully");
                 } catch (Exception ex) {
                     throw new RedisException(RedisErrorCode.REDIS_CONFIGURATION_EXCEPTION, ex);
                 }
@@ -88,5 +97,10 @@ public class CacheManager {
 
     public static boolean isCacheEnabled() {
         return client != null;
+    }
+
+    @PreDestroy
+    private void closeConnection() {
+        command.unsubscribe();
     }
 }

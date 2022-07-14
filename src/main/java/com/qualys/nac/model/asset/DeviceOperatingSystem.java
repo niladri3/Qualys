@@ -2,6 +2,7 @@ package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.EntityType;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.Source;
@@ -10,12 +11,12 @@ import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
+import java.util.Map;
 import java.util.Set;
 
 /**
  * Output of Operating System and Device prediction.
  * The json string of this is published to nac-asset-os-topic from nac-consolidation-service.
- * And nac-ot-os-device-topic from asset-service
  */
 @Data
 @Builder
@@ -42,7 +43,7 @@ public class DeviceOperatingSystem {
     private String deviceUuid;
     private String fileHash;
     private Integer subSlotNo;
-    private Integer trueSlotNo;
+    private String fullRackPosition;
 
     /**
      * Protocol used to predict Operating System {@link OperatingSystem#getName()}
@@ -102,10 +103,14 @@ public class DeviceOperatingSystem {
     private String bootVersion;
     private String bootPatch;
     private String componentKey;
+    private EntityType entityType;
     private String macAddressFromSignature;
     private String hostnameFromSignature;
     //PSC-3504
     private String cookedUp;
+
+    private Map<String, ComponentDeviceOS> componentDeviceOS;
+    private Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
 
 
     @Override

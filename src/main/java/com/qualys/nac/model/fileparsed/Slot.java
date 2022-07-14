@@ -1,17 +1,19 @@
 package com.qualys.nac.model.fileparsed;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.qualys.nac.util.NACConstants;
+import lombok.*;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Map;
+
+import static com.qualys.nac.util.IPAddressUtil.setNullIPForAllZeros;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@ToString
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Slot {
 
@@ -20,7 +22,7 @@ public class Slot {
     private String catalogNumber;
     private String majorRevision;
     private String minorRevision;
-    private String UUID;
+    private String uuid;
     private String moduleName;
     private String deviceType;
     private Map<String, String> extensionAttrs;
@@ -37,4 +39,17 @@ public class Slot {
     private String subnetMask;
     private String subnetMask1;
     private String subnetMask2;
+    private String serialNumber;
+
+    public String getIpAddress() {
+        return setNullIPForAllZeros(ipAddress);
+    }
+
+    public String getIpAddress1() {
+        return setNullIPForAllZeros(ipAddress1);
+    }
+
+    public String getIpAddress2() {
+        return setNullIPForAllZeros(ipAddress2);
+    }
 }

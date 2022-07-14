@@ -2,6 +2,7 @@ package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.EntityType;
 import com.qualys.nac.model.EventType;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.Source;
@@ -33,14 +34,23 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Asset {
 
+    /**
+     * eventType will be deprecated in the future release
+     */
     private EventType eventType;
 
+    /**
+     * leId will be deprecated in the future release
+     */
     private String leId;
 
     private String fileHash;
 
     private String assetUuid;
 
+    /**
+     * customerUuid will be deprecated in the future release
+     */
     private String customerUuid;
 
     private String address;
@@ -102,7 +112,7 @@ public class Asset {
     private String vendorId;
     private Integer slotNo;
     private Integer rackNo;
-    private Integer trueSlotNo;
+    private String fullRackPosition;
     private Integer subSlotNo;
     private String serialNumber;
     private String unitAddress;
@@ -113,6 +123,7 @@ public class Asset {
     private String bootVersion;
     private String bootPatch;
     private String componentKey;
+    private EntityType entityType;
 
     private EthernetIP enip;
     private CommonIndustrialProtocol cip;
@@ -140,6 +151,7 @@ public class Asset {
     private Proconos proconos;
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
+    private Map<String, Object> otProtocol;
 
     private Set<Network> networks;
     private String networkUuid;

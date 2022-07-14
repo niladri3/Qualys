@@ -29,6 +29,8 @@ public class AssetLinkMessagePayload {
 
     private Long timestamp;
 
+    private Boolean onlyMigrate;
+
 
     @Override
     public String toString() {

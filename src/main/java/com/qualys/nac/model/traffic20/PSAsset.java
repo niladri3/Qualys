@@ -11,9 +11,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * This contract represents messages from Passive Scanner Appliance to Passive Scanner Services as per Traffic2.0 contract.
@@ -79,6 +77,10 @@ public class PSAsset {
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
     private Telnet telnet;
+    /**
+     * Common for all new OT protocols
+     */
+    private Map<String, Object> otProtocol;
 
     private Kerberos krb;
     private NetBIOS netbios;
@@ -98,5 +100,9 @@ public class PSAsset {
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
+    }
+
+    public boolean isInventoried() {
+        return null != discovered && discovered > 0;
     }
 }

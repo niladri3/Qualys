@@ -6,6 +6,8 @@ import lombok.*;
 
 import java.util.Map;
 
+import static com.qualys.nac.util.IPAddressUtil.setNullIPForAllZeros;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
@@ -18,7 +20,7 @@ public class Device {
     private String catalogNumber;
     private String majorRevision;
     private String minorRevision;
-    private String UUID;
+    private String uuid;
     private String moduleName;
     private String deviceType;
     private String ipAddress;
@@ -35,5 +37,17 @@ public class Device {
     private String ipAddress2;
     private String subnetMask1;
     private String subnetMask2;
+    private String serialNumber;
 
+    public String getIpAddress() {
+        return setNullIPForAllZeros(ipAddress);
+    }
+
+    public String getIpAddress1() {
+        return setNullIPForAllZeros(ipAddress1);
+    }
+
+    public String getIpAddress2() {
+        return setNullIPForAllZeros(ipAddress2);
+    }
 }
