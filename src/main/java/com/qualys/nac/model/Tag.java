@@ -101,7 +101,7 @@ public class Tag {
         } else if (DYNAMIC_TAG_ENGINE_NETWORK_RANGE_ENHANCED.equals(this.getDynamicTagEngine())) {
             //set networks in tag from dynamic tag rule
             Map<String, Object> networkIPDetails = extractIpDetailsAndNetworkFromTag(this.getDynamicTagRule());
-            if (null == networkIPDetails || networkIPDetails.isEmpty()) {
+            if (CollectionUtils.isEmpty(networkIPDetails)) {
                 return;
             }
             if (networkIPDetails.containsKey(NETWORKS))
@@ -111,9 +111,6 @@ public class Tag {
                 Set<String> ipDetailsSet = (Set<String>) networkIPDetails.get(IPDETAILS);
                 this.setIpDetails(ipDetailsSet.stream().collect(Collectors.joining(",")));
             }
-
-            // this.setNetworks(extractIpDetailsAndNetworkFromTag(this.getDynamicTagRule()));
-            // this.setIpDetails(getIPDetailsFromNetworks(this.getNetworks()));
         }
     }
 
