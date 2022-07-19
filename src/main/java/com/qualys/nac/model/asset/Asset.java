@@ -9,10 +9,7 @@ import com.qualys.nac.model.Source;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.management.network.Network;
 import com.qualys.nac.model.traffic20.*;
-import com.qualys.nac.model.traffic20.otprotocol.HoneywellCeentcomm;
-import com.qualys.nac.model.traffic20.otprotocol.MetasysPrivateMessage;
-import com.qualys.nac.model.traffic20.otprotocol.MicrosoftDiscoveryProtocol;
-import com.qualys.nac.model.traffic20.otprotocol.Proconos;
+import com.qualys.nac.model.traffic20.otprotocol.*;
 import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
 import com.qualys.nac.model.traffic20.protocol.CDP;
 import lombok.*;
@@ -152,6 +149,7 @@ public class Asset {
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
     private Map<String, Object> otProtocol;
+    private Telnet telnet;
 
     private Set<Network> networks;
     private String networkUuid;
