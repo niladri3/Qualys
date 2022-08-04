@@ -50,6 +50,7 @@ public class PSAsset {
     private Snmp snmp;
     private DHCP dhcp;
     private SMTP smtp;
+    private Browser browser;
     /**
      * OT protocol attributes
      */

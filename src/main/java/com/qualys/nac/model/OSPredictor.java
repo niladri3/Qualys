@@ -44,5 +44,6 @@ public enum OSPredictor {
     PROCONOS,
     HONEYWELL_CEENTCOMM,
     SRTP,
-    GENERIC_OT_HANDLER
+    GENERIC_OT_HANDLER,
+    BROWSER
 }
