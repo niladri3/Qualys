@@ -82,58 +82,6 @@ public class NetworkTagUtil {
         return networkToIPMap;
     }
 
-    /**
-     * accepts dynamicTagRule which in string in XML format
-     * and forms a map of ipAddresses against networkUuid as key
-     *
-     * @param dynamicTagRule
-     * @return map formed
-     */
-    public static Map<String, Set<String>> getIpDetailsAndNetworkFromTag(String dynamicTagRule) {
-        if (StringUtils.isEmpty(dynamicTagRule))
-            return null;
-
-        Map<String, Set<String>> networkToIPMap = new HashMap<>();
-        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-
-        try {
-            DocumentBuilder db = dbf.newDocumentBuilder();
-            Document doc = db.parse(new InputSource(new StringReader(dynamicTagRule)));
-            doc.getDocumentElement().normalize();
-
-            NodeList nodeList = doc.getElementsByTagName("RANGE");
-            if (null == nodeList)
-                return null;
-
-            for (int itr = 0; itr < nodeList.getLength(); itr++) {
-                Node node = nodeList.item(itr);
-                if (node.getNodeType() == Node.ELEMENT_NODE) {
-                    Element eElement = (Element) node;
-                    if (null != node.getChildNodes() && node.getChildNodes().getLength() > 0) {
-                        String type = eElement.getAttribute("type");
-                        if (StringUtils.isNotEmpty(type) && "IP".equalsIgnoreCase(type)) {
-                            String ipDetails = node.getChildNodes().item(0).getNodeValue();
-                            String networkUuid = eElement.getAttribute("network");
-                            if (StringUtils.isEmpty(ipDetails) || StringUtils.isEmpty(networkUuid)) {
-                                throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
-                                        "IP addresses and/or networks not found");
-                            }
-                            Set<String> networkIPs = networkToIPMap.getOrDefault(networkUuid, new HashSet<>());
-                            networkIPs.addAll(IPAddressUtil.ipStringToSet(ipDetails));
-                            networkToIPMap.put(networkUuid, networkIPs);
-                        }
-                    }
-                }
-            }
-
-        } catch (ServiceException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new ServiceException(NACCommonErrorCode.ERROR_PARSING_XML, dynamicTagRule, e);
-        }
-        return networkToIPMap;
-    }
-
     /* *//**
      * accepts dynamicTagRule which in string in XML format
      * and puts networkUuids in set networkUuids and ipAddresses in ipsOfNetwork
