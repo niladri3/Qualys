@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;
@@ -88,8 +89,13 @@ public class Tag {
         return this.getNetworks().stream()
                 .filter(Objects::nonNull)
                 .map(Network::getUuid).collect(Collectors.toSet());
+    }
 
-
+    @JsonIgnore
+    public Set<String> getSplitIPs() {
+        if (StringUtils.isEmpty(ipDetails))
+            return null;
+        return Arrays.stream(ipDetails.trim().split("\\s*,\\s*")).collect(Collectors.toSet());
     }
 
     public void setIpDetailsAndNetworks() {

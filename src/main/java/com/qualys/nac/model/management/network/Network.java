@@ -1,5 +1,6 @@
 package com.qualys.nac.model.management.network;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.Tag;
@@ -33,16 +34,19 @@ public class Network {
 
     private Set<Tag> tags;
 
+    /*private Set<String> ipDetails;
+     */
+    // private Map<Long, Set<String>> tagIpDetails;
+
+    @JsonIgnore
     public Set<String> getIpDetails() {
         if (CollectionUtils.isEmpty(tags))
             return null;
 
-        return tags.stream().filter(tag -> StringUtils.isNotEmpty(tag.getIpDetails()))
-                .map(tag -> Arrays.stream(tag.getIpDetails().trim().split("\\s*,\\s*"))
-                        .filter(StringUtils::isNotEmpty)
-                        .collect(Collectors.toSet()))
-                .flatMap(Collection::stream).collect(Collectors.toSet());
-
+        return tags.stream().map(Tag::getSplitIPs)
+                .filter(Objects::nonNull)
+                .flatMap(Collection::stream)
+                .collect(Collectors.toSet());
     }
 
     public Map<String, String> formAttributesMap() {
