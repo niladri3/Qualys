@@ -113,4 +113,6 @@ public class NACConstants {
     //Kafka EnforceSecurityProtocol property
     public static final String AUTO = "AUTO";
 
+    public static final String DOT_LOCAL = ".local";
+
 }
