@@ -16,6 +16,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Browser {
 
+    private String hostname;
     private Map<String, AssetAttribute> osVersion;
     private Map<String, AssetAttribute> serverType;
 
