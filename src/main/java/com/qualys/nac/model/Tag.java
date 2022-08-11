@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;
@@ -88,8 +89,13 @@ public class Tag {
         return this.getNetworks().stream()
                 .filter(Objects::nonNull)
                 .map(Network::getUuid).collect(Collectors.toSet());
+    }
 
-
+    @JsonIgnore
+    public Set<String> getSplitIPs() {
+        if (StringUtils.isEmpty(ipDetails))
+            return null;
+        return Arrays.stream(ipDetails.trim().split("\\s*,\\s*")).collect(Collectors.toSet());
     }
 
     public void setIpDetailsAndNetworks() {
@@ -101,7 +107,7 @@ public class Tag {
         } else if (DYNAMIC_TAG_ENGINE_NETWORK_RANGE_ENHANCED.equals(this.getDynamicTagEngine())) {
             //set networks in tag from dynamic tag rule
             Map<String, Object> networkIPDetails = extractIpDetailsAndNetworkFromTag(this.getDynamicTagRule());
-            if (null == networkIPDetails || networkIPDetails.isEmpty()) {
+            if (CollectionUtils.isEmpty(networkIPDetails)) {
                 return;
             }
             if (networkIPDetails.containsKey(NETWORKS))
@@ -111,9 +117,6 @@ public class Tag {
                 Set<String> ipDetailsSet = (Set<String>) networkIPDetails.get(IPDETAILS);
                 this.setIpDetails(ipDetailsSet.stream().collect(Collectors.joining(",")));
             }
-
-            // this.setNetworks(extractIpDetailsAndNetworkFromTag(this.getDynamicTagRule()));
-            // this.setIpDetails(getIPDetailsFromNetworks(this.getNetworks()));
         }
     }
 

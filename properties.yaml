@@ -9,7 +9,7 @@ signtools-checkout: true
 project-name: nac-common
 artifacts-to-archive: target/nac-common*.jar
 is-instrumentation-enabled: false
-
+is-coverity-enabled: true
 refresh-m2-dependencies: true
 
 #build-additional-args: -Drelease.number="${BUILD_ID}"

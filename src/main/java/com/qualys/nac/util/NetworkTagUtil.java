@@ -4,6 +4,7 @@ import com.qualys.common.exception.ServiceException;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.nac.model.management.network.Network;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -53,21 +54,25 @@ public class NetworkTagUtil {
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element eElement = (Element) node;
                     if (null != node.getChildNodes() && node.getChildNodes().getLength() > 0) {
-                        String ipDetails = node.getChildNodes().item(0).getNodeValue();
-                        String network = eElement.getAttribute("network");
-                        if (StringUtils.isEmpty(ipDetails) || StringUtils.isEmpty(network)) {
-                            throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
-                                    "IP addresses and/or networks not found");
+                        String type = eElement.getAttribute("type");
+                        if (StringUtils.isNotEmpty(type) && "IP".equalsIgnoreCase(type)) {
+                            String ipDetails = node.getChildNodes().item(0).getNodeValue();
+                            String network = eElement.getAttribute("network");
+                            if (StringUtils.isEmpty(ipDetails) || StringUtils.isEmpty(network)) {
+                                throw new ServiceException(NACCommonErrorCode.INVALID_XML_NETWORK_RANGE_DATA, dynamicTagRule,
+                                        "IP addresses and/or networks not found");
+                            }
+                            networks.add(Network.builder().uuid(network)
+                                    .build());
+                            ipAddresses.addAll(IPAddressUtil.ipStringToSet(ipDetails));
                         }
-                        networks.add(Network.builder().uuid(network)
-                                //.ipDetails(IPAddressUtil.ipStringToSet(ipDetails))
-                                .build());
-                        ipAddresses.addAll(IPAddressUtil.ipStringToSet(ipDetails));
                     }
                 }
             }
-            networkToIPMap.put(NACConstants.NETWORKS, networks);
-            networkToIPMap.put(NACConstants.IPDETAILS, ipAddresses);
+            if (!CollectionUtils.isEmpty(networks) && !CollectionUtils.isEmpty(ipAddresses)) {
+                networkToIPMap.put(NACConstants.NETWORKS, networks);
+                networkToIPMap.put(NACConstants.IPDETAILS, ipAddresses);
+            }
 
         } catch (ServiceException e) {
             throw e;
