@@ -104,6 +104,8 @@ public class DeviceOperatingSystem {
     private String bootPatch;
     private String componentKey;
     private EntityType entityType;
+    private String macAddressFromSignature;
+    private String hostnameFromSignature;
     //PSC-3504
     private String cookedUp;
 

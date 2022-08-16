@@ -45,5 +45,7 @@ public enum OSPredictor {
     HONEYWELL_CEENTCOMM,
     SRTP,
     GENERIC_OT_HANDLER,
+    TELNET_BANNER_DATA,
+    TELNET_SEL_DATA,
     BROWSER
 }

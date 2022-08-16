@@ -216,6 +216,17 @@ public class IPAddressUtil {
         return rangeLong;
     }
 
+    public static long[][] toLongIPV4Ranges(Set<String> ipv4Ranges) {
+        if (CollectionUtils.isEmpty(ipv4Ranges))
+            return null;
+
+        return ipv4Ranges.stream().map(ipv4Range -> {
+            String[] arr = ipv4Range.split("-");
+            return new long[]{Long.valueOf(arr[0]), Long.valueOf(arr[1])};
+        }).toArray(n -> new long[ipv4Ranges.size()][2]);
+
+    }
+
     /**
      * This method converts and IPv6 range into equivalent range of BigIntegers.
      *
@@ -239,6 +250,14 @@ public class IPAddressUtil {
         }
 
         return rangeBigInteger;
+    }
+
+    public static BigInteger[][] toBigIntegerIPV6Ranges(Set<String> ipv6Ranges) {
+
+        return ipv6Ranges.stream().map(ipv4Range -> {
+            String[] arr = ipv4Range.split("-");
+            return new long[]{Long.valueOf(arr[0]), Long.valueOf(arr[1])};
+        }).toArray(n -> new BigInteger[ipv6Ranges.size()][2]);
     }
 
     public static Map<String, Set<String>> getIpAddressesByIPVersion(Collection<String> details) {
@@ -459,6 +478,14 @@ public class IPAddressUtil {
                 && (startIPToBeCheckedIn.compareTo(startIPToCheck) >= 0 ||
                 (endIPToBeCheckedIn.compareTo(startIPToCheck) >= 0 && endIPToBeCheckedIn.compareTo(endIPToCheck) <= 0));
 
+    }
+
+    public static Set<long[]> removeOverlappedIPV4Ranges(Collection<String> ranges) {
+        if (CollectionUtils.isEmpty(ranges))
+            return Collections.EMPTY_SET;
+
+        return removeOverlappedIPV4Ranges
+                (ranges.stream().map(IPAddressUtil::toLongIPv4Range).collect(Collectors.toSet()));
     }
 
     public static Set<long[]> removeOverlappedIPV4Ranges(Set<long[]> ranges) {
@@ -910,6 +937,7 @@ public class IPAddressUtil {
 
     /**
      * returns IP address as null if 0.0.0.0
+     *
      * @param ipAddress
      * @return
      */
