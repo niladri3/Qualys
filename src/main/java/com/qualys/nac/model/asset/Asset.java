@@ -149,7 +149,7 @@ public class Asset {
     private HoneywellCeentcomm honeywellCeentcomm;
     private SRTP srtp;
     private Map<String, Object> otProtocol;
-    private Telnet telnet;
+    private Browser browser;
 
     private Set<Network> networks;
     private String networkUuid;
