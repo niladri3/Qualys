@@ -49,4 +49,5 @@ public final class Type {
     public static final String OPTO = "opto";
     public static final String PCWORX = "pcworx";
     public static final String TELNET = "telnet";
+    public static final String BROWSER = "browser";
 }

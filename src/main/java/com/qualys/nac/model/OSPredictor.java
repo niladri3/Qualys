@@ -46,5 +46,6 @@ public enum OSPredictor {
     SRTP,
     GENERIC_OT_HANDLER,
     TELNET_BANNER_DATA,
-    TELNET_SEL_DATA
+    TELNET_SEL_DATA,
+    BROWSER
 }
