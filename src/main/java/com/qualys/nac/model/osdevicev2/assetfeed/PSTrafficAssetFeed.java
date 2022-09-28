@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.UUID;
+
 /**
  * This contract contains asset information respective .
  */
@@ -18,13 +20,14 @@ import lombok.Data;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class PSTrafficAssetFeed {
 
-    public String id;
+    public UUID id;
     public String leId;
-    public String leAssetId;
+    public UUID leAssetId;
     public String assetUuid;
     public Event event;
     public String protocol;
     public Long timestamp;
+    public Boolean isServer;
     public AssetUpdate update;
 
 }
