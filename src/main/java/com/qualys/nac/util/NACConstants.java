@@ -115,4 +115,39 @@ public class NACConstants {
 
     public static final String DOT_LOCAL = ".local";
 
+    public static final String VENDOR_NAME = "vendorName";
+    public static final String SERIAL_NUMBER = "serialNumber";
+    public static final String FIRMWARE_VERSION = "firmwareVersion";
+    public static final String FIRMWARE = "firmware";
+    public static final String BOOT_VERSION = "bootVersion";
+    public static final String VENDOR_ID = "vendorId";
+    public static final String ORDER_ID = "orderId";
+    public static final String MODULE_TYPE = "moduleType";
+    public static final String DEVICE_TYPE = "deviceType";
+    public static final String APPLICATION_VERSION = "applicationVersion";
+    public static final String MODEL_NAME = "modelName";
+    public static final String SOFTWARE_VERSION = "softwareVersion";
+    public static final String CAPABILITIES = "capabilities";
+
+    public static final String PART_NUMBER = "partNumber";
+    public static final String PRODUCT_NAME = "productName";
+    public static final String ITEM_REVISION = "itemRevision";
+    public static final String XML_DATA = "xmlData";
+    public static final String ORDER_IDs = "orderIds";
+    public static final String BRAND_NAME = "brandName";
+
+    public static final String PRODUCT_CODE = "productCode";
+    public static final String OS_NAME = "osName";
+    public static final String OS_VERSION = "osVersion";
+    public static final String SYSTEM_DESCRIPTION = "systemDescription";
+    public static final String REVISION = "revision";
+
+    public static final String CPU_INFO = "cpuInfo";
+    public static final String MODEL_NUMBER = "modelNumber";
+    public static final String APP_VERSION = "appVersion";
+    public static final String OEM_NAME = "oemName";
+    public static final String S7_Order_ID_PREFIX = "6ES7";
+
+    public static final String PLATFORM = "platform";
+
 }
