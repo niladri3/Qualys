@@ -30,7 +30,7 @@ public class ProtocolAttribute {
     private SMTP smtp;
     private Browser browser;
 
-    private Map<String, Object> otProtocolAttributes;
+    private Map<String, Object> ot;
 
     private Kerberos krb;
     private NetBIOS netbios;
