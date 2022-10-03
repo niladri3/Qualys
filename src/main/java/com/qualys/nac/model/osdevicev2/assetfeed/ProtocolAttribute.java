@@ -24,37 +24,7 @@ public class ProtocolAttribute {
     private SMTP smtp;
     private Browser browser;
     /**
-     * OT protocol attributes
-     */
-    private EthernetIP enip;
-    private CommonIndustrialProtocol cip;
-    private S7 s7;
-    private Profinet pndcp;
-    private Profinet pndcerpc;
-    private Lldp lldp;
-    private Bacnet bacnet;
-    private ModBus modbus;
-    private S7Plus s7plus;
-    private DNP3 dnp3;
-    private MMS mms;
-    private PCCC pccc;
-    private Fox fox;
-    private Fins fins;
-    private SMB smb;
-    private EtherCAT ethercat;
-    private Melsoft melsoft;
-    private DeltaV deltaV;
-    private Crimson crimson;
-    private CDP cdp;
-    private Toyopuc toyopuc;
-    private MicrosoftDiscoveryProtocol microsoftdiscoveryprotocol;
-    private MetasysPrivateMessage metasysprivatemessage;
-    private Proconos proconos;
-    private HoneywellCeentcomm honeywellCeentcomm;
-    private SRTP srtp;
-    private Telnet telnet;
-    /**
-     * Common for all new OT protocols
+     * Common for all old/new OT protocols
      */
     private Map<String, Object> otProtocol;
 

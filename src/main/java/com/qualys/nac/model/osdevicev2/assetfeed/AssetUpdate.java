@@ -34,7 +34,7 @@ public class AssetUpdate {
     public Long discovered;
     public Integer port;
     public Boolean isServer;
-    private Set<Protocol> protocols;
+    public Set<Protocol> appProtocols;
     public ProtocolAttribute protocolsAttribute;
 
     /**
