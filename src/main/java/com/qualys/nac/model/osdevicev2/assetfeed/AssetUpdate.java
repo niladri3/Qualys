@@ -17,6 +17,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Map;
+import java.util.Set;
 
 @Data
 @Builder
@@ -33,7 +34,8 @@ public class AssetUpdate {
     public Long discovered;
     public Integer port;
     public Boolean isServer;
-    public Map<Protocol, Object> protocolsAttribute;
+    private Set<Protocol> protocols;
+    public ProtocolAttribute protocolsAttribute;
 
     /**
      * Application layer protocol data starts here.

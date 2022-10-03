@@ -1,0 +1,85 @@
+package com.qualys.nac.model.osdevicev2.assetfeed;
+
+import com.qualys.nac.model.discovery.*;
+import com.qualys.nac.model.traffic20.*;
+import com.qualys.nac.model.traffic20.otprotocol.*;
+import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
+import com.qualys.nac.model.traffic20.protocol.CDP;
+import com.qualys.nac.util.JSONUtil;
+
+import java.util.Map;
+
+public class ProtocolAttribute {
+
+    private TCP tcp;
+    private SSL ssl;
+    /**
+     * TCP Signatures of Server Asset are SynAck signatures.
+     */
+    private SYNACK synack;
+    private HTTP http;
+    private SSH ssh;
+    private Snmp snmp;
+    private DHCP dhcp;
+    private SMTP smtp;
+    private Browser browser;
+    /**
+     * OT protocol attributes
+     */
+    private EthernetIP enip;
+    private CommonIndustrialProtocol cip;
+    private S7 s7;
+    private Profinet pndcp;
+    private Profinet pndcerpc;
+    private Lldp lldp;
+    private Bacnet bacnet;
+    private ModBus modbus;
+    private S7Plus s7plus;
+    private DNP3 dnp3;
+    private MMS mms;
+    private PCCC pccc;
+    private Fox fox;
+    private Fins fins;
+    private SMB smb;
+    private EtherCAT ethercat;
+    private Melsoft melsoft;
+    private DeltaV deltaV;
+    private Crimson crimson;
+    private CDP cdp;
+    private Toyopuc toyopuc;
+    private MicrosoftDiscoveryProtocol microsoftdiscoveryprotocol;
+    private MetasysPrivateMessage metasysprivatemessage;
+    private Proconos proconos;
+    private HoneywellCeentcomm honeywellCeentcomm;
+    private SRTP srtp;
+    private Telnet telnet;
+    /**
+     * Common for all new OT protocols
+     */
+    private Map<String, Object> otProtocol;
+
+    private Kerberos krb;
+    private NetBIOS netbios;
+    private AMS ams;
+    private SIP sip;
+
+    /**
+     * UPnP signatures
+     */
+    private Map<String, AssetAttribute> upnpData;
+
+    /**
+     * Qualys Cloud Agent Correlation Id will be reported in this param
+     */
+    private String qcaCorrelationId;
+
+    @Override
+    public String toString() {
+        return JSONUtil.convertToJson(this);
+    }
+
+//    public boolean isInventoried() {
+//        return null != discovered && discovered > 0;
+//    }
+
+}

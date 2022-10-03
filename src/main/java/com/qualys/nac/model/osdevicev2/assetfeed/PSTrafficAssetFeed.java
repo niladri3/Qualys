@@ -26,8 +26,11 @@ public class PSTrafficAssetFeed {
     public String assetUuid;
     public Event event;
     public String protocol;
-    public Long timestamp;
     public Boolean isServer;
     public AssetUpdate update;
+    /**
+     * Timestamp when PsTrafficAssetFeed got published.
+     */
+    public Long timestamp;
 
 }
