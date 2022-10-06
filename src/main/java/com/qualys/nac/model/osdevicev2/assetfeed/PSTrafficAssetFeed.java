@@ -20,17 +20,17 @@ import java.util.UUID;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class PSTrafficAssetFeed {
 
-    public UUID id;
-    public String leId;
-    public UUID leAssetId;
-    public String assetUuid;
-    public Event event;
-    public String protocol;
-    public Boolean isServer;
-    public AssetUpdate update;
+    private UUID id;
+    private String leId;
+    private UUID leAssetId;
+    private String assetUuid;
+    private Event event;
+    private String protocol;
+    private Boolean isServer;
+    private AssetUpdate update;
     /**
      * Timestamp when PsTrafficAssetFeed got published.
      */
-    public Long timestamp;
+    private Long timestamp;
 
 }
