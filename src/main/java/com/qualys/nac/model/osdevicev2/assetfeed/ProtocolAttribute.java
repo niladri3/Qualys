@@ -6,9 +6,15 @@ import com.qualys.nac.model.traffic20.otprotocol.*;
 import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
 import com.qualys.nac.model.traffic20.protocol.CDP;
 import com.qualys.nac.util.JSONUtil;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.Map;
 
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class ProtocolAttribute {
 
     private TCP tcp;
@@ -23,10 +29,8 @@ public class ProtocolAttribute {
     private DHCP dhcp;
     private SMTP smtp;
     private Browser browser;
-    /**
-     * Common for all old/new OT protocols
-     */
-    private Map<String, Object> otProtocol;
+
+    private Map<String, Object> ot;
 
     private Kerberos krb;
     private NetBIOS netbios;
