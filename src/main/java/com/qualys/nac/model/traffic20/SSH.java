@@ -22,4 +22,8 @@ public class SSH {
      */
     private Map<String, AssetAttribute> version;
 
+    private Map<String,AssetAttribute> sshClient;
+
+    private Map<String,AssetAttribute> sshServer;
+
 }

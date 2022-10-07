@@ -1,5 +1,7 @@
 package com.qualys.nac.model.osdevicev2.assetfeed;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.traffic20.*;
 import com.qualys.nac.model.traffic20.otprotocol.*;
@@ -15,6 +17,8 @@ import java.util.Map;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ProtocolAttribute {
 
     private TCP tcp;
@@ -29,6 +33,7 @@ public class ProtocolAttribute {
     private DHCP dhcp;
     private SMTP smtp;
     private Browser browser;
+    private Telnet telnet;
 
     private Map<String, Object> ot;
 
