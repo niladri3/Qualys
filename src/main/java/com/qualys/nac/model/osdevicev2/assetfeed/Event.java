@@ -5,6 +5,7 @@ public enum Event {
     UPDATE,
     LINK,
     DELETE,
-    MIGRATED
+    MIGRATED,
+    PURGE
 
 }
