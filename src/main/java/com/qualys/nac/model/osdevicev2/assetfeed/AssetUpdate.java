@@ -2,11 +2,9 @@ package com.qualys.nac.model.osdevicev2.assetfeed;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.osdevicev2.Protocol;
 import com.qualys.nac.model.traffic.SSL;
 import com.qualys.nac.model.traffic20.DNS;
 import com.qualys.nac.model.traffic20.SMTP;
-import com.qualys.nac.model.traffic20.TCP;
 import com.qualys.nac.model.traffic20.protocol.DHCP;
 import com.qualys.nac.model.traffic20.protocol.HTTP;
 import com.qualys.nac.model.traffic20.protocol.Kerberos;
@@ -16,6 +14,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -27,15 +26,15 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AssetUpdate {
 
-    public String address;
-    public String hostname;
-    public String macAddress;
-    public String configuredFqdn;
-    public Long discovered;
-    public Integer port;
-    public Boolean isServer;
-    public Set<String> appProtocols;
-    public ProtocolAttribute protocolsAttribute;
+    private String address;
+    private String hostname;
+    private String macAddress;
+    private String configuredFqdn;
+    private Long discovered;
+    private Integer port;
+    private Boolean isServer;
+    private Set<String> appProtocols;
+    private ProtocolAttribute protocolsAttribute;
 
     /**
      * Application layer protocol data starts here.
@@ -52,11 +51,18 @@ public class AssetUpdate {
      */
     private SIPAppProtocol sip;
 
-
 /**
  *  Application layer protocol data ends here.
  *
  */
+
+    /**
+     * Since in the asset feed consumer all the traffic update message will be consolidated into single one there
+     * is a chance of loosing the http which consists of correlationid, IOT device details.
+     * For that reason another list has been maintained.
+     */
+    private List<HTTP> https;
+
 }
 
 

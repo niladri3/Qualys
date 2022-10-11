@@ -11,6 +11,7 @@ import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -111,6 +112,11 @@ public class DeviceOperatingSystem {
 
     private Map<String, ComponentDeviceOS> componentDeviceOS;
     private Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
+
+    /**
+     * Each handler other then os,device should also respond the update query that needs to be triggered
+     */
+    private List<String> updatedQueries;
 
 
     @Override
