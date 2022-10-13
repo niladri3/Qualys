@@ -35,7 +35,7 @@ public class ProtocolAttribute {
     private Browser browser;
     private Telnet telnet;
 
-    private Map<String, Object> ot;
+    private Map<String, Map<String, Object>> otProtocolAttributes;
 
     private Kerberos krb;
     private NetBIOS netbios;
