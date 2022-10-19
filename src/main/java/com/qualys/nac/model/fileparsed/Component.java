@@ -15,7 +15,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Component {
     private Integer slotNo;
-    private Integer subSlotNo;
+    private Long subSlotNo;
     private String uuid;
     private String moduleName;
     private String relationship;
