@@ -5,10 +5,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.traffic.SSL;
 import com.qualys.nac.model.traffic20.DNS;
 import com.qualys.nac.model.traffic20.SMTP;
-import com.qualys.nac.model.traffic20.protocol.DHCP;
-import com.qualys.nac.model.traffic20.protocol.HTTP;
-import com.qualys.nac.model.traffic20.protocol.Kerberos;
-import com.qualys.nac.model.traffic20.protocol.SIPAppProtocol;
+import com.qualys.nac.model.traffic20.SSH;
+import com.qualys.nac.model.traffic20.protocol.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -33,6 +31,7 @@ public class AssetUpdate {
     private Long discovered;
     private Integer port;
     private Boolean isServer;
+    private Long lastSeen;
     private Set<String> appProtocols;
     private ProtocolAttribute protocolsAttribute;
 
@@ -40,12 +39,12 @@ public class AssetUpdate {
      * Application layer protocol data starts here.
      */
     private SSL ssl;
-    private HTTP http;
     // Key in following dns map is DNS Query
     private Map<String, DNS> dns;
     private DHCP dhcp;
     private Kerberos krb;
     private SMTP smtp;
+
     /**
      * Session Initiation Protocol
      */
@@ -61,7 +60,7 @@ public class AssetUpdate {
      * is a chance of loosing the http which consists of correlationid, IOT device details.
      * For that reason another list has been maintained.
      */
-    private List<HTTP> https;
+    private List<IoTDeviceReqRespContent> httpReqRespContent;
 
 }
 

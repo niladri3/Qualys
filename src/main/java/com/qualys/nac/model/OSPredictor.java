@@ -1,6 +1,8 @@
 package com.qualys.nac.model;
 
 public enum OSPredictor {
+    SNMP_SYSTEM_DESCRIPTION,
+    SNMP_OBJECT_ID,
     SNMP,
     SSH_CLIENT,
     SSH_SERVER,
@@ -47,5 +49,7 @@ public enum OSPredictor {
     GENERIC_OT_HANDLER,
     TELNET_BANNER_DATA,
     TELNET_SEL_DATA,
-    BROWSER
+    BROWSER,
+    HTTP_REQUEST_CONTENT,
+    HTTP_RESPONSE_CONTENT
 }
