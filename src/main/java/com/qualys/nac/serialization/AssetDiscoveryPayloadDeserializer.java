@@ -9,7 +9,7 @@ import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.serialization.Deserializer;
 
 import java.util.Map;
-
+@Deprecated
 public class AssetDiscoveryPayloadDeserializer implements Deserializer<AssetDiscoveryPayload> {
 
     private ObjectMapper jacksonObjectMapper;
