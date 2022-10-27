@@ -43,7 +43,7 @@ public class DeviceOperatingSystem {
     private Source source;
     private String deviceUuid;
     private String fileHash;
-    private Integer subSlotNo;
+    private Long subSlotNo;
     private String fullRackPosition;
 
     /**

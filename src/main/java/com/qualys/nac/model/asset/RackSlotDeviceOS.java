@@ -24,7 +24,6 @@ public class RackSlotDeviceOS {
     /**
      * Used for fileParsedAssets
      */
-    private Integer subSlotNo;
     private String fullRackPosition;
 
     private Set<String> osProtocols;

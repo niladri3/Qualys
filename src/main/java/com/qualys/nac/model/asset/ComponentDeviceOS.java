@@ -24,7 +24,7 @@ public class ComponentDeviceOS {
     /**
      * Used for fileParsedAssets
      */
-    private Integer subSlotNo;
+    private Long subSlotNo;
     private String fullRackPosition;
 
     private Set<String> osProtocols;
