@@ -30,6 +30,8 @@ public class PSTrafficAssetFeed {
     private String protocol;
     private Boolean isServer;
     private AssetUpdate update;
+    private Boolean isManaged;
+    private String assetToBeDeleted;
     /**
      * Timestamp when PsTrafficAssetFeed got published.
      */
