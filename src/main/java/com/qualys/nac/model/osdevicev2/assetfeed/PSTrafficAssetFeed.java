@@ -24,7 +24,7 @@ public class PSTrafficAssetFeed {
 
     private UUID id;
     private String leId;
-    private UUID leAssetId;
+    private String leAssetId;
     private String assetUuid;
     private Event event;
     private String protocol;
