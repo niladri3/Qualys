@@ -2,12 +2,14 @@ package com.qualys.nac.model.discovery;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OperatingSystem {
     private String name;
@@ -19,9 +21,9 @@ public class OperatingSystem {
 
     private Double score;
 
-    public OperatingSystem(String name,Double score){
-        this.name=name;
-        this.score=score;
+    public OperatingSystem(String name, Double score) {
+        this.name = name;
+        this.score = score;
     }
 
     @Override
