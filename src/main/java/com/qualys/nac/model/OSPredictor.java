@@ -53,6 +53,6 @@ public enum OSPredictor {
     HTTP_REQUEST_CONTENT,
     HTTP_RESPONSE_CONTENT,
     SSL,
-    SYNACK,
-    TCP
+    TCP,
+    SYNACK
 }

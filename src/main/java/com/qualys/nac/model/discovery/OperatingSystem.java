@@ -21,9 +21,9 @@ public class OperatingSystem {
 
     private Double score;
 
-    public OperatingSystem(String name,Double score){
-        this.name=name;
-        this.score=score;
+    public OperatingSystem(String name, Double score) {
+        this.name = name;
+        this.score = score;
     }
 
     @Override
