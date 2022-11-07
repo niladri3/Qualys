@@ -18,7 +18,7 @@
         <java.version>1.8</java.version>
         <maven.compiler.version>3.6.1</maven.compiler.version>
         <lombok.version>1.16.18</lombok.version>
-        <jackson.version>2.12.7</jackson.version>
+        <jackson.version>2.13.4.2</jackson.version>
         <libraries-kafka.version>4.2.1-1</libraries-kafka.version>
         <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
@@ -44,9 +44,13 @@
         <bcprov-jdk15on.version>1.70</bcprov-jdk15on.version>
         <guava.version>31.1-jre</guava.version>
         <logback-core.version>1.2.11</logback-core.version>
-        <netty.version>4.1.82.Final</netty.version>
+        <netty.version>4.1.84.Final</netty.version>
         <spring.version>5.3.23</spring.version>
-        <spring-security-crypto.version>5.7.3</spring-security-crypto.version>
+        <snakeyaml.version>1.33</snakeyaml.version>
+        <commons-codec.version>1.15</commons-codec.version>
+        <http-client.version>4.5.13</http-client.version>
+        <kafka-client.version>2.8.2</kafka-client.version>
+        <common-text.version>1.10.0</common-text.version>
     </properties>
 
     <repositories>
@@ -369,12 +373,6 @@
             <groupId>io.netty</groupId>
             <artifactId>netty-codec</artifactId>
             <version>${netty.version}</version>
-
-
-
-
-
-
         </dependency>
 
         <dependency>
@@ -442,12 +440,6 @@
             <groupId>io.netty</groupId>
             <artifactId>netty-handler</artifactId>
             <version>${netty.version}</version>
-
-
-
-
-
-
         </dependency>
 
         <dependency>

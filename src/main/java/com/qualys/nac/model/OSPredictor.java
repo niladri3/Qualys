@@ -51,5 +51,8 @@ public enum OSPredictor {
     TELNET_SEL_DATA,
     BROWSER,
     HTTP_REQUEST_CONTENT,
-    HTTP_RESPONSE_CONTENT
+    HTTP_RESPONSE_CONTENT,
+    SSL,
+    SYNACK,
+    TCP
 }
