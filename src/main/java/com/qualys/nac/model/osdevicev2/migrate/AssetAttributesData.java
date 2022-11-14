@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.util.CollectionUtils;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -23,11 +24,13 @@ public class AssetAttributesData {
     Map<String, Integer> rackSlotParent = new HashMap<>();
     Map<String, Map<String, String>> componentsAttributes = new HashMap<>();
     Map<String, Map<String, String>> rackSlotAttributes = new HashMap<>();
+    Set<String> appProtocols = new HashSet<>();
 
-    public boolean containsOTAttributes(){
+    public boolean isMigrationRequired() {
         return !CollectionUtils.isEmpty(this.getOtProtocolAttributes())
                 || !CollectionUtils.isEmpty(this.getComponentsAttributes())
                 || !CollectionUtils.isEmpty(this.getRackSlotInfo())
-                || !CollectionUtils.isEmpty(this.getRackSlotParent());
+                || !CollectionUtils.isEmpty(this.getRackSlotParent())
+                || !CollectionUtils.isEmpty(this.getAppProtocols());
     }
 }
