@@ -45,9 +45,9 @@ public class AssetAttributeUtil {
 
 
     public static Map<String, String> mergeAttributes(Map<String, String> mergeFrom, Map<String, String> mergeInto) {
-        if (CollectionUtils.isEmpty(mergeInto))
+        if (null == mergeInto)
             return mergeFrom;
-
+        
         if (CollectionUtils.isEmpty(mergeFrom))
             return mergeInto;
 
