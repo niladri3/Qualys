@@ -6,6 +6,7 @@ public enum Event {
     LINK,
     DELETE,
     MIGRATED,
-    PURGE
+    PURGE,
+    FullPrediction
 
 }
