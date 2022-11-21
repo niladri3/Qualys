@@ -71,6 +71,8 @@ public enum Protocol {
     SIP_UA,
     SIP_SA,
     DHCP,
-    HTTP
+    HTTP,
+    TELNET_SELDATA,
+    TELNET_BANNERDATA
 
 }
