@@ -21,5 +21,5 @@ public class AssetToBeMigratedPayload {
     private String leAssetId;
     private Long timestamp;
     private MigrateSource source;
-    private boolean predictOsDevice;
+    private Boolean predictOsDevice;
 }
