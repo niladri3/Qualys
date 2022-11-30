@@ -5,14 +5,12 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.traffic.SSL;
 import com.qualys.nac.model.traffic20.DNS;
 import com.qualys.nac.model.traffic20.SMTP;
-import com.qualys.nac.model.traffic20.SSH;
 import com.qualys.nac.model.traffic20.protocol.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -60,7 +58,7 @@ public class AssetUpdate {
      * is a chance of loosing the http which consists of correlationid, IOT device details.
      * For that reason another list has been maintained.
      */
-    private List<IoTDeviceReqRespContent> httpReqRespContent;
+    private HttpReqRespContent httpReqRespContent;
 
 }
 

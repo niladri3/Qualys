@@ -16,5 +16,5 @@ public class HTTP {
     private String host;
     private String uri;
     private String xforwardedFor;
-    private Map<String, IoTDeviceReqRespContent> reqResps;
+    private Map<String, HttpReqRespContent> reqResps;
 }

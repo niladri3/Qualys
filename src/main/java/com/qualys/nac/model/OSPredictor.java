@@ -8,11 +8,9 @@ public enum OSPredictor {
     SSH_SERVER,
     DHCP,
     HTTP_UA,
-    UPNP_UA,
     SIP_UA,
     SIP_SA,
     HTTP_SA,
-    UPNP_SA,
     PROFINET,
     S7,
     LLDP,
@@ -50,9 +48,18 @@ public enum OSPredictor {
     TELNET_BANNER_DATA,
     TELNET_SEL_DATA,
     BROWSER,
-    HTTP_REQUEST_CONTENT,
-    HTTP_RESPONSE_CONTENT,
     SSL,
     TCP,
-    SYNACK
+    SYNACK,
+    //This will only be used at the time of storing raw data in asset discovery table after that in asset attribute table once the data is parsed
+    //it will be stored as HTTP_REQUEST_CONTENT or HTTP_RESPONSE_CONTENT.
+    IOTReqResData,
+    HTTP_REQUEST_CONTENT,
+    HTTP_RESPONSE_CONTENT,
+    UPNP_DATA,
+    UPNP_SA,
+    TLS,
+    HTTP
+    
+
 }
