@@ -51,15 +51,17 @@ public enum OSPredictor {
     SSL,
     TCP,
     SYNACK,
+    TLS,
+    HTTP,
     //This will only be used at the time of storing raw data in asset discovery table after that in asset attribute table once the data is parsed
     //it will be stored as HTTP_REQUEST_CONTENT or HTTP_RESPONSE_CONTENT.
-    IOTReqResData,
+    //IOTReqResData,
     HTTP_REQUEST_CONTENT,
     HTTP_RESPONSE_CONTENT,
-    UPNP_DATA,
+    //UPNP_DATA,
     UPNP_SA,
-    TLS,
-    HTTP
+    UPNP_UA
+    
     
 
 }
