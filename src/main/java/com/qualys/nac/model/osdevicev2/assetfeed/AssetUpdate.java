@@ -11,6 +11,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -58,7 +59,7 @@ public class AssetUpdate {
      * is a chance of loosing the http which consists of correlationid, IOT device details.
      * For that reason another list has been maintained.
      */
-    private HttpReqRespContent httpReqRespContent;
+    private List<HttpReqRespContent> httpReqRespContent;
 
 }
 

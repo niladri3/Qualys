@@ -46,6 +46,10 @@ public class ProtocolAttribute {
      * UPnP signatures
      */
     private Map<String, AssetAttribute> upnpData;
+    /**
+     * After parsing upnpData this attribute is filled up.
+     */
+    private UPNP upnp;
 
     /**
      * Qualys Cloud Agent Correlation Id will be reported in this param
