@@ -61,10 +61,10 @@
     </repositories>
 
     <distributionManagement>
-        <repository>
+         <repository>
             <id>qualys-local-releases</id>
             <name>Qualys Releases</name>
-            <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysMilestone/</url>
+            <url>http://xrepo.dev.qualys.com:8081/nexus/content/repositories/QualysTrusted/</url>
         </repository>
         <snapshotRepository>
             <id>qualys-local-snapshots</id>
