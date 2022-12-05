@@ -46,15 +46,21 @@ public class DeviceOperatingSystem {
     private Long subSlotNo;
     private String fullRackPosition;
 
+
     /**
-     * Protocol used to predict Operating System {@link OperatingSystem#getName()}
+     * Predictor used for detecting Operating System {@link OperatingSystem#getName()}
      */
     private Set<String> osProtocols;
 
     /**
-     * Protocols used to predict Device ({@link Device#getBrandName()}, {@link Device#getModelName()} and {@link Device#getType()}
+     * Predictor used for detecting device({@link Device#getBrandName()}, {@link Device#getModelName()} and {@link Device#getType()}
      */
     private Set<String> deviceProtocols;
+
+    /**
+     * After confirming with ICS team if they ar caoable to consume multiple protocols then this will be implmented
+     */
+    //private Set<String> protocols;
 
     /**
      * Operating System name and its corresponding attributes
