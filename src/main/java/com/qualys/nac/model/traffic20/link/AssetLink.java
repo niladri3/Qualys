@@ -14,7 +14,7 @@ import lombok.Data;
 public class AssetLink {
     private String assetUuid;
     private String oldAssetUuid;
-    private LinkReason linkReason;
+    private String linkReason;
     private String linkValue;
     private Boolean isManaged;
 }
