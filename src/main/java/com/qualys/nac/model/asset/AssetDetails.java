@@ -2,7 +2,9 @@ package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.NetworkInterface;
+import com.qualys.nac.model.discovery.OperatingSystem;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -35,4 +37,9 @@ public class AssetDetails {
     private Map<String, String> hostnameSourceMap;
     private Map<String, String> macSourceMap;
     private Long lastSeen;
+    private OperatingSystem operatingSystem;
+    private Device device;
+    private Set<String> osProtocols;
+    private Set<String> deviceProtocols;
+    private Map<String, ComponentDeviceOS> componentDeviceOS;
 }
