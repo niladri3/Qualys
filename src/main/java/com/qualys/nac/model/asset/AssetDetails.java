@@ -31,4 +31,8 @@ public class AssetDetails {
     private Map<String, NetworkInterface> networkInterfaces;
     private Map<String, Map<String, String>> managed;
     private Map<String, Map<String, String>> unManaged;
+    private Long assetFirstSeen;
+    private Map<String, String> hostnameSourceMap;
+    private Map<String, String> macSourceMap;
+    private Long lastSeen;
 }
