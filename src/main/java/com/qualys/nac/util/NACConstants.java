@@ -125,6 +125,8 @@ public class NACConstants {
     public static final String VENDOR_ID = "vendorId";
     public static final String ORDER_ID = "orderId";
     public static final String MODULE_TYPE = "moduleType";
+    public static final String EQUIPMENT_VENDOR = "equipmentVendor";
+    public static final String EQUIPMENT_TYPE = "equipmentType";
     public static final String DEVICE_TYPE = "deviceType";
     public static final String APPLICATION_VERSION = "applicationVersion";
     public static final String MODEL_NAME = "modelName";
