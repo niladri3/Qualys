@@ -26,6 +26,9 @@ public class SignaturePayload {
     private OSPredictor osDeviceHandler;
     private SignaturePath signaturePath;
     private Map<String, AssetAttribute> signatures;
+    private Map<String, String> dhcp124OrDhcp125Signatures;
+    private Long discovered;
+    private Long lastSeen;
     private Long timestamp;
 
     @Override

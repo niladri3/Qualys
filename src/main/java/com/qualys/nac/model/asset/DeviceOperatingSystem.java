@@ -37,6 +37,7 @@ public class DeviceOperatingSystem {
     private String hostname;
     private String address;
     private OSPredictor predictor;
+    private String fingerprint;
     /**
      * Used for fileParsedAssets
      */
