@@ -18,5 +18,6 @@ public class S7Component {
     private String hardwareVersion;
     private String firmwareVersion;
     private String relationship;
+    private String serialNumber;
 
 }
