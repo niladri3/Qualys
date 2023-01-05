@@ -120,12 +120,6 @@ public class DeviceOperatingSystem {
     private Map<String, ComponentDeviceOS> componentDeviceOS;
     private Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
 
-    /**
-     * Each handler other then os,device should also respond the update query that needs to be triggered
-     */
-    private List<String> updatedQueries;
-
-
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
