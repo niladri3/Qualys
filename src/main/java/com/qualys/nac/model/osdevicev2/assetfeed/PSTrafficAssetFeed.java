@@ -3,6 +3,8 @@ package com.qualys.nac.model.osdevicev2.assetfeed;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,14 +22,28 @@ import java.util.UUID;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class PSTrafficAssetFeed {
 
-    public UUID id;
-    public String leId;
-    public UUID leAssetId;
-    public String assetUuid;
-    public Event event;
-    public String protocol;
-    public Long timestamp;
-    public Boolean isServer;
-    public AssetUpdate update;
+    private UUID id;
+    private String leId;
+    private String leAssetId;
+    private String assetUuid;
+    private Event event;
+    private String protocol;
+    private Boolean isServer;
+    private AssetUpdate update;
+    private Boolean isManaged;
+    private String assetToBeDeleted;
+    /**
+     * Timestamp when PsTrafficAssetFeed got published.
+     */
+    private Long timestamp;
+
+    @Override
+    public String toString() {
+        try {
+            return new ObjectMapper().writeValueAsString(this);
+        } catch (JsonProcessingException jpe) {
+            return null;
+        }
+    }
 
 }

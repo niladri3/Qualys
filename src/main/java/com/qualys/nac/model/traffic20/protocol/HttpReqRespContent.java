@@ -13,8 +13,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class IoTDeviceReqRespContent {
+public class HttpReqRespContent {
     private String response;
+    private String request;
     private String reqContentType;
     private String respContentType;
     private String method;

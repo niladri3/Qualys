@@ -20,6 +20,7 @@ public enum SignaturePath {
     dhcp_dhcp_request_options,
     smtp_welcome220,
     telnet_banner_data,
-    telnet_sel_data;
+    telnet_sel_data,
+    http_user_agent;
 
 }

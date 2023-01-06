@@ -7,5 +7,6 @@ public enum DeleteReason {
     LINK,
     IP_MOVEMENT,
     IPF_PURGE,
-    CLEANUP_TRIGGER
+    CLEANUP_TRIGGER,
+    PURGE
 }

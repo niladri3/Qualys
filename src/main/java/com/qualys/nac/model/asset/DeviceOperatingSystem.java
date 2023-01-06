@@ -11,6 +11,7 @@ import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
 import lombok.*;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -36,6 +37,7 @@ public class DeviceOperatingSystem {
     private String hostname;
     private String address;
     private OSPredictor predictor;
+    private String fingerprint;
     /**
      * Used for fileParsedAssets
      */
@@ -45,15 +47,21 @@ public class DeviceOperatingSystem {
     private Long subSlotNo;
     private String fullRackPosition;
 
+
     /**
-     * Protocol used to predict Operating System {@link OperatingSystem#getName()}
+     * Predictor used for detecting Operating System {@link OperatingSystem#getName()}
      */
     private Set<String> osProtocols;
 
     /**
-     * Protocols used to predict Device ({@link Device#getBrandName()}, {@link Device#getModelName()} and {@link Device#getType()}
+     * Predictor used for detecting device({@link Device#getBrandName()}, {@link Device#getModelName()} and {@link Device#getType()}
      */
     private Set<String> deviceProtocols;
+
+    /**
+     * After confirming with ICS team if they ar caoable to consume multiple protocols then this will be implmented
+     */
+    //private Set<String> protocols;
 
     /**
      * Operating System name and its corresponding attributes
@@ -111,7 +119,6 @@ public class DeviceOperatingSystem {
 
     private Map<String, ComponentDeviceOS> componentDeviceOS;
     private Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
-
 
     @Override
     public String toString() {

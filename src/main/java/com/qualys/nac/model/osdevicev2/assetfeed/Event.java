@@ -4,7 +4,10 @@ public enum Event {
 
     UPDATE,
     LINK,
+    LINK_MERGE,
     DELETE,
-    MIGRATED
+    MIGRATED,
+    PURGE,
+    FullPrediction
 
 }

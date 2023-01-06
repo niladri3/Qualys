@@ -70,6 +70,9 @@ public enum Protocol {
     SMTP_WELCOME220,
     SIP_UA,
     SIP_SA,
-    DHCP;
+    DHCP,
+    HTTP,
+    TELNET_SELDATA,
+    TELNET_BANNERDATA
 
 }

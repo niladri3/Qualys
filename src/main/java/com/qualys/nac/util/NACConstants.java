@@ -125,6 +125,8 @@ public class NACConstants {
     public static final String VENDOR_ID = "vendorId";
     public static final String ORDER_ID = "orderId";
     public static final String MODULE_TYPE = "moduleType";
+    public static final String EQUIPMENT_VENDOR = "equipmentVendor";
+    public static final String EQUIPMENT_TYPE = "equipmentType";
     public static final String DEVICE_TYPE = "deviceType";
     public static final String APPLICATION_VERSION = "applicationVersion";
     public static final String MODEL_NAME = "modelName";
@@ -153,5 +155,17 @@ public class NACConstants {
     public static final String S7_Order_ID_PREFIX = "6ES7";
 
     public static final String PLATFORM = "platform";
+    public static final String RELATIONSHIP = "relationship";
+    public static final String UNIT_ADDRESS = "unitAddress";
+    public static final String SLAVE_ADDRESS = "slaveAddress";
+    public static final String REVISION_NO = "revisionNo";
+    public static final String SERIAL_NO = "serialNo";
+
+    public static final String FIRMWARE_PATCH = "firmwarePatch";
+    public static final String BOOT_PATCH = "bootPatch";
+    public static final String UNIQUE_IDENTIFIER = "uniqueIdentifier";
+    public static final String SLOT_NO = "slotNo";
+    public static final String TYPE = "type";
+
 
 }

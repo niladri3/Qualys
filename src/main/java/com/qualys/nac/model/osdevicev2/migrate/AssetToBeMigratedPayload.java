@@ -1,14 +1,11 @@
-package com.qualys.nac.model.osdevicev2;
+package com.qualys.nac.model.osdevicev2.migrate;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.OSPredictor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-
-import java.util.Map;
 
 @Data
 @Builder
@@ -17,9 +14,12 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AssetToBeMigratedPayload {
 
-    public String assetUuid;
-    public String leId;
-    public String leAssetId;
-    public Long timestamp;
-
+    private String assetUuid;
+    private String assetToMigrateInto;
+    private MigrateFrom migrateFrom;
+    private String leId;
+    private String leAssetId;
+    private Long timestamp;
+    private MigrateSource source;
+    private Boolean predictOsDevice;
 }
