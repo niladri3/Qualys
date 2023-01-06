@@ -2,6 +2,7 @@ package com.qualys.nac.model.osdevicev2.assetfeed;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.orbitz.consul.util.Http;
 import com.qualys.nac.model.traffic.SSL;
 import com.qualys.nac.model.traffic20.DNS;
 import com.qualys.nac.model.traffic20.SMTP;
@@ -48,18 +49,21 @@ public class AssetUpdate {
      * Session Initiation Protocol
      */
     private SIPAppProtocol sip;
-
-/**
- *  Application layer protocol data ends here.
- *
- */
-
+    
+    private HTTP http;
+    
     /**
      * Since in the asset feed consumer all the traffic update message will be consolidated into single one there
      * is a chance of loosing the http which consists of correlationid, IOT device details.
      * For that reason another list has been maintained.
      */
-    private List<HttpReqRespContent> httpReqRespContent;
+    private HttpReqRespContent httpReqRespContent;
+
+
+    /**
+     *  Application layer protocol data ends here.
+     *
+     */
 
 }
 
