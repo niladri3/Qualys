@@ -20,5 +20,6 @@ public class Browser {
     private Map<String, AssetAttribute> osVersion;
     private Map<String, AssetAttribute> serverType;
     private Map<String, AssetAttribute> protoVersion;
+    private Map<String, AssetAttribute> domain;
 
 }
