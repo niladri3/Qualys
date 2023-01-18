@@ -3,6 +3,7 @@ package com.qualys.nac.model;
 public enum OSPredictor {
     SNMP_SYSTEM_DESCRIPTION,
     SNMP_OBJECT_ID,
+    SNMP_ENTERPRISE_NUMBER,
     SNMP,
     SSH_CLIENT,
     SSH_SERVER,

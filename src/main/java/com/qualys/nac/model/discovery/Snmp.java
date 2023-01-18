@@ -20,4 +20,5 @@ public class Snmp {
      */
     private String hostname;
     private SystemInfo systemInfo;
+    private EnterpriseNumber enterpriseNumber;
 }
