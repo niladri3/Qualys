@@ -155,4 +155,9 @@ public class Asset {
     private String networkUuid;
     private Source source;
     private FileParsedAttr fileParsedAttrs;
+    private String assetType;
+
+    public boolean isNonHostType(){
+        return null != assetType && !"HOST".equalsIgnoreCase(assetType);
+    }
 }
