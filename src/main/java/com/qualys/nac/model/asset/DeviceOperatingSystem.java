@@ -92,7 +92,6 @@ public class DeviceOperatingSystem {
     private String description;
     private String firmwareVersion;
     private String protocol;
-
     private String softwareVersion;
     private String hardwareVersion;
     private String orderId;
