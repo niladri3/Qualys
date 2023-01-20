@@ -8,5 +8,6 @@ public enum DeleteReason {
     IP_MOVEMENT,
     IPF_PURGE,
     CLEANUP_TRIGGER,
-    PURGE
+    PURGE,
+    NON_HOST_DETECTED
 }
