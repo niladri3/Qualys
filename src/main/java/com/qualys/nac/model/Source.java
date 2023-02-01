@@ -6,5 +6,6 @@ package com.qualys.nac.model;
 public enum Source {
 
     NPS,
-    IPF
+    IPF,
+    SCANNER
 }
