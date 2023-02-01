@@ -24,7 +24,7 @@ public class UserDeletePayload {
     private String leId;
     private Long timestamp;
     private DeleteReason deleteReason;
-    private Set<String> leAssetId;
+    private Set<String> leAssetIds;
     private Action action;
     private Type type;
 
