@@ -91,7 +91,10 @@ public class DeviceOperatingSystem {
     private EventType eventType = EventType.UPDATE;
     private String description;
     private String firmwareVersion;
+
+    // Should be same as
     private String protocol;
+    private String softwareVersion;
     private String hardwareVersion;
     private String orderId;
     private String vendorName;

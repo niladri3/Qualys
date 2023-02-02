@@ -21,6 +21,9 @@ public enum SignaturePath {
     smtp_welcome220,
     telnet_banner_data,
     telnet_sel_data,
-    http_user_agent;
+    http_user_agent,
+    cdp_softwareVersion,
+    lldp_sysDescription,
+    snmp_sysDescription;
 
 }

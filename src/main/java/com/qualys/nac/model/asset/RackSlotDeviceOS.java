@@ -7,9 +7,14 @@ import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.util.JSONUtil;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.util.Set;
+
 @Data
 @Builder
 @ToString
@@ -37,8 +42,9 @@ public class RackSlotDeviceOS {
     private OperatingSystem operatingSystem;
     private Device device;
 
-
+    private String softwareVersion;
     private String firmwareVersion;
+    private String hardwareVersion;
     private String protocol;
     private String orderId;
     private String vendorName;

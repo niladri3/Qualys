@@ -103,6 +103,8 @@ public class Asset {
 
     private String relationship;
     private String firmwareVersion;
+    private String softwareVersion;
+    private String hardwareVersion;
     private String protocol;
     private String orderId;
     private String vendorName;
