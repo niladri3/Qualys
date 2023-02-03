@@ -116,6 +116,7 @@ public class NACConstants {
     public static final String AUTO = "AUTO";
 
     public static final String DOT_LOCAL = ".local";
+    public static final String DOT = ".";
 
     public static final String VENDOR_NAME = "vendorName";
     public static final String SERIAL_NUMBER = "serialNumber";
