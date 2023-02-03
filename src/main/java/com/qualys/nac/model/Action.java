@@ -10,5 +10,6 @@ public enum Action {
     PURGE,
     DEREGISTER,
     FACTORY_RESET,
-    CONFIGURATION
+    CONFIGURATION,
+    ASSET_DELETE
 }
