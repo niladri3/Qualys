@@ -82,7 +82,7 @@ public class Asset {
 
     private Boolean isManaged;
 
-    private Boolean isDeleted;
+    private boolean isDeleted;
 
     private Long assetFirstSeen;
 
