@@ -1,6 +1,8 @@
 package com.qualys.nac.model;
 
 public enum OSPredictor {
+    BROWSER_OS_VERSION,
+    BROWSER_SERVER_TYPE,
     SNMP_SYSTEM_DESCRIPTION,
     SNMP_OBJECT_ID,
     SNMP_ENTERPRISE_NUMBER,

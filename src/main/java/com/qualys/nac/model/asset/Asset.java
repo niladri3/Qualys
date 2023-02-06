@@ -82,6 +82,8 @@ public class Asset {
 
     private Boolean isManaged;
 
+    private boolean isDeleted;
+
     private Long assetFirstSeen;
 
     private Feedback feedback;
@@ -103,6 +105,8 @@ public class Asset {
 
     private String relationship;
     private String firmwareVersion;
+    private String softwareVersion;
+    private String hardwareVersion;
     private String protocol;
     private String orderId;
     private String vendorName;
