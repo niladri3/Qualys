@@ -90,6 +90,8 @@ public class NACConstants {
     public static final String ADD = "add";
     public static final String REMOVE = "remove";
 
+    public static final String IS_DELETED = "isDeleted";
+
     //Ceph Bucket
     public static final String PASSIVE_SENSOR_FEEDBACK = "passive-sensor-feedback";
     public static final String PASSIVE_SENSOR_TECHSUPPORT = "passive-sensor-techsupport";

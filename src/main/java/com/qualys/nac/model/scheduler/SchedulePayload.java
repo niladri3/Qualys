@@ -21,10 +21,8 @@ public class SchedulePayload {
     @NonNull
     private String triggerGroup;
 
-    @NonNull
     private String topic;
 
-    @NonNull
     private String topicKey;
 
     private String expression;
