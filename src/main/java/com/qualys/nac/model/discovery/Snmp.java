@@ -7,6 +7,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Map;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -20,5 +22,5 @@ public class Snmp {
      */
     private String hostname;
     private SystemInfo systemInfo;
-    private EnterpriseNumber enterpriseNumber;
+    private Map<String, AssetAttribute> enterpriseNumber;
 }
