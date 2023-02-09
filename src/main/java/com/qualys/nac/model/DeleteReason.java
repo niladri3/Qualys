@@ -9,5 +9,6 @@ public enum DeleteReason {
     IPF_PURGE,
     CLEANUP_TRIGGER,
     PURGE,
+    NON_HOST_DETECTED,
     USER_DELETE
 }
