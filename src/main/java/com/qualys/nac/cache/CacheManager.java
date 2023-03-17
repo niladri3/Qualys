@@ -38,10 +38,10 @@ public class CacheManager {
     private String password;
 
     // For future use
-    @Value("${trustStoreLocation}")
+    @Value("${trustStoreLocation : null}")
     private String trustStoreLocation;
 
-    @Value("${trustStorePassword}")
+    @Value("${trustStorePassword : null}")
     private String trustStorePassword;
 
     public CacheManager() throws RedisException {
