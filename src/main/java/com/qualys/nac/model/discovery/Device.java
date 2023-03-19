@@ -22,6 +22,12 @@ public class Device {
         this.type = type;
     }
 
+    public Device(String brandName, Double score, String type) {
+        this.brandName = brandName;
+        this.score = score;
+        this.type = type;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == this) return true;
