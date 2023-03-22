@@ -20,6 +20,7 @@ public class QCAAsset {
     private String key;
     private String id;
     private EventType eventType;
+    private String networkUuid;
     private String ipAddress;
     private String hostname;
     private String macAddress;

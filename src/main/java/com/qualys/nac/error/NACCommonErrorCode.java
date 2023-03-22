@@ -90,4 +90,5 @@ public class NACCommonErrorCode extends ErrorCode {
             new NACCommonErrorCode("112224", "Unable to process {}. Error: {}");
 
     public static NACCommonErrorCode REDIS_READ_EXCEPTION = new NACCommonErrorCode("112224", "Unable to read from Redis for Key : {}. Exception : {}");
+    public static NACCommonErrorCode REDIS_WRITE_EXCEPTION = new NACCommonErrorCode("112225", "Unable to write into Redis for Key : {}. Exception : {}");
 }
