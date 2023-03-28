@@ -1,5 +1,6 @@
 package com.qualys.nac.model.qcaps;
 
+import com.qualys.nac.model.BaseAsset;
 import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.model.qcaps.protocol.DHCP;
 import lombok.AllArgsConstructor;
@@ -15,18 +16,11 @@ import java.util.Set;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class QCAAsset {
+public class QCAAsset extends BaseAsset {
 
     private String key;
     private String id;
     private EventType eventType;
-    private String networkUuid;
-    private String ipAddress;
-    private String hostname;
-    private String macAddress;
-    private String domainName;
-    private Long firstSeen;
-    private Long lastSeen;
     private Set<String> type;
     private Set<String> gatewayIp;
     private DHCP dhcp;
