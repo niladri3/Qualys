@@ -6,7 +6,6 @@ import com.qualys.nac.exception.NACIllegalArgumentException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
 
-
 public class IPAddressValidator {
 
 
