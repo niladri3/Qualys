@@ -79,7 +79,6 @@ public class IPAddressValidator {
     }
 
 
-
     public static boolean checkIsIpv6Address(String ipAddress) {
         if (StringUtils.isEmpty(ipAddress)) {
             throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
@@ -106,12 +105,10 @@ public class IPAddressValidator {
             if (inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
                 return true;
             }
-        } else {
-            if (inetAddressValidator.isValidInet6Address(ipAddress)) {
-                return true;
-            }
-
+        } else if (inetAddressValidator.isValidInet6Address(ipAddress)) {
+            return true;
         }
+
         return false;
     }
 
