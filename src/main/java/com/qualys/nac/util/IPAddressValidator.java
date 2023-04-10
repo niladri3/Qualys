@@ -77,4 +77,39 @@ public class IPAddressValidator {
         }
         return true;
     }
+
+
+    public static boolean checkIsIpv6Address(String ipAddress) {
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
+        }
+        ipAddress = ipAddress.trim();
+        InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
+        if (ipAddress.contains("-")) {
+
+            String[] ips = ipAddress.split("-");
+            if (ips.length < 2) {
+                return false;
+            }
+            String startIp = ips[0];
+            String endIp = ips[1];
+
+            if (inetAddressValidator.isValidInet6Address(startIp) && inetAddressValidator.isValidInet6Address(endIp)) {
+                return true;
+            }
+
+        } else if (ipAddress.contains("/")) {
+
+            int indexOfSubnetNotation = ipAddress.indexOf("/");
+            String ipWithoutSubnetMask = ipAddress.substring(0, indexOfSubnetNotation);
+            if (inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
+                return true;
+            }
+        } else if (inetAddressValidator.isValidInet6Address(ipAddress)) {
+            return true;
+        }
+
+        return false;
+    }
+
 }
