@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Map;
+import java.util.Set;
 
 /**
  * @author prokade
@@ -22,6 +23,7 @@ public class BaseAsset {
     protected String hostname;
     protected String domainName;
     protected Map<String, NetworkInterface> networkInterfaces;
+    private Set<String> gatewayIp;
     protected String networkUuid;
     protected Long firstSeen;
     private Long assetFirstSeen;
