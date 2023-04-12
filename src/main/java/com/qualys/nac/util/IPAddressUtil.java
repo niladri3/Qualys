@@ -254,9 +254,9 @@ public class IPAddressUtil {
 
     public static BigInteger[][] toBigIntegerIPV6Ranges(Set<String> ipv6Ranges) {
 
-        return ipv6Ranges.stream().map(ipv4Range -> {
-            String[] arr = ipv4Range.split("-");
-            return new long[]{Long.valueOf(arr[0]), Long.valueOf(arr[1])};
+        return ipv6Ranges.stream().map(ipv6Range -> {
+            String[] arr = ipv6Range.split("-");
+            return new BigInteger[]{new BigInteger(arr[0]), new BigInteger(arr[1])};
         }).toArray(n -> new BigInteger[ipv6Ranges.size()][2]);
     }
 
