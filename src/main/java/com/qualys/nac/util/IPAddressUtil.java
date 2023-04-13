@@ -13,13 +13,24 @@ import org.apache.commons.validator.routines.InetAddressValidator;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-import static com.qualys.nac.util.IPAddressValidator.isValidIpRange;
-import static com.qualys.nac.util.IPAddressValidator.validateCIDRMask;
-import static com.qualys.nac.util.NACConstants.*;
+import static com.qualys.nac.util.NACConstants.ADD;
+import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS;
+import static com.qualys.nac.util.NACConstants.IPV4;
+import static com.qualys.nac.util.NACConstants.IPV6;
+import static com.qualys.nac.util.NACConstants.REMOVE;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
@@ -770,98 +781,6 @@ public class IPAddressUtil {
         return map;
     }
 
-    /**
-     * Method returns ip address count in details
-     *
-     * @param details
-     * @return
-     */
-    public static BigInteger getIpAddressCount(String details) {
-        List<String> detailsArr = Arrays.asList(details.split("\\s*,\\s*"));
-        //Check if the content of list consist of duplicate string
-        BigInteger ipAddressCount = BigInteger.ZERO;
-        for (String ipDetail : detailsArr) {
-            ipAddressCount = ipAddressCount.add(getAddressCountFromIp(ipDetail));
-        }
-
-        return ipAddressCount;
-    }
-
-    private static BigInteger getAddressCountFromIp(String ipAddress) {
-        BigInteger ipAddressCount = BigInteger.ZERO;
-        if (StringUtils.isEmpty(ipAddress)) {
-            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
-        }
-
-        if (ipAddress.contains("-")) {
-            if (!isValidIpRange(ipAddress)) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
-            }
-            ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
-        } else if (ipAddress.contains("/")) {
-            if (!validateCIDRMask(ipAddress)) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
-            }
-            ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
-        } else {
-            if (!InetAddressValidator.getInstance().isValid(ipAddress)) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
-            }
-            ipAddressCount = ipAddressCount.add(BigInteger.ONE);
-        }
-        return ipAddressCount;
-    }
-
-    private static BigInteger getAddressCountFromIpRange(String ipAddress) {
-
-        String[] ipRangeArr = ipAddress.split("-");
-        String start = ipRangeArr[0].trim();
-        String end = ipRangeArr[1].trim();
-
-        if (IPAddressUtil.isIPv4Address(start) && IPAddressUtil.isIPv4Address(end)) {
-            Long startAddress = IPAddressUtil.ipToLong(start);
-            Long endAddress = IPAddressUtil.ipToLong(end);
-            if (startAddress > endAddress) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_RANGE, start, end);
-            }
-            return BigInteger.valueOf((endAddress - startAddress) + 1);
-        }
-        if (IPAddressUtil.isIPv6Address(start) && IPAddressUtil.isIPv6Address(end)) {
-            IPv6Network iPv6Network = IPAddressUtil.getIPv6NetworkFromIP6Range(start, end);
-            BigInteger startIpv6Address = iPv6Network.getFirst().toBigInteger();
-            BigInteger endIpv6Address = iPv6Network.getLast().toBigInteger();
-            if (startIpv6Address.compareTo(endIpv6Address) > 1) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_RANGE, start, end);
-            }
-            return endIpv6Address.subtract(startIpv6Address).add(BigInteger.ONE);
-        }
-        return BigInteger.ZERO;
-    }
-
-    private static BigInteger getAddressCountFromCidrRange(String ipAddress) {
-
-        String cidrAddress = IPAddressUtil.parseNetworkAddress(ipAddress);
-        if (IPAddressUtil.isIPv4Address(cidrAddress)) {
-            SubnetUtils.SubnetInfo subnetInfo = IPAddressUtil.getSubnetInfoForCidr(ipAddress);
-            Long startAddress = IPAddressUtil.ipToLong(subnetInfo.getLowAddress());
-            Long endAddress = IPAddressUtil.ipToLong(subnetInfo.getHighAddress());
-            if (startAddress > endAddress) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_RANGE, startAddress, endAddress);
-            }
-            return BigInteger.valueOf(endAddress - startAddress + 1);
-        }
-        if (IPAddressUtil.isIPv6Address(cidrAddress)) {
-            IPv6Network iPv6Network = IPAddressUtil.getIPv6NetworkFromCidr(ipAddress);
-            BigInteger startIpv6Address = iPv6Network.getFirst().toBigInteger();
-            BigInteger endIpv6Address = iPv6Network.getLast().toBigInteger();
-            if (startIpv6Address.compareTo(endIpv6Address) > 0) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_RANGE, startIpv6Address, endIpv6Address);
-            }
-            return endIpv6Address.subtract(startIpv6Address).add(BigInteger.ONE);
-        }
-        return BigInteger.ZERO;
-    }
-
     public static Set<String> ipStringToSet(String ipDetails) {
         if (StringUtils.isEmpty(ipDetails))
             return Collections.EMPTY_SET;
@@ -946,5 +865,66 @@ public class IPAddressUtil {
             return null;
 
         return ipAddress;
+    }
+
+    private static BigInteger getAddressCountFromCidrRange(String ipAddress) {
+
+        String cidrAddress = IPAddressUtil.parseNetworkAddress(ipAddress);
+        if (IPAddressUtil.isIPv4Address(cidrAddress)) {
+            SubnetUtils.SubnetInfo subnetInfo = IPAddressUtil.getSubnetInfoForCidr(ipAddress);
+            Long startAddress = IPAddressUtil.ipToLong(subnetInfo.getLowAddress());
+            Long endAddress = IPAddressUtil.ipToLong(subnetInfo.getHighAddress());
+            if (startAddress > endAddress) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_RANGE, startAddress, endAddress);
+            }
+            return BigInteger.valueOf(endAddress - startAddress + 1);
+        }
+        return BigInteger.ZERO;
+    }
+
+    public static BigInteger getAddressCountFromIp(String ipAddress) {
+        BigInteger ipAddressCount = BigInteger.ZERO;
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
+        }
+        ipAddress = ipAddress.trim();
+        if (ipAddress.contains("-")) {
+            if (!IPAddressValidator.isValidIpRange(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+            ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
+        } else if (ipAddress.contains("/")) {
+            if (!IPAddressValidator.validateCIDRMask(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+            ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
+        } else {
+            InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
+            if(inetAddressValidator.isValidInet4Address(ipAddress)){
+                ipAddressCount = ipAddressCount.add(BigInteger.ONE);
+            } else {
+                if(!inetAddressValidator.isValidInet6Address(ipAddress)){
+                    throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+                }
+            }
+        }
+        return ipAddressCount;
+    }
+
+    private static BigInteger getAddressCountFromIpRange(String ipAddress) {
+
+        String[] ipRangeArr = ipAddress.split("-");
+        String start = ipRangeArr[0].trim();
+        String end = ipRangeArr[1].trim();
+
+        if (IPAddressUtil.isIPv4Address(start) && IPAddressUtil.isIPv4Address(end)) {
+            Long startAddress = IPAddressUtil.ipToLong(start);
+            Long endAddress = IPAddressUtil.ipToLong(end);
+            if (startAddress > endAddress) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_RANGE, start, end);
+            }
+            return BigInteger.valueOf((endAddress - startAddress) + 1);
+        }
+        return BigInteger.ZERO;
     }
 }
