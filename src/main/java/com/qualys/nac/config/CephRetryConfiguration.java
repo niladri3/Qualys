@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.retry.RetryPolicy;
 import org.springframework.retry.backoff.BackOffPolicy;
 import org.springframework.retry.backoff.ExponentialBackOffPolicy;
@@ -20,7 +21,8 @@ import java.util.Map;
 /**
  * @author prokade
  */
-public class CephConfiguration {
+@Configuration
+public class CephRetryConfiguration {
     private Logger logger;
 
     @Value("${ceph.retry.noOfRetries:5}")

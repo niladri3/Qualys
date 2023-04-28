@@ -1,4 +1,4 @@
-package com.qualys.nac.model.qcaps.protocol;
+package com.qualys.nac.model.caps.protocol;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;

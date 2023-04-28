@@ -67,7 +67,7 @@ public class CacheManager {
             if (isRedisConfigured(consulPrefix, consulBaseURL, jedisClientFileName)) {
                 try {
                     client = new RedisClient(consulBaseURL, consulPrefix, jedisClientFileName);
-                            //.withTrustStorePassword(trustStorePassword);
+                           // .withTrustStorePassword(trustStorePassword);
                     command = client.subscribe(username, password);
                     log.debug("Remote Redis cache is initialized successfully");
                 } catch (Exception ex) {

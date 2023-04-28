@@ -1,14 +1,13 @@
-package com.qualys.nac.model.qcaps;
+package com.qualys.nac.model.caps;
 
 import com.qualys.nac.model.BaseAsset;
 import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.model.discovery.NetworkInterface;
-import com.qualys.nac.model.qcaps.protocol.DHCP;
+import com.qualys.nac.model.caps.protocol.DHCP;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
