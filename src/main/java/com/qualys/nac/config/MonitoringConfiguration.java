@@ -14,6 +14,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.lang.reflect.Field;
 
+import static com.qualys.nac.config.MonitoringConstants.KAFKA_MESSAGE_COMMIT_FAILURES;
+
 @Slf4j
 public abstract class MonitoringConfiguration {
 
@@ -65,5 +67,13 @@ public abstract class MonitoringConfiguration {
     @Retention(RetentionPolicy.RUNTIME)
     public @interface MetricName {
         String value() default "";
+    }
+
+    public void incrementKafkaMessageCommitFailures(String topicName, Integer count) {
+        registry.counter(KAFKA_MESSAGE_COMMIT_FAILURES, "topic", topicName).increment(count);
+    }
+
+    public void incrementKafkaMessageCommitFailures(String topicName) {
+        registry.counter(KAFKA_MESSAGE_COMMIT_FAILURES, "topic", topicName).increment();
     }
 }
