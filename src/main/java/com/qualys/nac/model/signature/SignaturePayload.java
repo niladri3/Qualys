@@ -30,6 +30,7 @@ public class SignaturePayload {
     private Long discovered;
     private Long lastSeen;
     private Long timestamp;
+    private Boolean readPredictionFromCache;
 
     @Override
     public String toString() {

@@ -91,6 +91,7 @@ public class NACConstants {
     public static final String REMOVE = "remove";
 
     public static final String IS_DELETED = "isDeleted";
+    public static final String RESET_CACHE_TIMESTAMP = "resetCacheTimestamp";
 
     //Ceph Bucket
     public static final String PASSIVE_SENSOR_FEEDBACK = "passive-sensor-feedback";
