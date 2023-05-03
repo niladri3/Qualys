@@ -187,6 +187,18 @@
         </dependency>
 
         <dependency>
+            <groupId>com.qualys.platform</groupId>
+            <artifactId>libraries-qredis</artifactId>
+            <version>${libraries-qredis}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.commons</groupId>
+                    <artifactId>commons-text</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
             <groupId>com.qualys.common</groupId>
             <artifactId>libraries-common</artifactId>
             <version>${libraries-common}</version>
