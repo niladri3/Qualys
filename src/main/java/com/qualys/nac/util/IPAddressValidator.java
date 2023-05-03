@@ -118,13 +118,8 @@ public class IPAddressValidator {
             if (cidrMask < NACConstants.LEAST_ALLOWED_IPv4_CIDR || cidrMask > NACConstants.MAX_ALLOWED_IPv4_CIDR) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
             }
-
-        } else if (inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
-            //Check for allowed cidr value. Now allowed below /104 for IPv6.
-            if (cidrMask < NACConstants.LEAST_ALLOWED_IPv6_CIDR || cidrMask > NACConstants.MAX_ALLOWED_IPv6_CIDR) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
-            }
-        } else {
+        } else
+        if (!inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
             throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
         }
         return true;
