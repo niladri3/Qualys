@@ -497,6 +497,12 @@
             <version>${http-client.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+            <version>${jedis.version}</version>
+        </dependency>
+
         <!--Qualys S3 client to access massif/ceph server -->
         <dependency>
             <groupId>com.qualys.platform</groupId>
