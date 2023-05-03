@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.Source;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -23,6 +24,8 @@ import java.util.UUID;
 public class PSTrafficAssetFeed {
 
     private UUID id;
+    private String assetId;
+    private Source source;
     private String leId;
     private String leAssetId;
     private String assetUuid;

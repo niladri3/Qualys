@@ -1,4 +1,4 @@
-package com.qualys.nac.model.qcaps;
+package com.qualys.nac.model.caps;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

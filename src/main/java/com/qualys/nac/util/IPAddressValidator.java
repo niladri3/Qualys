@@ -125,4 +125,23 @@ public class IPAddressValidator {
         return true;
     }
 
+    public static void validateIP(String ipAddress) {
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
+        }
+        ipAddress = ipAddress.trim();
+        if (ipAddress.contains("-")) {
+            if (!isValidIpRange(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        } else if (ipAddress.contains("/")) {
+            if (!validateCIDRMask(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        } else {
+            if (!InetAddressValidator.getInstance().isValid(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        }
+    }
 }
