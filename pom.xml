@@ -23,7 +23,6 @@
         <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
-        <libraries-dynomite.version>1.13.1</libraries-dynomite.version>
         <springboot-actuator-version>2.6.1</springboot-actuator-version>
         <logstash.logback.encoder>4.9</logstash.logback.encoder>
         <ch.qos.logback.version>1.2.11</ch.qos.logback.version>
@@ -33,7 +32,6 @@
         <com.googlecode.java-ipv6.version>0.17</com.googlecode.java-ipv6.version>
         <commons-validator.version>1.6</commons-validator.version>
         <apache.avro.version>1.11.0</apache.avro.version>
-        <jedis.version>3.6.0</jedis.version>
         <commons.io.version>2.11.0</commons.io.version>
         <libraries-qredis>1.1.1</libraries-qredis>
         <jedis.version>3.7.0</jedis.version>
@@ -256,41 +254,6 @@
             <version>${guava.version}</version>
         </dependency>
 
-        <dependency>
-            <groupId>com.qualys.platform</groupId>
-            <artifactId>libraries-dynomite</artifactId>
-            <version>${libraries-dynomite.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>slf4j-log4j12</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>slf4j-simple</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>javax.servlet</groupId>
-                    <artifactId>servlet-api</artifactId>
-                </exclusion>
-                <!-- Older version 1.2.1 is not required-->
-                <exclusion>
-                    <groupId>com.ecwid.consul</groupId>
-                    <artifactId>consul-api</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>com.google.guava</groupId>
-                    <artifactId>guava</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-
-        <dependency>
-            <groupId>redis.clients</groupId>
-            <artifactId>jedis</artifactId>
-            <version>${jedis.version}</version>
-        </dependency>
-
         <!-- consul-api dependency compatible with org.springframework.cloud:spring-cloud-starter-consul-discovery:jar:2.0.1.RELEASE  -->
         <dependency>
             <groupId>com.ecwid.consul</groupId>
@@ -440,14 +403,6 @@
             <artifactId>jnr-posix</artifactId>
             <version>${jnr-posix.version}</version>
         </dependency>
-
-
-        <dependency>
-            <groupId>redis.clients</groupId>
-            <artifactId>jedis</artifactId>
-            <version>${jedis.version}</version>
-        </dependency>
-
 
         <!--dependency added for quasar fix -->
         <dependency>
