@@ -28,6 +28,11 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DeviceOperatingSystem {
 
+    private Source source;
+    private CloudAgentPassiveSensor caps;
+    //TODO-- Implementation pending for below objects(nps and ipf)
+    //private NetworkPassiveSensor nps;
+    //private IndustrialProjectFile ipf;
     private String leId;
     private String leAssetId;
     private String assetUuid;
@@ -41,7 +46,6 @@ public class DeviceOperatingSystem {
     /**
      * Used for fileParsedAssets
      */
-    private Source source;
     private String deviceUuid;
     private String fileHash;
     private Long subSlotNo;
