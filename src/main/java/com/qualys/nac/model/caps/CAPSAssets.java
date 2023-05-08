@@ -13,7 +13,7 @@ import java.util.Set;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class QCAAssets {
+public class CAPSAssets {
 
     private String id;
     private String customerUuid;
@@ -24,6 +24,6 @@ public class QCAAssets {
     private String assetUuid;
     private Long timestamp;
     private Set<String> subnets;
-    private List<QCAAsset> assets;
+    private List<CAPSAsset> assets;
     private AssetsEventType eventType;
 }
