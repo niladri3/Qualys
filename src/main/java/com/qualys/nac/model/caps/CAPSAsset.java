@@ -12,6 +12,7 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -29,6 +30,7 @@ public class CAPSAsset extends BaseAsset {
     private String agentUuid;
     private EventType eventType;
     private Set<String> type;
+    private List<String> dnsServers;
     private DHCP dhcp;
     private Map<String, AssetAttribute> upnpData;
     private Map<String, NetworkInterface> networkInterfaces;
