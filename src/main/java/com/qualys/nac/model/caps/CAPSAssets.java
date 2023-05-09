@@ -18,7 +18,7 @@ public class CAPSAssets {
     private String id;
     private String customerUuid;
     private String networkUuid;
-    private Long agentId;
+    private String agentId;
     private String correlationId;
     private String hostname;
     private String assetUuid;
