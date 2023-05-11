@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.stereotype.Repository;
 import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.exception.SdkClientException;
@@ -23,6 +25,7 @@ import java.net.URL;
 
 @Slf4j
 @Repository
+@ComponentScan("com.qualys.nac")
 public class CephRepository {
 
     @Autowired
@@ -34,7 +37,8 @@ public class CephRepository {
     private CephRetryConfiguration retryConfiguration;
 
     @Autowired(required = false)
-    private QS3Client client;
+    @Qualifier("nacS3Client")
+    private QS3Client nacS3Client;
 
     @PostConstruct
     void init() {
@@ -42,13 +46,14 @@ public class CephRepository {
     }
 
     public void createBucket(String bucketName) {
-        client.createBucket(CreateBucketRequest.builder().bucket(bucketName).build());
+        nacS3Client.createBucket(CreateBucketRequest.builder()
+                .bucket(bucketName)
+                .build());
         logger.info("New bucket {} got created", bucketName);
     }
-
     public boolean checkBucketExists(String bucketName) {
         try {
-            client.getBucketAcl(GetBucketAclRequest.builder().bucket(bucketName).build());
+            nacS3Client.getBucketAcl(GetBucketAclRequest.builder().bucket(bucketName).build());
             return true;
         } catch (Exception e) {
             logger.info("Bucket : {} doesn't exist in ceph", bucketName);
@@ -56,42 +61,48 @@ public class CephRepository {
         }
     }
 
-    public void setBucketRules(String bucketName) {
+    /**
+     * This method ensures that specified bucket is present or else creates one
+     *
+     * @param bucketName
+     */
 
-        LifecycleRule rule = LifecycleRule.builder()
-                .id("rule")
-                //.expiration(LifecycleExpiration.builder().days(ttl).build())
-                .prefix("")
-                .status(ExpirationStatus.DISABLED)
+    public void ensureBucket(String bucketName) {
+        HeadBucketRequest headBucketRequest = HeadBucketRequest.builder()
+                .bucket(bucketName)
                 .build();
-
-        BucketLifecycleConfiguration bucketLifecycleConfiguration = BucketLifecycleConfiguration.builder().rules(rule).build();
         try {
-            client.putBucketLifecycleConfiguration(PutBucketLifecycleConfigurationRequest.builder()
+            nacS3Client.headBucket(headBucketRequest).sdkHttpResponse().statusCode();
+            //If bucket not present QS3Client throws NoSuchBucket Exception
+        } catch (NoSuchBucketException e) {
+            CreateBucketRequest createBucketRequest = CreateBucketRequest
+                    .builder()
                     .bucket(bucketName)
-                    .lifecycleConfiguration(bucketLifecycleConfiguration)
-                    .build());
-            logger.info("Bucket: {} has been setup with in ceph", bucketName);
+                    .createBucketConfiguration(CreateBucketConfiguration.builder()
+                            .locationConstraint("")
+                            .build())
+                    .acl(BucketCannedACL.PUBLIC_READ_WRITE)
+                    .build();
+            nacS3Client.createBucket(createBucketRequest);
         } catch (Exception e) {
-            logger.error(NACCommonErrorCode.OPERATION_FAILED_ERROR, e);
-            throw e;
+            throw new RuntimeException(e);
         }
     }
 
     public void deleteBucket(String bucketName) {
 
         //TODO revisit this method for batch delete
-        ListObjectsResponse objects = client.listObjects(ListObjectsRequest.builder().bucket(bucketName).build());
+        ListObjectsResponse objects = nacS3Client.listObjects(ListObjectsRequest.builder().bucket(bucketName).build());
         do {
             for (S3Object objectSummary : objects.contents()) {
 
                 String key = objectSummary.key();
-                client.deleteObject(DeleteObjectRequest.builder().bucket(bucketName).key(key).build());
+                nacS3Client.deleteObject(DeleteObjectRequest.builder().bucket(bucketName).key(key).build());
                 logger.info("Object : {} inside the bucket : {} has been deleted", key, bucketName);
 
             }
         } while (objects.isTruncated());
-        client.deleteBucket(DeleteBucketRequest.builder().bucket(bucketName).build());
+        nacS3Client.deleteBucket(DeleteBucketRequest.builder().bucket(bucketName).build());
         logger.info("Bucket : {} has been deleted", bucketName);
     }
 
@@ -100,7 +111,7 @@ public class CephRepository {
         if (StringUtils.isEmpty(bucketName) || StringUtils.isEmpty(fileName))
             return null;
 
-        ResponseBytes<GetObjectResponse> responseInputStream = client.getObjectAsBytes(GetObjectRequest.builder().bucket(bucketName).key(fileName).build());
+        ResponseBytes<GetObjectResponse> responseInputStream = nacS3Client.getObjectAsBytes(GetObjectRequest.builder().bucket(bucketName).key(fileName).build());
         return responseInputStream.asInputStream();
     }
 
@@ -112,7 +123,7 @@ public class CephRepository {
         if (StringUtils.isEmpty(fileName)) {
             logger.info("File name is null or empty in the given request for the bucket [{}]", bucketName);
         }
-        URL url = client.utilities().getUrl(GetUrlRequest.builder().bucket(bucketName).key(fileName).endpoint(URI.create(client.getS3ClientProperties().getEndpoint())).build());
+        URL url = nacS3Client.utilities().getUrl(GetUrlRequest.builder().bucket(bucketName).key(fileName).endpoint(URI.create(nacS3Client.getS3ClientProperties().getEndpoint())).build());
         logger.info("Download URL: {} has been generated for the file: {} in the bucket: {}", url, fileName, bucketName);
         return url;
     }
@@ -131,7 +142,7 @@ public class CephRepository {
                         .key(filePath)
                         .acl(ObjectCannedACL.PUBLIC_READ)
                         .build();
-                client.putObject(putObjectRequest, RequestBody.fromBytes(bytes));
+                nacS3Client.putObject(putObjectRequest, RequestBody.fromBytes(bytes));
                 logger.info("File has been saved at path: {} in the bucket: {}", filePath, bucketName);
                 return bytes;
             });
