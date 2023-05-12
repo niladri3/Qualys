@@ -81,7 +81,6 @@ public class CephRepository {
                     .createBucketConfiguration(CreateBucketConfiguration.builder()
                             .locationConstraint("")
                             .build())
-                    .acl(BucketCannedACL.PUBLIC_READ_WRITE)
                     .build();
             nacS3Client.createBucket(createBucketRequest);
         } catch (Exception e) {
