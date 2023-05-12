@@ -127,34 +127,4 @@ public class CephRepository {
         logger.info("Download URL: {} has been generated for the file: {} in the bucket: {}", url, fileName, bucketName);
         return url;
     }
-
-    public byte[] uploadData(String bucketName, String filePath, InputStream inputStream) throws IOException {
-
-        if (StringUtils.isEmpty(bucketName) || StringUtils.isEmpty(filePath) || null == inputStream || inputStream.available() == 0)
-            return null;
-        byte[] bytes = IOUtils.toByteArray(inputStream);
-        try {
-
-            retryConfiguration.retryCephTemplate().execute(retryContext -> {
-
-                PutObjectRequest putObjectRequest = PutObjectRequest.builder()
-                        .bucket(bucketName)
-                        .key(filePath)
-                        .acl(ObjectCannedACL.PUBLIC_READ)
-                        .build();
-                nacS3Client.putObject(putObjectRequest, RequestBody.fromBytes(bytes));
-                logger.info("File has been saved at path: {} in the bucket: {}", filePath, bucketName);
-                return bytes;
-            });
-        } catch (SdkClientException sce) {
-            logger.error(NACCommonErrorCode.CEPH_WRITE_EXCEPTION,
-                    "Cannot upload file: " + filePath + " in bucket : " + bucketName + " in ceph.", sce.getMessage(),
-                    sce);
-            throw sce;
-        } catch (Exception e) {
-            logger.error(NACCommonErrorCode.OPERATION_FAILED_ERROR, e);
-            throw e;
-        }
-        return bytes;
-    }
 }
