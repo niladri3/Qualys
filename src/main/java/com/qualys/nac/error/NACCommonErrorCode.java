@@ -45,7 +45,7 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112203",
             "No Customer ID provided in asset-discovery payload, can't publish to Kafka.");
     public static NACCommonErrorCode SCANNER_ID_NOT_PROVIDED = new NACCommonErrorCode("112204",
-            "Invalid input - Passive Scanner id is not provided.");
+            "Invalid input - Passive Sensor id is not provided.");
     public static NACCommonErrorCode CUSTOMER_UUID_NOT_PROVIDED = new NACCommonErrorCode("112205",
             "Invalid input - CustomerUuid is not provided.");
     public static NACCommonErrorCode CUSTOMER_UUID_NOT_FOUND = new NACCommonErrorCode("112206",
