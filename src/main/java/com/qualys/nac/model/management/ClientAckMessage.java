@@ -18,6 +18,7 @@ package com.qualys.nac.model.management;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.Action;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -42,6 +43,8 @@ public class ClientAckMessage {
     private JobStatus status;
 
     private String message;
+
+    private Action action;
 
     @Override
     public String toString() {

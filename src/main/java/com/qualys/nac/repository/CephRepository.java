@@ -2,10 +2,11 @@ package com.qualys.nac.repository;
 
 import com.qualys.common.logging.service.Logger;
 import com.qualys.common.logging.service.LoggingService;
-import com.qualys.nac.config.CephConfiguration;
+import com.qualys.nac.config.CephRetryConfiguration;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.platform.libraries.s3client.client.QS3Client;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -27,10 +28,10 @@ public class CephRepository {
     @Autowired
     private LoggingService loggingService;
 
-    Logger logger;
+    private Logger logger;
 
     @Autowired
-    CephConfiguration cephConfiguration;
+    private CephRetryConfiguration retryConfiguration;
 
     @Autowired(required = false)
     private QS3Client client;
@@ -59,9 +60,9 @@ public class CephRepository {
 
         LifecycleRule rule = LifecycleRule.builder()
                 .id("rule")
-                // .expiration(LifecycleExpiration.builder().days(ttl).build())
+                //.expiration(LifecycleExpiration.builder().days(ttl).build())
                 .prefix("")
-                .status(ExpirationStatus.ENABLED)
+                .status(ExpirationStatus.DISABLED)
                 .build();
 
         BucketLifecycleConfiguration bucketLifecycleConfiguration = BucketLifecycleConfiguration.builder().rules(rule).build();
@@ -94,7 +95,7 @@ public class CephRepository {
         logger.info("Bucket : {} has been deleted", bucketName);
     }
 
-    public InputStream fetchData(String bucketName, String fileName) throws IOException {
+    public InputStream fetchData(String bucketName, String fileName) {
 
         if (StringUtils.isEmpty(bucketName) || StringUtils.isEmpty(fileName))
             return null;
@@ -116,17 +117,23 @@ public class CephRepository {
         return url;
     }
 
-    public void uploadData(String bucketName, String filePath, InputStream inputStream) throws IOException {
+    public byte[] uploadData(String bucketName, String filePath, InputStream inputStream) throws IOException {
 
         if (StringUtils.isEmpty(bucketName) || StringUtils.isEmpty(filePath) || null == inputStream || inputStream.available() == 0)
-            return;
-
+            return null;
+        byte[] bytes = IOUtils.toByteArray(inputStream);
         try {
-            cephConfiguration.retryCephTemplate().execute(retryContext -> {
-                PutObjectRequest putObjectRequest = PutObjectRequest.builder().bucket(bucketName).key(filePath).acl(ObjectCannedACL.PUBLIC_READ).build();
-                client.putObject(putObjectRequest, RequestBody.fromInputStream(inputStream, inputStream.available()));
+
+            retryConfiguration.retryCephTemplate().execute(retryContext -> {
+
+                PutObjectRequest putObjectRequest = PutObjectRequest.builder()
+                        .bucket(bucketName)
+                        .key(filePath)
+                        .acl(ObjectCannedACL.PUBLIC_READ)
+                        .build();
+                client.putObject(putObjectRequest, RequestBody.fromBytes(bytes));
                 logger.info("File has been saved at path: {} in the bucket: {}", filePath, bucketName);
-                return null;
+                return bytes;
             });
         } catch (SdkClientException sce) {
             logger.error(NACCommonErrorCode.CEPH_WRITE_EXCEPTION,
@@ -137,5 +144,6 @@ public class CephRepository {
             logger.error(NACCommonErrorCode.OPERATION_FAILED_ERROR, e);
             throw e;
         }
+        return bytes;
     }
 }

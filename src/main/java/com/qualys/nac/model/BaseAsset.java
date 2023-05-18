@@ -1,12 +1,16 @@
 package com.qualys.nac.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.qualys.nac.model.discovery.NetworkInterface;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Map;
 import java.util.Set;
+
+import static com.qualys.nac.util.NACConstants.DOT;
 
 /**
  * @author prokade
@@ -29,4 +33,18 @@ public class BaseAsset {
     private Long assetFirstSeen;
     protected Long lastSeen;
     protected Boolean isManaged;
+    protected Long assetFirstSeenLastSynced;
+    protected boolean sendAssetFirstSeen;
+
+    @JsonIgnore
+    public String getFqdn() {
+        if (StringUtils.isEmpty(hostname) || StringUtils.isEmpty(domainName))
+            return null;
+
+
+        if (hostname.toLowerCase().endsWith(domainName.toLowerCase()))
+            return hostname.toLowerCase();
+
+        return (hostname + DOT + domainName).toLowerCase();
+    }
 }

@@ -7,6 +7,7 @@ public class NACConstants {
     public static final String LE_ID = "leId";
     public static final String LE_ASSET_ID = "leAssetId";
     public static final String ASSET_UUID = "assetUuid";
+    public static final String CAPS_ASSET_ID = "capsAssetId";
     public static final String TIMESTAMP = "timestamp";
     public static final String NETWORK_ID = "id";
     public static final String NETWORK_NAME = "name";
@@ -91,6 +92,7 @@ public class NACConstants {
     public static final String REMOVE = "remove";
 
     public static final String IS_DELETED = "isDeleted";
+    public static final String RESET_CACHE_TIMESTAMP = "resetCacheTimestamp";
 
     //Ceph Bucket
     public static final String PASSIVE_SENSOR_FEEDBACK = "passive-sensor-feedback";

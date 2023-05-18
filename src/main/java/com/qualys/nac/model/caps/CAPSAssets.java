@@ -1,4 +1,4 @@
-package com.qualys.nac.model.qcaps;
+package com.qualys.nac.model.caps;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -13,17 +13,17 @@ import java.util.Set;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class QCAAssets {
+public class CAPSAssets {
 
     private String id;
     private String customerUuid;
     private String networkUuid;
-    private Long agentId;
+    private String agentId;
     private String correlationId;
     private String hostname;
     private String assetUuid;
     private Long timestamp;
     private Set<String> subnets;
-    private List<QCAAsset> assets;
+    private List<CAPSAsset> assets;
     private AssetsEventType eventType;
 }

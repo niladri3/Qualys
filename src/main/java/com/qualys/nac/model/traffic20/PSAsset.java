@@ -2,6 +2,7 @@ package com.qualys.nac.model.traffic20;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.Source;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.traffic20.otprotocol.*;
 import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;

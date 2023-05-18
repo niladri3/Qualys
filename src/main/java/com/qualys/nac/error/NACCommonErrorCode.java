@@ -93,4 +93,10 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode REDIS_WRITE_EXCEPTION = new NACCommonErrorCode("112225", "Unable to write into Redis for Key : {}. Exception : {}");
 
     public static NACCommonErrorCode OPERATION_FAILED_ERROR = new NACCommonErrorCode("112226", "Operation failed. Internal Server Error.");
+
+    public static NACCommonErrorCode INVALID_MAC_ADDRESS = new NACCommonErrorCode("112227",
+            "MAC address {} is invalid.");
+
+    public static NACCommonErrorCode ASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112228",
+            "Invalid input - assetId is not provided.");
 }
