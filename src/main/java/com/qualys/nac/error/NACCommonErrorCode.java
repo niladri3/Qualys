@@ -96,4 +96,7 @@ public class NACCommonErrorCode extends ErrorCode {
 
     public static NACCommonErrorCode INVALID_MAC_ADDRESS = new NACCommonErrorCode("112227",
             "MAC address {} is invalid.");
+
+    public static NACCommonErrorCode ASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112228",
+            "Invalid input - assetId is not provided.");
 }
