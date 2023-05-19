@@ -1,11 +1,13 @@
 package com.qualys.nac.model.caps;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.BaseAsset;
+import com.qualys.nac.model.caps.protocol.DHCP;
 import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.model.discovery.NetworkInterface;
-import com.qualys.nac.model.caps.protocol.DHCP;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
@@ -23,6 +25,7 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@Builder
 public class CAPSAsset extends BaseAsset {
 
     private String key;
@@ -35,7 +38,26 @@ public class CAPSAsset extends BaseAsset {
     private Map<String, AssetAttribute> upnpData;
     private Map<String, NetworkInterface> networkInterfaces;
     private Set<String> assetIds;
+    private String oldAssetUuid;
 
+
+    @Builder(builderMethodName = "CAPSAssetBuilder")
+    public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName, Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen, Long lastSeen, Boolean isManaged, Long assetFirstSeenLastSynced, boolean sendAssetFirstSeen, String key, String id, String agentUuid, EventType eventType, Set<String> type, List<String> dnsServers, DHCP dhcp, Map<String, AssetAttribute> upnpData, Map<String, NetworkInterface> networkInterfaces1, Set<String> assetIds, String oldAssetUuid) {
+        super(customerUuid, assetUuid, address, macAddress, qcaCorrelationId, hostname, domainName, networkInterfaces, gatewayIp, networkUuid, firstSeen, assetFirstSeen, lastSeen, isManaged, assetFirstSeenLastSynced, sendAssetFirstSeen);
+        this.key = key;
+        this.id = id;
+        this.agentUuid = agentUuid;
+        this.eventType = eventType;
+        this.type = type;
+        this.dnsServers = dnsServers;
+        this.dhcp = dhcp;
+        this.upnpData = upnpData;
+        this.networkInterfaces = networkInterfaces1;
+        this.assetIds = assetIds;
+        this.oldAssetUuid = oldAssetUuid;
+    }
+
+    @JsonIgnore
     public Set<String> getAllAssetIds() {
         Set<String> assetIds = new HashSet<>();
         if (StringUtils.isNotEmpty(id))
