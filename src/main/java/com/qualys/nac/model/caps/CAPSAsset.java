@@ -68,4 +68,5 @@ public class CAPSAsset extends BaseAsset {
 
         return assetIds;
     }
+
 }
