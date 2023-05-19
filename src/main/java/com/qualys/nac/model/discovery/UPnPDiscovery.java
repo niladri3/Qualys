@@ -21,6 +21,8 @@ public class UPnPDiscovery {
 
     private String leAssetId;
 
+    private String assetId;
+
     private String assetUuid;
 
     private Map<String, AssetAttribute> ssdpUserAgents;
