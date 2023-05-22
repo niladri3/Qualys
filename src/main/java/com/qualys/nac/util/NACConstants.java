@@ -5,6 +5,7 @@ public class NACConstants {
     //Logging Constants
     public static final String CUSTOMER_UUID = "customerUuid";
     public static final String LE_ID = "leId";
+    public static final String SENSOR_ID = "sensorId";
     public static final String LE_ASSET_ID = "leAssetId";
     public static final String ASSET_UUID = "assetUuid";
     public static final String CAPS_ASSET_ID = "capsAssetId";
@@ -172,5 +173,14 @@ public class NACConstants {
     public static final String SLOT_NO = "slotNo";
     public static final String TYPE = "type";
 
+    /**
+     * API Constants
+     */
+    public static final String CONTENT_TYPE = "Content-Type";
+
+    /**
+     * Feature specific app constants
+     */
+    public static final boolean DEFAULT_CUSTOMER_CONSENT_FOR_ASSET_DATA_COLLECTION = false;
 
 }
