@@ -1,5 +1,6 @@
 package com.qualys.nac.model.caps;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.BaseAsset;
 import com.qualys.nac.model.caps.protocol.DHCP;
@@ -56,6 +57,7 @@ public class CAPSAsset extends BaseAsset {
         this.oldAssetUuid = oldAssetUuid;
     }
 
+    @JsonIgnore
     public Set<String> getAllAssetIds() {
         Set<String> assetIds = new HashSet<>();
         if (StringUtils.isNotEmpty(id))
@@ -66,4 +68,5 @@ public class CAPSAsset extends BaseAsset {
 
         return assetIds;
     }
+
 }
