@@ -8,6 +8,7 @@ public final class Type {
     public static final String SYNACK = "synack";
     public static final String DNS = "dns";
     public static final String SSH = "ssh";
+    public static final String CAPS_DHCP = "DHCP";
     public static final String DHCP = "dhcp";
     public static final String SNMP = "snmp";
     public static final String BACNET = "bacnet";
@@ -21,6 +22,7 @@ public final class Type {
     public static final String NETBIOS = "netbios";
     public static final String CIP = "cip";
     public static final String UPnP = "upnpData";
+    public static final String CAPS_UPNP = "UPNP";
     public static final String DNP3 = "dnp3";
     public static final String MQTT = "mqtt";
     public static final String IEC104 = "iec104";
