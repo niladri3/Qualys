@@ -3,6 +3,7 @@ package com.qualys.nac.repository;
 import com.qualys.common.logging.service.Logger;
 import com.qualys.common.logging.service.LoggingService;
 import com.qualys.nac.config.CephRetryConfiguration;
+import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.platform.libraries.s3client.client.QS3Client;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -57,6 +58,21 @@ public class MasifRepository {
                             .build())
                     .build();
             qs3Client.createBucket(createBucketRequest);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void bucketExists(String bucketName) {
+        HeadBucketRequest headBucketRequest = HeadBucketRequest.builder()
+                .bucket(bucketName)
+                .build();
+        try {
+            qs3Client.headBucket(headBucketRequest).sdkHttpResponse().statusCode();
+            //If bucket not present Qqs3Client throws NoSuchBucket Exception
+        } catch (NoSuchBucketException e) {
+            logger.error(NACCommonErrorCode.BUCKET_DOES_NOT_EXIST, bucketName);
+            throw e;
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
