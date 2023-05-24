@@ -26,6 +26,6 @@ public class CustomerAssetDataCollectionConsent implements Serializable {
     /**
      * Consent provided by customer
      */
-    private Boolean collectUnmappedFingerprint;
+    private Boolean collectUnmappedFingerprints;
 
 }
