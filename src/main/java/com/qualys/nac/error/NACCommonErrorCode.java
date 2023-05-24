@@ -99,4 +99,7 @@ public class NACCommonErrorCode extends ErrorCode {
 
     public static NACCommonErrorCode ASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112228",
             "Invalid input - assetId is not provided.");
+
+    public static NACCommonErrorCode BUCKET_DOES_NOT_EXIST = new NACCommonErrorCode("112229",
+            "Bucket {} does not exist in masif.");
 }
