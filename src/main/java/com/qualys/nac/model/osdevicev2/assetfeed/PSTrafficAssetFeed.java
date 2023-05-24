@@ -24,10 +24,20 @@ import java.util.UUID;
 public class PSTrafficAssetFeed {
 
     private UUID id;
-    private String assetId;
+
     private Source source;
+    /**
+     * For source NPS leId,leAssetId will be present
+     */
     private String leId;
     private String leAssetId;
+    /**
+     * For source CAPS agentId,assetId,customerUuid will be present
+     */
+    private String agentId;
+    private String assetId;
+    private String customerUuid;
+
     private String assetUuid;
     private Event event;
     private String protocol;
