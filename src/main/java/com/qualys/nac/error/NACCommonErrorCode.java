@@ -94,6 +94,7 @@ public class NACCommonErrorCode extends ErrorCode {
 
     public static NACCommonErrorCode OPERATION_FAILED_ERROR = new NACCommonErrorCode("112226", "Operation failed. Internal Server Error.");
 
+
     public static NACCommonErrorCode INVALID_MAC_ADDRESS = new NACCommonErrorCode("112227",
             "MAC address {} is invalid.");
 
@@ -102,4 +103,6 @@ public class NACCommonErrorCode extends ErrorCode {
 
     public static NACCommonErrorCode BUCKET_DOES_NOT_EXIST = new NACCommonErrorCode("112229",
             "Bucket {} does not exist in masif.");
+
+    public static NACCommonErrorCode IO_EXCEPTION = new NACCommonErrorCode("112227", "IO exception while performing {} operation. Exception is {}.");
 }
