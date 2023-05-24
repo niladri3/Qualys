@@ -177,9 +177,11 @@ public class NACConstants {
      * API Constants
      */
     public static final String CONTENT_TYPE = "Content-Type";
+    public static final String PATH_PARAM_PREFIX_CURLY_BRACE = "{";
+    public static final String PATH_PARAM_SUFFIX_CURLY_BRACE = "}";
 
     /**
-     * Feature specific app constants
+     * Other Application constants
      */
     public static final boolean DEFAULT_CUSTOMER_CONSENT_FOR_ASSET_DATA_COLLECTION = false;
 
