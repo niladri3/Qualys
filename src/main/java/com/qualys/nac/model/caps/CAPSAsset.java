@@ -25,7 +25,6 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Builder
 public class CAPSAsset extends BaseAsset {
 
     private String key;
