@@ -3,6 +3,7 @@ package com.qualys.nac.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.qualys.nac.model.discovery.NetworkInterface;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
@@ -18,6 +19,7 @@ import static com.qualys.nac.util.NACConstants.DOT;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class BaseAsset {
     protected String customerUuid;
     protected String assetUuid;
