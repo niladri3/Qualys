@@ -19,7 +19,6 @@ import static com.qualys.nac.util.NACConstants.DOT;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class BaseAsset {
     protected String customerUuid;
     protected String assetUuid;
