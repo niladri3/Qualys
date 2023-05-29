@@ -34,7 +34,7 @@ public class PSTrafficAssetFeed {
     /**
      * For source CAPS agentId,assetId,customerUuid will be present
      */
-    private String agentId;
+    private String agentUuid;
     private String assetId;
     private String customerUuid;
 
