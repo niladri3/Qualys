@@ -104,5 +104,7 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode BUCKET_DOES_NOT_EXIST = new NACCommonErrorCode("112229",
             "Bucket {} does not exist in masif.");
 
-    public static NACCommonErrorCode IO_EXCEPTION = new NACCommonErrorCode("112227", "IO exception while performing {} operation. Exception is {}.");
+    public static NACCommonErrorCode INVALID_DOMAIN_NAMES = new NACCommonErrorCode("112230",
+            "Domain names {} are invalid. Please provide valid domain names.");
+    public static NACCommonErrorCode IO_EXCEPTION = new NACCommonErrorCode("112231", "IO exception while performing {} operation. Exception is {}.");
 }
