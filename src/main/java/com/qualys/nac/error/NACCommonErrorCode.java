@@ -107,4 +107,7 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode INVALID_DOMAIN_NAMES = new NACCommonErrorCode("112230",
             "Domain names {} are invalid. Please provide valid domain names.");
     public static NACCommonErrorCode IO_EXCEPTION = new NACCommonErrorCode("112231", "IO exception while performing {} operation. Exception is {}.");
+
+    public static NACCommonErrorCode DUPLICATE_DATA = new NACCommonErrorCode("112232",
+            "Duplicate value found for {}. Please provide unique value.");
 }
