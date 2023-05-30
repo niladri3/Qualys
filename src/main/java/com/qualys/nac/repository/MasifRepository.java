@@ -2,12 +2,13 @@ package com.qualys.nac.repository;
 
 import com.qualys.common.logging.service.Logger;
 import com.qualys.common.logging.service.LoggingService;
-import com.qualys.nac.config.CephRetryConfiguration;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.platform.libraries.s3client.client.QS3Client;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.retry.support.RetryTemplate;
 import org.springframework.stereotype.Repository;
 import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.services.s3.model.*;
@@ -16,6 +17,7 @@ import javax.annotation.PostConstruct;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URL;
+import java.util.concurrent.atomic.AtomicReference;
 
 @Slf4j
 @Repository
@@ -27,7 +29,8 @@ public class MasifRepository {
     private Logger logger;
 
     @Autowired
-    private CephRetryConfiguration retryConfiguration;
+    @Qualifier("cephRetryTemplate")
+    private RetryTemplate cephRetryTemplate;
 
     protected QS3Client qs3Client;
 
@@ -100,8 +103,15 @@ public class MasifRepository {
         if (StringUtils.isEmpty(bucketName) || StringUtils.isEmpty(fileName))
             return null;
 
-        ResponseBytes<GetObjectResponse> responseInputStream = qs3Client.getObjectAsBytes(GetObjectRequest.builder().bucket(bucketName).key(fileName).build());
-        return responseInputStream.asInputStream();
+        AtomicReference<InputStream> inputStream = new AtomicReference<>();
+        cephRetryTemplate.execute(retryContext -> {
+            ResponseBytes<GetObjectResponse> responseInputStream = qs3Client.getObjectAsBytes(GetObjectRequest.builder().bucket(bucketName).key(fileName).build());
+
+            inputStream.set(responseInputStream.asInputStream());
+            return null;
+        });
+
+        return inputStream.get();
     }
 
     public URL generateUrlRequest(String bucketName, String fileName) {
