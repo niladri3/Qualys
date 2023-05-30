@@ -37,14 +37,10 @@ public class CephRetryConfiguration {
     @Value("${ceph.retry.backoffMaxInterval:10000}")
     private long backoffMaxInterval;
 
-    @Getter
-    private RetryTemplate retryTemplate;
-
     @Autowired
     private LoggingService loggingService;
 
-    @Bean
-    @Qualifier("cephRetryTemplate")
+    @Bean(name = "cephRetryTemplate")
     public RetryTemplate retryCephTemplate() {
         RetryTemplate template = new RetryTemplate();
         //Set retry policy
@@ -53,7 +49,6 @@ public class CephRetryConfiguration {
 
         BackOffPolicy backOffPolicy = getBackOffPolicy();
         template.setBackOffPolicy(backOffPolicy);
-        this.retryTemplate = template;
         return template;
     }
 
