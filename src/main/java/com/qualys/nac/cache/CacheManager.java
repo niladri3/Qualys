@@ -11,6 +11,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 
 @Component
@@ -31,20 +32,22 @@ public class CacheManager {
     private Command command;
 
 
-    @Value("${redisUsername : null}")
+    @Value("${redisUsername}")
     private String username;
 
-    @Value("${redisPassword : null}")
+    @Value("${redisPassword}")
     private String password;
 
     // For future use
-    @Value("${trustStoreLocation}")
+    @Value("${trustStoreLocation : null}")
     private String trustStoreLocation;
 
-    @Value("${trustStorePassword}")
+    @Value("${trustStorePassword : null}")
     private String trustStorePassword;
 
-    public CacheManager() throws RedisException {
+
+    @PostConstruct
+    public void init() throws RedisException {
         String consulHost = System.getProperty("spring.cloud.consul.host");
         log.info("consulHost System Property value is -- " + consulHost);
         if (null != consulHost) {
