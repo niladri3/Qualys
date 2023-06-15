@@ -32,17 +32,17 @@ public class CacheManager {
     private Command command;
 
 
-    @Value("${redisUsername}")
+    @Value("${cache.cluster.username}")
     private String username;
 
-    @Value("${redisPassword}")
+    @Value("${cache.cluster.password}")
     private String password;
 
     // For future use
-    @Value("${trustStoreLocation : null}")
+    @Value("${trustStoreLocation}")
     private String trustStoreLocation;
 
-    @Value("${trustStorePassword : null}")
+    @Value("${trustStorePassword}")
     private String trustStorePassword;
 
 
