@@ -21,14 +21,26 @@ public class UPnPDiscovery {
 
     private String leAssetId;
 
+    private String address;
+
+    private String macAddress;
+
+    private String hostname;
+
+    private String assetId;
+
     private String assetUuid;
 
     private Map<String, AssetAttribute> ssdpUserAgents;
 
     private Map<String, AssetAttribute> ssdpServerAgents;
 
-    private Map<String, UrlDetails> infoUrls;
+    private Long discovered;
+
+    private Long lastSeen;
 
     private String uuid;
+
+    private Map<String, UrlDetails> infoUrls;
 
 }

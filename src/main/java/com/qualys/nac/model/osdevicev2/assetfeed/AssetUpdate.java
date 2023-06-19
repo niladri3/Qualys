@@ -49,9 +49,9 @@ public class AssetUpdate {
      * Session Initiation Protocol
      */
     private SIPAppProtocol sip;
-    
+
     private HTTP http;
-    
+
     /**
      * Since in the asset feed consumer all the traffic update message will be consolidated into single one there
      * is a chance of loosing the http which consists of correlationid, IOT device details.
@@ -60,11 +60,10 @@ public class AssetUpdate {
     private HttpReqRespContent httpReqRespContent;
 
 
-    /**
-     *  Application layer protocol data ends here.
-     *
-     */
-
+/**
+ *  Application layer protocol data ends here.
+ *
+ */
 }
 
 

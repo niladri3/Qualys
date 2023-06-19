@@ -28,6 +28,11 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DeviceOperatingSystem {
 
+    private Source source;
+    private CloudAgentPassiveSensor caps;
+    //TODO-- Implementation pending for below objects(nps and ipf)
+    //private NetworkPassiveSensor nps;
+    //private IndustrialProjectFile ipf;
     private String leId;
     private String leAssetId;
     private String assetUuid;
@@ -41,12 +46,10 @@ public class DeviceOperatingSystem {
     /**
      * Used for fileParsedAssets
      */
-    private Source source;
     private String deviceUuid;
     private String fileHash;
     private Long subSlotNo;
     private String fullRackPosition;
-
 
     /**
      * Predictor used for detecting Operating System {@link OperatingSystem#getName()}
@@ -122,6 +125,7 @@ public class DeviceOperatingSystem {
 
     private Map<String, ComponentDeviceOS> componentDeviceOS;
     private Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
+
 
     @Override
     public String toString() {
