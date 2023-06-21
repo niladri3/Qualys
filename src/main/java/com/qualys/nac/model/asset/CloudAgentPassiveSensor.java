@@ -7,6 +7,8 @@ import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.OperatingSystem;
 import lombok.*;
 
+import java.util.Set;
+
 @Data
 @Builder
 @ToString
@@ -23,7 +25,16 @@ public class CloudAgentPassiveSensor {
     private String hostname;
     private String address;
     private OSPredictor predictor;
-    private String fingerprint;
+    private String protocol;
+    /**
+     * Predictor used for detecting Operating System {@link OperatingSystem#getName()}
+     */
+    private Set<String> osProtocols;
+
+    /**
+     * Predictor used for detecting device({@link Device#getBrandName()}, {@link Device#getModelName()} and {@link Device#getType()}
+     */
+    private Set<String> deviceProtocols;
     private OperatingSystem operatingSystem;
     private Device device;
     private String softwareVersion;
