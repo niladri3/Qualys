@@ -98,6 +98,19 @@ public class IPAddressUtil {
     }
 
     /**
+     * @param ipAddress
+     * @param netmask
+     * @return
+     */
+    public static String getCIDRNotion(String ipAddress, String netmask) {
+        if (StringUtils.isEmpty(ipAddress) || StringUtils.isEmpty(netmask)) {
+            return null;
+        }
+        SubnetUtils subnetUtils = new SubnetUtils(ipAddress, netmask);
+        return subnetUtils.getInfo().getCidrSignature();
+    }
+
+    /**
      * Returns the IPv6 Network {@link IPv6Network} from given start and end IP v6 Address of a range.
      * {@link IPv6Network#iterator()} can be used to get each IP in the given range.
      *
@@ -265,9 +278,9 @@ public class IPAddressUtil {
 
     public static BigInteger[][] toBigIntegerIPV6Ranges(Set<String> ipv6Ranges) {
 
-        return ipv6Ranges.stream().map(ipv4Range -> {
-            String[] arr = ipv4Range.split("-");
-            return new long[]{Long.valueOf(arr[0]), Long.valueOf(arr[1])};
+        return ipv6Ranges.stream().map(ipv6Range -> {
+            String[] arr = ipv6Range.split("-");
+            return new BigInteger[]{new BigInteger(arr[0]), new BigInteger(arr[1])};
         }).toArray(n -> new BigInteger[ipv6Ranges.size()][2]);
     }
 
@@ -464,6 +477,32 @@ public class IPAddressUtil {
 
         } else return endIPToCheck - startIPToCheck > endIPToBeCheckedIn - startIPToBeCheckedIn
                 && (startIPToBeCheckedIn >= startIPToCheck || (endIPToBeCheckedIn >= startIPToCheck && endIPToBeCheckedIn <= endIPToCheck));
+
+    }
+
+    /**
+     * method will check if two given CIDRs are overlapping
+     *
+     * @param cidr1
+     * @param cidr2
+     * @return
+     */
+    public static boolean isOverlapPresent(String cidr1, String cidr2) {
+        if (StringUtils.isEmpty(cidr1) || StringUtils.isEmpty(cidr2))
+            return false;
+
+        long[] ipRangeToCheck = toLongIPv4Range(cidr1);
+        long[] ipRangeToBeCheckedIn = toLongIPv4Range(cidr2);
+        long startIP1 = ipRangeToCheck[0];
+        long endIP1 = ipRangeToCheck[1];
+        long startIP2 = ipRangeToBeCheckedIn[0];
+        long endIP2 = ipRangeToBeCheckedIn[1];
+        if (endIP2 - startIP2 >= endIP1 - startIP1
+                && ((startIP1 >= startIP2 && startIP1 <= endIP2) || (endIP1 >= startIP2 && endIP1 <= endIP2))) {
+            return true;
+
+        } else return endIP1 - startIP1 > endIP2 - startIP2
+                && (startIP2 >= startIP1 || (endIP2 >= startIP1 && endIP2 <= endIP1));
 
     }
 
