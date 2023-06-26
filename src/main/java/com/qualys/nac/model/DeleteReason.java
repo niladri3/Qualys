@@ -10,5 +10,6 @@ public enum DeleteReason {
     CLEANUP_TRIGGER,
     PURGE,
     NON_HOST_DETECTED,
-    USER_DELETE
+    USER_DELETE,
+    MERGED_ASSET
 }
