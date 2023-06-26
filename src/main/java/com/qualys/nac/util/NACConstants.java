@@ -101,10 +101,10 @@ public class NACConstants {
     /**
      * IP Address subnet limits
      */
-    public static final int LEAST_ALLOWED_IPv4_CIDR = 8;
-    public static final int LEAST_ALLOWED_IPv6_CIDR = 104;
-    public static final int MAX_ALLOWED_IPv4_CIDR = 32;
-    public static final int MAX_ALLOWED_IPv6_CIDR = 128;
+    public static final int LEAST_VALID_IPv4_CIDR = 1;
+    public static final int LEAST_VALID_IPv6_CIDR = 1;
+    public static final int MAX_VALID_IPv4_CIDR = 32;
+    public static final int MAX_VALID_IPv6_CIDR = 128;
     public static final String IPV4 = "ipv4";
     public static final String IPV6 = "ipv6";
 
