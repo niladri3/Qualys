@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.DeleteReason;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -32,6 +33,7 @@ public class PSTrafficAssetFeed {
     private AssetUpdate update;
     private Boolean isManaged;
     private String assetToBeDeleted;
+    private DeleteReason deleteReason;
     /**
      * Timestamp when PsTrafficAssetFeed got published.
      */
