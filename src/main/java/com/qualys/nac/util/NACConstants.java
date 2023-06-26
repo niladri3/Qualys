@@ -5,6 +5,7 @@ public class NACConstants {
     //Logging Constants
     public static final String CUSTOMER_UUID = "customerUuid";
     public static final String LE_ID = "leId";
+    public static final String SENSOR_ID = "sensorId";
     public static final String LE_ASSET_ID = "leAssetId";
     public static final String ASSET_UUID = "assetUuid";
     public static final String CAPS_ASSET_ID = "capsAssetId";
@@ -101,10 +102,10 @@ public class NACConstants {
     /**
      * IP Address subnet limits
      */
-    public static final int LEAST_ALLOWED_IPv4_CIDR = 8;
-    public static final int LEAST_ALLOWED_IPv6_CIDR = 104;
-    public static final int MAX_ALLOWED_IPv4_CIDR = 32;
-    public static final int MAX_ALLOWED_IPv6_CIDR = 128;
+    public static final int LEAST_VALID_IPv4_CIDR = 1;
+    public static final int LEAST_VALID_IPv6_CIDR = 1;
+    public static final int MAX_VALID_IPv4_CIDR = 32;
+    public static final int MAX_VALID_IPv6_CIDR = 128;
     public static final String IPV4 = "ipv4";
     public static final String IPV6 = "ipv6";
 
@@ -172,5 +173,16 @@ public class NACConstants {
     public static final String SLOT_NO = "slotNo";
     public static final String TYPE = "type";
 
+    /**
+     * API Constants
+     */
+    public static final String CONTENT_TYPE = "Content-Type";
+    public static final String PATH_PARAM_PREFIX_CURLY_BRACE = "{";
+    public static final String PATH_PARAM_SUFFIX_CURLY_BRACE = "}";
+
+    /**
+     * Other Application constants
+     */
+    public static final boolean DEFAULT_CUSTOMER_CONSENT_FOR_ASSET_DATA_COLLECTION = false;
 
 }
