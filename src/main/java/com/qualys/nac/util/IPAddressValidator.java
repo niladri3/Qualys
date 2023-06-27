@@ -4,10 +4,7 @@ import com.googlecode.ipv6.IPv6Address;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.nac.exception.NACIllegalArgumentException;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.net.util.SubnetUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
-
-import java.math.BigInteger;
 
 public class IPAddressValidator {
 
@@ -63,6 +60,7 @@ public class IPAddressValidator {
         }
         return true;
     }
+
     public static boolean checkIsIpv6Address(String ipAddress) {
         if (StringUtils.isEmpty(ipAddress)) {
             throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
@@ -95,6 +93,7 @@ public class IPAddressValidator {
 
         return false;
     }
+
     public static boolean validateCIDRMask(String ipAddress) {
 
         int indexOfSubnetNotation = ipAddress.indexOf("/");
@@ -114,15 +113,38 @@ public class IPAddressValidator {
         InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
         if (inetAddressValidator.isValidInet4Address(ipWithoutSubnetMask)) {
 
-            //Check for allowed cidr value. Now allowed below /8 or above /32 for IPv4.
-            if (cidrMask < NACConstants.LEAST_ALLOWED_IPv4_CIDR || cidrMask > NACConstants.MAX_ALLOWED_IPv4_CIDR) {
+            //Check for allowed cidr value. Now allowed below /1 or above /32 for IPv4.
+            if (cidrMask < NACConstants.LEAST_VALID_IPv4_CIDR || cidrMask > NACConstants.MAX_VALID_IPv4_CIDR) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
             }
-        } else
-        if (!inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
+        } else if (inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
+            //Check for allowed cidr value. Now allowed below /1 or above /128 for IPv6.
+            if (cidrMask < NACConstants.LEAST_VALID_IPv6_CIDR || cidrMask > NACConstants.MAX_VALID_IPv6_CIDR) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
+            }
+        } else {
             throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
         }
         return true;
     }
 
+    public static void validateIP(String ipAddress) {
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
+        }
+        ipAddress = ipAddress.trim();
+        if (ipAddress.contains("-")) {
+            if (!isValidIpRange(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        } else if (ipAddress.contains("/")) {
+            if (!validateCIDRMask(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        } else {
+            if (!InetAddressValidator.getInstance().isValid(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        }
+    }
 }
