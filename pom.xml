@@ -50,7 +50,9 @@
         <commons-codec.version>1.15</commons-codec.version>
         <http-client.version>4.5.13</http-client.version>
         <kafka-client.version>2.8.2</kafka-client.version>
+        <spring-qs3client-version>2.0.1-4</spring-qs3client-version>
         <common-text.version>1.10.0</common-text.version>
+        <spring-retry-version>1.3.4</spring-retry-version>
     </properties>
 
     <repositories>
@@ -503,6 +505,33 @@
             <artifactId>httpclient</artifactId>
             <version>${http-client.version}</version>
         </dependency>
+
+        <!--Qualys S3 client to access massif/ceph server -->
+        <dependency>
+            <groupId>com.qualys.platform</groupId>
+            <artifactId>QS3Client</artifactId>
+            <version>${spring-qs3client-version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.orbitz.consul</groupId>
+                    <artifactId>consul-client</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.codahale.metrics</groupId>
+                    <artifactId>metrics-core</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.core</groupId>
+                    <artifactId>jackson-core</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.retry</groupId>
+            <artifactId>spring-retry</artifactId>
+            <version>${spring-retry-version}</version>
+        </dependency>
+
     </dependencies>
 
     <dependencyManagement>
