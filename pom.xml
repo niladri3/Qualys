@@ -11,8 +11,8 @@
     <url>http://maven.apache.org</url>
 
     <properties>
-        <application.version>1.6.0.0</application.version>
-        <release.number>RELEASE</release.number>
+        <application.version>1.0.0</application.version>
+        <release.number>ALPHA</release.number>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
@@ -33,7 +33,7 @@
         <commons-validator.version>1.6</commons-validator.version>
         <apache.avro.version>1.11.0</apache.avro.version>
         <commons.io.version>2.11.0</commons.io.version>
-        <libraries-qredis>1.1.1</libraries-qredis>
+        <libraries-qredis>1.2.5-10</libraries-qredis>
         <jedis.version>3.7.0</jedis.version>
         <spring-beans.version>5.3.24</spring-beans.version>
         <spring-core.version>5.3.24</spring-core.version>
@@ -49,10 +49,10 @@
         <snakeyaml.version>1.33</snakeyaml.version>
         <commons-codec.version>1.15</commons-codec.version>
         <http-client.version>4.5.13</http-client.version>
-        <kafka-client.version>2.8.2</kafka-client.version>
-        <spring-qs3client-version>2.0.1-4</spring-qs3client-version>
         <common-text.version>1.10.0</common-text.version>
+        <spring-qs3client-version>2.0.1-4</spring-qs3client-version>
         <spring-retry-version>1.3.4</spring-retry-version>
+        <kafka-client.version>2.8.2</kafka-client.version>
     </properties>
 
     <repositories>
@@ -248,6 +248,24 @@
             </exclusions>
         </dependency>
 
+        <dependency>
+            <groupId>com.qualys.platform</groupId>
+            <artifactId>libraries-qredis</artifactId>
+            <version>${libraries-qredis}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.commons</groupId>
+                    <artifactId>commons-text</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+         <dependency>
+                <groupId>redis.clients</groupId>
+                <artifactId>jedis</artifactId>
+                <version>${jedis.version}</version>
+            </dependency>
+
         <!--  Cassandra -->
         <dependency>
             <groupId>com.datastax.cassandra</groupId>
@@ -424,25 +442,6 @@
             <version>${jnr-posix.version}</version>
         </dependency>
 
-        <dependency>
-            <groupId>com.qualys.platform</groupId>
-            <artifactId>libraries-qredis</artifactId>
-            <version>${libraries-qredis}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.apache.commons</groupId>
-                    <artifactId>commons-text</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-
-        <dependency>
-            <groupId>redis.clients</groupId>
-            <artifactId>jedis</artifactId>
-            <version>${jedis.version}</version>
-        </dependency>
-
-
         <!--dependency added for quasar fix -->
         <dependency>
             <groupId>org.bouncycastle</groupId>
@@ -496,6 +495,11 @@
             <version>${spring.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-text</artifactId>
+            <version>${common-text.version}</version>
+        </dependency>
+        <dependency>
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
             <version>${commons-codec.version}</version>
@@ -504,6 +508,12 @@
             <groupId>org.apache.httpcomponents</groupId>
             <artifactId>httpclient</artifactId>
             <version>${http-client.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+            <version>${jedis.version}</version>
         </dependency>
 
         <!--Qualys S3 client to access massif/ceph server -->
@@ -526,6 +536,7 @@
                 </exclusion>
             </exclusions>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.retry</groupId>
             <artifactId>spring-retry</artifactId>
