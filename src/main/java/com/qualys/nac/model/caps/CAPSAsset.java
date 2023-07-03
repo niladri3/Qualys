@@ -35,6 +35,7 @@ public class CAPSAsset extends BaseAsset {
     private List<String> dnsServers;
     private DHCP dhcp;
     private Map<String, AssetAttribute> upnpData;
+    private Map<String, NetworkInterface> networkInterfaces;
     private Set<String> assetIds;
     private String oldAssetUuid;
 
@@ -50,6 +51,7 @@ public class CAPSAsset extends BaseAsset {
         this.dnsServers = dnsServers;
         this.dhcp = dhcp;
         this.upnpData = upnpData;
+        this.networkInterfaces = networkInterfaces;
         this.assetIds = assetIds;
         this.oldAssetUuid = oldAssetUuid;
     }

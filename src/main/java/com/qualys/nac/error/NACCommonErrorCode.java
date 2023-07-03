@@ -89,25 +89,25 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode UNABLE_TO_PROCESS =
             new NACCommonErrorCode("112224", "Unable to process {}. Error: {}");
 
-    public static NACCommonErrorCode REDIS_READ_EXCEPTION = new NACCommonErrorCode("112224", "Unable to read from Redis for Key : {}. Exception : {}");
-    public static NACCommonErrorCode REDIS_WRITE_EXCEPTION = new NACCommonErrorCode("112225", "Unable to write into Redis for Key : {}. Exception : {}");
+    public static NACCommonErrorCode REDIS_READ_EXCEPTION = new NACCommonErrorCode("112225", "Unable to read from Redis for Key : {}. Exception : {}");
+    public static NACCommonErrorCode REDIS_WRITE_EXCEPTION = new NACCommonErrorCode("112226", "Unable to write into Redis for Key : {}. Exception : {}");
 
-    public static NACCommonErrorCode OPERATION_FAILED_ERROR = new NACCommonErrorCode("112226", "Operation failed. Internal Server Error.");
+    public static NACCommonErrorCode OPERATION_FAILED_ERROR = new NACCommonErrorCode("112227", "Operation failed. Internal Server Error.");
 
 
-    public static NACCommonErrorCode INVALID_MAC_ADDRESS = new NACCommonErrorCode("112227",
+    public static NACCommonErrorCode INVALID_MAC_ADDRESS = new NACCommonErrorCode("112228",
             "MAC address {} is invalid.");
 
-    public static NACCommonErrorCode ASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112228",
+    public static NACCommonErrorCode ASSETID_CAN_NOT_BE_NULL = new NACCommonErrorCode("112229",
             "Invalid input - assetId is not provided.");
 
-    public static NACCommonErrorCode BUCKET_DOES_NOT_EXIST = new NACCommonErrorCode("112229",
+    public static NACCommonErrorCode BUCKET_DOES_NOT_EXIST = new NACCommonErrorCode("112230",
             "Bucket {} does not exist in masif.");
 
-    public static NACCommonErrorCode INVALID_DOMAIN_NAMES = new NACCommonErrorCode("112230",
+    public static NACCommonErrorCode INVALID_DOMAIN_NAMES = new NACCommonErrorCode("112231",
             "Domain names {} are invalid. Please provide valid domain names.");
-    public static NACCommonErrorCode IO_EXCEPTION = new NACCommonErrorCode("112231", "IO exception while performing {} operation. Exception is {}.");
+    public static NACCommonErrorCode IO_EXCEPTION = new NACCommonErrorCode("112232", "IO exception while performing {} operation. Exception is {}.");
 
-    public static NACCommonErrorCode DUPLICATE_DATA = new NACCommonErrorCode("112232",
+    public static NACCommonErrorCode DUPLICATE_DATA = new NACCommonErrorCode("112233",
             "Duplicate value found for {}. Please provide unique value.");
 }

@@ -51,7 +51,6 @@ public class DeviceOperatingSystem {
     private Long subSlotNo;
     private String fullRackPosition;
 
-
     /**
      * Predictor used for detecting Operating System {@link OperatingSystem#getName()}
      */
@@ -126,6 +125,7 @@ public class DeviceOperatingSystem {
 
     private Map<String, ComponentDeviceOS> componentDeviceOS;
     private Map<String, RackSlotDeviceOS> rackSlotDeviceOS;
+
 
     @Override
     public String toString() {

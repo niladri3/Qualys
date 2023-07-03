@@ -7,6 +7,5 @@ public enum Source {
 
     NPS,
     IPF,
-    SCANNER,
     CAPS
 }
