@@ -56,6 +56,7 @@ public class CAPSAsset extends BaseAsset {
         this.oldAssetUuid = oldAssetUuid;
     }
 
+
     @JsonIgnore
     public Set<String> getAllAssetIds() {
         Set<String> assetIds = new HashSet<>();
