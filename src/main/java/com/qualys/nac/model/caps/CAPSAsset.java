@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.BaseAsset;
 import com.qualys.nac.model.caps.protocol.DHCP;
+import com.qualys.nac.model.caps.protocol.NetBIOS;
 import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.model.discovery.NetworkInterface;
 import lombok.AllArgsConstructor;
@@ -34,6 +35,8 @@ public class CAPSAsset extends BaseAsset {
     private Set<String> type;
     private List<String> dnsServers;
     private DHCP dhcp;
+
+    private NetBIOS netbios;
     private Map<String, AssetAttribute> upnpData;
     private Map<String, NetworkInterface> networkInterfaces;
     private Set<String> assetIds;

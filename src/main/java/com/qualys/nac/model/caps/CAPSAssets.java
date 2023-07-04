@@ -21,7 +21,9 @@ public class CAPSAssets {
     private String customerUuid;
     private String networkUuid;
     private Long agentId;
-    private String correlationId;
+    private String correlationID;
+    private String traceRouteID;
+    private String qMIP;
     private String hostname;
     private String assetUuid;
     private Long timestamp;
