@@ -1,5 +1,6 @@
 package com.qualys.nac.model.caps;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,13 +16,16 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class CAPSAssets {
 
     private String id;
     private String customerUuid;
     private String networkUuid;
     private Long agentId;
-    private String correlationId;
+    private String correlationID;
+    private String traceRouteID;
+    private String qMIP;
     private String hostname;
     private String assetUuid;
     private Long timestamp;
