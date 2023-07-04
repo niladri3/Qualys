@@ -38,13 +38,12 @@ public class CAPSAsset extends BaseAsset {
 
     private NetBIOS netbios;
     private Map<String, AssetAttribute> upnpData;
-    private Map<String, NetworkInterface> networkInterfaces;
     private Set<String> assetIds;
     private String oldAssetUuid;
 
 
     @Builder(builderMethodName = "CAPSAssetBuilder")
-    public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName, Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen, Long lastSeen, Boolean isManaged, Long assetFirstSeenLastSynced, boolean sendAssetFirstSeen, String key, String id, String agentUuid, EventType eventType, Set<String> type, List<String> dnsServers, DHCP dhcp, NetBIOS netbios, Map<String, AssetAttribute> upnpData, Map<String, NetworkInterface> networkInterfaces1, Set<String> assetIds, String oldAssetUuid) {
+    public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName, Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen, Long lastSeen, Boolean isManaged, Long assetFirstSeenLastSynced, boolean sendAssetFirstSeen, String key, String id, String agentUuid, EventType eventType, Set<String> type, List<String> dnsServers, DHCP dhcp, NetBIOS netbios, Map<String, AssetAttribute> upnpData, Set<String> assetIds, String oldAssetUuid) {
         super(customerUuid, assetUuid, address, macAddress, qcaCorrelationId, hostname, domainName, networkInterfaces, gatewayIp, networkUuid, firstSeen, assetFirstSeen, lastSeen, isManaged, assetFirstSeenLastSynced, sendAssetFirstSeen);
         this.key = key;
         this.id = id;
@@ -55,7 +54,6 @@ public class CAPSAsset extends BaseAsset {
         this.dhcp = dhcp;
         this.netbios = netbios;
         this.upnpData = upnpData;
-        this.networkInterfaces = networkInterfaces1;
         this.assetIds = assetIds;
         this.oldAssetUuid = oldAssetUuid;
     }
