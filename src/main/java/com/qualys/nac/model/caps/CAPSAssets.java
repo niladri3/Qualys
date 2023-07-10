@@ -22,12 +22,11 @@ public class CAPSAssets {
     private String id;
     private String customerUuid;
     private String networkUuid;
-    private Long agentId;
+    private String agentId;
     private String correlationID;
     private String traceRouteID;
     private String qMIP;
     private String hostname;
-    private String assetUuid;
     private Long timestamp;
     private Set<String> subnets;
     private List<CAPSAsset> assets;
