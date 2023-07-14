@@ -18,6 +18,6 @@ public class AssetToInvestigateFeed {
 
     public String assetUuid;
     public String leId;
-    public Map<OSPredictor,Boolean> unmappedFingerprint;
+    public Boolean isUnmappedFingerprintsFound;
     public Long timestamp;
 }
