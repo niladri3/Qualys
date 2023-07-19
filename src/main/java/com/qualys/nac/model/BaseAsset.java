@@ -36,6 +36,7 @@ public class BaseAsset {
     protected Long lastSeen;
     protected Boolean isManaged;
     protected Long assetFirstSeenLastSynced;
+    @JsonIgnore
     protected boolean sendAssetFirstSeen;
 
     @JsonIgnore
