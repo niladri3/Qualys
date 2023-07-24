@@ -933,7 +933,7 @@ public class IPAddressUtil {
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
         } else if (ipAddress.contains("/")) {
-            if (!IPAddressValidator.validateCIDRMask(ipAddress)) {
+            if (!IPAddressValidator.validateCIDRMaskForPS(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));

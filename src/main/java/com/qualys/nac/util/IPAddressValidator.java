@@ -8,24 +8,6 @@ import org.apache.commons.validator.routines.InetAddressValidator;
 
 public class IPAddressValidator {
 
-    public static boolean validateIpAddress(String ipAddress) {
-        if (StringUtils.isEmpty(ipAddress)) {
-            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
-        }
-
-        if (ipAddress.contains("-")) {
-            // Validate range of IP addresses
-            return isValidIpRange(ipAddress);
-        } else if (ipAddress.contains("/")) {
-            // Validation of IP Address in Subnet
-            return validateCIDRMask(ipAddress);
-        } else if (!InetAddressValidator.getInstance().isValid(ipAddress)) {
-            //Validating single ip address (validates for both IPv4 and IPv6).
-            return false;
-        }
-        return true;
-    }
-
 
     public static boolean isValidIpRange(String ipAddress) {
         if (StringUtils.isEmpty(ipAddress)) {
@@ -128,6 +110,40 @@ public class IPAddressValidator {
         return true;
     }
 
+    public static boolean validateCIDRMaskForPS(String ipAddress) {
+
+        int indexOfSubnetNotation = ipAddress.indexOf("/");
+        String ipWithoutSubnetMask = ipAddress.substring(0, indexOfSubnetNotation);
+
+        Integer cidrMask = null;
+        try {
+            cidrMask = Integer.valueOf(ipAddress.substring(indexOfSubnetNotation + 1));
+        } catch (NumberFormatException nfe) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+        }
+
+        if (null == cidrMask) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+        }
+
+        InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
+        if (inetAddressValidator.isValidInet4Address(ipWithoutSubnetMask)) {
+
+            //Check for allowed cidr value. Now allowed below /1 or above /32 for IPv4.
+            if (cidrMask < NACConstants.LEAST_ALLOWED_IPv4_CIDR || cidrMask > NACConstants.MAX_ALLOWED_IPv4_CIDR) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
+            }
+        } else if (inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
+            //Check for allowed cidr value. Now allowed below /1 or above /128 for IPv6.
+            if (cidrMask < NACConstants.LEAST_VALID_IPv6_CIDR || cidrMask > NACConstants.MAX_VALID_IPv6_CIDR) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
+            }
+        } else {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+        }
+        return true;
+    }
+
     public static void validateIP(String ipAddress) {
         if (StringUtils.isEmpty(ipAddress)) {
             throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
@@ -146,5 +162,28 @@ public class IPAddressValidator {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
         }
+    }
+
+    public static boolean validateIPForPS(String ipAddress) {
+
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
+        }
+        ipAddress = ipAddress.trim();
+        if (ipAddress.contains("-")) {
+            if (!isValidIpRange(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        } else if (ipAddress.contains("/")) {
+            if (!validateCIDRMaskForPS(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        } else {
+            if (!InetAddressValidator.getInstance().isValid(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+        }
+
+        return true;
     }
 }
