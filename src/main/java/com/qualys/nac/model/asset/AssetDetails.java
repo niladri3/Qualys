@@ -2,6 +2,7 @@ package com.qualys.nac.model.asset;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.qualys.nac.model.Source;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.NetworkInterface;
 import com.qualys.nac.model.discovery.OperatingSystem;
@@ -32,7 +33,7 @@ public class AssetDetails {
     private Map<String, String> appProtocolHostname;
     private Map<String, NetworkInterface> networkInterfaces;
     private Map<String, Map<String, String>> managed;
-    private Map<String, Map<String, String>> unManaged;
+    private Map<String, HostnameMacAddressDetails> unManaged;
     private Long assetFirstSeen;
     private Map<String, String> hostnameSourceMap;
     private Map<String, String> macSourceMap;
@@ -42,4 +43,7 @@ public class AssetDetails {
     private Set<String> osProtocols;
     private Set<String> deviceProtocols;
     private Map<String, ComponentDeviceOS> componentDeviceOS;
+    private String latestCapsLeaderId;
+    private Set<String> capsAssetIds;
+    private Source source;
 }
