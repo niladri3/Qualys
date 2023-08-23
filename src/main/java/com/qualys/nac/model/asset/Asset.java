@@ -162,6 +162,7 @@ public class Asset {
     private Set<Network> networks;
     private String networkUuid;
     private Source source;
+    private Set<Source> sources;
     private FileParsedAttr fileParsedAttrs;
     private String assetType;
 
