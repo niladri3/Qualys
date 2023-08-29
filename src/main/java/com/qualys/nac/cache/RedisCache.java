@@ -15,6 +15,7 @@ public class RedisCache implements Cache {
     private Command command;
     private String KEY_PREFIX;
 
+
     public RedisCache(String cachePrefix, Command command) throws RedisException {
         this.command = command;
         KEY_PREFIX = cachePrefix;

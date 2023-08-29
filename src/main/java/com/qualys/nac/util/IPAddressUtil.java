@@ -13,24 +13,11 @@ import org.apache.commons.validator.routines.InetAddressValidator;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-import static com.qualys.nac.util.NACConstants.ADD;
-import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS;
-import static com.qualys.nac.util.NACConstants.IPV4;
-import static com.qualys.nac.util.NACConstants.IPV6;
-import static com.qualys.nac.util.NACConstants.REMOVE;
+import static com.qualys.nac.util.NACConstants.*;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
@@ -939,10 +926,10 @@ public class IPAddressUtil {
             ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
         } else {
             InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
-            if(inetAddressValidator.isValidInet4Address(ipAddress)){
+            if (inetAddressValidator.isValidInet4Address(ipAddress)) {
                 ipAddressCount = ipAddressCount.add(BigInteger.ONE);
             } else {
-                if(!inetAddressValidator.isValidInet6Address(ipAddress)){
+                if (!inetAddressValidator.isValidInet6Address(ipAddress)) {
                     throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
                 }
             }
@@ -965,5 +952,150 @@ public class IPAddressUtil {
             return BigInteger.valueOf((endAddress - startAddress) + 1);
         }
         return BigInteger.ZERO;
+    }
+
+    /**
+     * finds distinct IP ranges present in newIPRange which is not present in oldIPRange
+     * old IPRange and newIPRange are non-overlapping and sorted
+     *
+     * @param oldIPRange
+     * @param newIPRange
+     * @return
+     */
+    public static Set<long[]> findDistinctIPRanges(long[][] oldIPRange, long[][] newIPRange) {
+        if (null == newIPRange)
+            return null;
+
+        if (null == oldIPRange) {
+            return Arrays.stream(newIPRange).map(range -> new long[]{range[0], range[1]}).collect(Collectors.toSet());
+        }
+
+        long[][] oldIPRange1 = new long[oldIPRange.length][2];
+        long[][] newIPRange1 = new long[newIPRange.length][2];
+        for (int i = 0; i < oldIPRange.length; i++) {
+            oldIPRange1[i] = new long[oldIPRange[i].length];
+            System.arraycopy(oldIPRange[i], 0, oldIPRange1[i], 0, oldIPRange[i].length);
+        }
+
+        for (int i = 0; i < newIPRange.length; i++) {
+            newIPRange1[i] = new long[newIPRange[i].length];
+            System.arraycopy(newIPRange[i], 0, newIPRange1[i], 0, newIPRange[i].length);
+        }
+
+        int m = oldIPRange1.length;
+        int n = newIPRange1.length;
+        int i = 0;
+        int j = 0;
+        Set<long[]> distinctRanges = new HashSet<>();
+        while (i < m && j < n) {
+            long startI1 = oldIPRange1[i][0];
+            long endI1 = oldIPRange1[i][1];
+            long startI2 = newIPRange1[j][0];
+            long endI2 = newIPRange1[j][1];
+            if (startI2 >= startI1) {
+                if (endI2 > endI1) {
+                    //range2 is inclusive but not complete yet, check next range1
+                    newIPRange1[j][0] = endI1 + 1; //startI2 = endI1 + 1;
+                    i++;
+                } else {
+                    //range2 is complete inclusive of range1
+                    j++;
+                    if (endI1 == endI2)
+                        i++;
+                }
+            } else {
+                //range2 is complete inclusive of range1
+                if (endI2 < startI1) {
+                    distinctRanges.add(new long[]{startI2, endI2});
+                    j++;
+                } else {
+                    //range2 is inclusive but not complete yet, check next range1
+                    distinctRanges.add(new long[]{startI2, startI1 - 1});
+                    if (endI2 > endI1) {
+                        newIPRange1[j][0] = endI1 + 1; //startI2 = endI1 + 1;
+                        i++;
+                    } else {
+                        oldIPRange1[i][0] = endI2 + 1; //startI1 = endI2 + 1;
+                        j++;
+                    }
+                }
+            }
+        }
+        //add remaining new ranges in distinctRanges
+        while (j < n) {
+            distinctRanges.add(newIPRange1[j++]);
+        }
+        return distinctRanges;
+    }
+
+    /**
+     * @param ipRanges
+     * @return
+     */
+    public static Set<long[]> getSlash16SubnetWiseRanges(Set<long[]> ipRanges) {
+        Set<long[]> distinctSortedIpRanges = ipRanges.stream()
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
+        //form groups of IPs with subnets as /16
+        Iterator<long[]> iterator = distinctSortedIpRanges.iterator();
+
+        Set<long[]> rangesOfSubnet = new HashSet<>();
+        String prevSubnet = null;
+
+        while (iterator.hasNext()) {
+            long[] longIPRange = iterator.next();
+            long startIP = longIPRange[0];
+            String breakIP = getSlash16Subnet(longToIp(startIP));
+            //   String subnet = getSlash16SubnetStart(breakIP);
+            long subnetEnd = ipToLong(getSlash16SubnetEnd(breakIP));
+            long endIP = longIPRange[1];
+
+           /* if (!subnet.equals(prevSubnet)) {
+                rangesOfSubnet = new HashSet<>();
+            }*/
+            while (endIP > subnetEnd) {
+                //save
+                rangesOfSubnet.add(new long[]{startIP, subnetEnd});
+                //new subnet started - after saving reset subnet, start IP
+                startIP = subnetEnd + 1;
+                breakIP = getSlash16Subnet(longToIp(startIP));
+              //  subnet = getSlash16SubnetStart(breakIP);
+                subnetEnd = ipToLong(getSlash16SubnetEnd(breakIP));
+                rangesOfSubnet = new HashSet<>();
+            }
+            rangesOfSubnet.add(new long[]{startIP, endIP});
+            // prevSubnet = subnet;
+        }
+
+        return rangesOfSubnet;
+
+    }
+
+    public static String getSlash16Subnet(String ipAddress) {
+        return ipAddress.substring(0, ipAddress.indexOf(".", ipAddress.indexOf(".") + 1) + 1);
+    }
+
+    public static String getSlash16SubnetStart(String ipAddress) {
+        return ipAddress + "0.0/16";
+    }
+
+    public static String getSlash16SubnetEnd(String ipAddress) {
+        return ipAddress + "255.255";
+    }
+
+    /**
+     * removes overlapped IPs from given collection first
+     * and then returns sorted ip ranges
+     *
+     * @param ipRanges
+     * @return
+     */
+    public static long[][] removeOverlapAndReturnSortedIPRanges(Collection<String> ipRanges) {
+        if (CollectionUtils.isEmpty(ipRanges))
+            return null;
+
+        Set<long[]> nonOverlappingIPRanges = removeOverlappedIPV4Ranges(ipRanges).stream()
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
+        return nonOverlappingIPRanges.stream().map(range -> new long[]{range[0], range[1]})
+                .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
     }
 }
