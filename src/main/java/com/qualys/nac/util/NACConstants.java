@@ -187,4 +187,6 @@ public class NACConstants {
      */
     public static final boolean DEFAULT_CUSTOMER_CONSENT_FOR_ASSET_DATA_COLLECTION = false;
 
+    public static final String CAPS_EXCLUDE_CONFIG_REDIS_CHANNEL = "caps-exclude-config-channel";
+
 }
