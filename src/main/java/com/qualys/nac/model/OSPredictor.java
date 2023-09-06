@@ -63,7 +63,8 @@ public enum OSPredictor {
     HTTP_RESPONSE_CONTENT,
     //UPNP_DATA,
     UPNP_SA,
-    UPNP_UA
+    UPNP_UA,
+    NETBIOS
 
 
 
