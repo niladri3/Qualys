@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.*;
 import com.qualys.nac.model.osdevicev2.protocol.DHCP;
+import com.qualys.nac.model.osdevicev2.protocol.NetBIOS;
 import com.qualys.nac.model.traffic20.*;
 import com.qualys.nac.model.traffic20.otprotocol.*;
 import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
@@ -41,7 +42,7 @@ public class ProtocolAttribute {
     private Map<String, Map<String, Object>> otProtocolAttributes;
 
     private Kerberos krb;
-    private NetBIOS netbios;
+    private NetBIOS netBIOS;
     private AMS ams;
     private SIP sip;
 
