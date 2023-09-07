@@ -19,7 +19,7 @@
         <maven.compiler.version>3.6.1</maven.compiler.version>
         <lombok.version>1.16.18</lombok.version>
         <jackson.version>2.14.3</jackson.version>
-        <libraries-kafka.version>4.3.0-4</libraries-kafka.version>
+        <libraries-kafka.version>4.4.1-4</libraries-kafka.version>
         <libraries-common>1.0.0.0-5</libraries-common>
         <joda-time-version>2.9.9</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
@@ -41,7 +41,7 @@
         <bcprov-jdk15on.version>1.70</bcprov-jdk15on.version>
         <guava.version>32.0.0-jre</guava.version>
         <logback-core.version>1.2.11</logback-core.version>
-        <netty.version>4.1.94.Final</netty.version>
+        <netty.version>4.1.97.Final</netty.version>
         <spring.version>5.3.29</spring.version>
         <snakeyaml.version>1.33</snakeyaml.version>
         <commons-codec.version>1.15</commons-codec.version>
@@ -201,6 +201,12 @@
             <groupId>org.apache.kafka</groupId>
             <artifactId>kafka-clients</artifactId>
             <version>${kafka-client.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.xerial.snappy</groupId>
+                    <artifactId>snappy-java</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
