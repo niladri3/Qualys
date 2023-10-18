@@ -34,10 +34,12 @@ public class CAPSAsset extends BaseAsset {
     private EventType eventType;
     private Set<String> type;
     private List<String> dnsServers;
-    private DHCP dhcp;
 
+    private DHCP dhcp;
     private NetBIOS netbios;
     private Map<String, AssetAttribute> upnpData;
+    private Map<String, AssetAttribute> mdns;
+
     private Set<String> assetIds;
     private String oldAssetUuid;
 

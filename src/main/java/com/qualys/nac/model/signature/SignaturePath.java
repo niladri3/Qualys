@@ -24,6 +24,7 @@ public enum SignaturePath {
     http_user_agent,
     cdp_softwareVersion,
     lldp_sysDescription,
-    snmp_sysDescription;
+    snmp_sysDescription,
+    mdns_service_txt,
 
 }

@@ -87,6 +87,11 @@ public class DeviceOperatingSystem {
     private Device device;
 
     /**
+     * Confidence of the OS and Device
+     */
+    private Double confidence;
+
+    /**
      * Attributes to be send to OTMS
      */
 

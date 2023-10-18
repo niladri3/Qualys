@@ -55,7 +55,6 @@ public class AssetUpdate {
     /**
      * Since in the asset feed consumer all the traffic update message will be consolidated into single one there
      * is a chance of loosing the http which consists of correlationid, IOT device details.
-     * For that reason another list has been maintained.
      */
     private HttpReqRespContent httpReqRespContent;
 

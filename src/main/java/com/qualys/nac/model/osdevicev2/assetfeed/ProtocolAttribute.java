@@ -60,6 +60,8 @@ public class ProtocolAttribute {
      */
     private String qcaCorrelationId;
 
+    private Map<String, AssetAttribute> mdns;
+
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
