@@ -43,6 +43,8 @@ public class CAPSAsset extends BaseAsset {
     private Set<String> assetIds;
     private String oldAssetUuid;
 
+    private boolean isDeleted;
+
 
     @Builder(builderMethodName = "CAPSAssetBuilder")
     public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName, Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen, Long lastSeen, Boolean isManaged, Long assetFirstSeenLastSynced, boolean sendAssetFirstSeen, String key, String leAssetId, String agentUuid, EventType eventType, Set<String> type, List<String> dnsServers, DHCP dhcp, NetBIOS netbios, Map<String, AssetAttribute> upnpData, Set<String> assetIds, String oldAssetUuid) {
