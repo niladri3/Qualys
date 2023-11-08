@@ -86,6 +86,7 @@ public class Asset {
 
     private Boolean isManaged;
 
+    @JsonIgnore
     private boolean isDeleted;
 
     private Long assetFirstSeen;
