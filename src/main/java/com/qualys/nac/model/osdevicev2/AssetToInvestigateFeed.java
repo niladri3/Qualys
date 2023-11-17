@@ -20,4 +20,6 @@ public class AssetToInvestigateFeed {
     public String leId;
     public Boolean isUnmappedFingerprintsFound;
     public Long timestamp;
+    private String customerUuid;
+    private String agentUuid;
 }
