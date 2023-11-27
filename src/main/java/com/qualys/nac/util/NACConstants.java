@@ -189,4 +189,7 @@ public class NACConstants {
 
     public static final String CAPS_EXCLUDE_CONFIG_REDIS_CHANNEL = "caps-exclude-config-channel";
 
+    public static final String CDR_DEPLOYMENT_TABLE = "cdr_deployment";
+    public static final String CDR_SENSOR_TABLE = "cdr_sensor";
+
 }
