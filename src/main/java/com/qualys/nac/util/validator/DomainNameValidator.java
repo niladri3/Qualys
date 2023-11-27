@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.validator.routines.DomainValidator;
 
-@NoArgsConstructor
 public class DomainNameValidator {
     public static void updateGenericDomains(String[] domains) {
         DomainValidator.updateTLDOverride(DomainValidator.ArrayType.GENERIC_PLUS, domains);
