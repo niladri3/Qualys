@@ -8,7 +8,7 @@ import lombok.Data;
 public class CDRRegistrationResponsePayload {
 
     private Integer status;
-    private PersonalizeResponse personalizeResponse;
-    private IScanBindResponse iScanBindResponse;
+    private PersonalizeResponse personalize;
+    private IScanBindResponse iscan_bind;
     private String message;
 }
