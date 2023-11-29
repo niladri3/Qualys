@@ -20,4 +20,6 @@ public class HttpReqRespContent {
     private String respContentType;
     private String method;
     private Long timestamp;
+    private String uri;
+    private Integer port;
 }
