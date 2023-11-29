@@ -21,4 +21,5 @@ public class HttpReqRespContent {
     private String method;
     private Long timestamp;
     private String uri;
+    private Integer port;
 }
