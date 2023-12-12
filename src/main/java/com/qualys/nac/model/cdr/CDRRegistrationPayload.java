@@ -9,10 +9,10 @@ public class CDRRegistrationPayload {
 
     private String scannerId;
     private String apiPassword;
-    private String noChost;
+    private String productUuid;
     private String distributionServer;
     private String distributionLogin;
     private String distributionPassword;
-    private String productUuid;
-
+    private String nocHostServer;
+    private String jobdServer;
 }
