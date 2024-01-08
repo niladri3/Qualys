@@ -6,13 +6,12 @@ import com.qualys.common.code.RedisErrorCode;
 import com.qualys.common.exception.RedisException;
 import com.qualys.platform.client.commands.Command;
 import com.qualys.platform.client.core.RedisClient;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
 
 @Component
 @Slf4j

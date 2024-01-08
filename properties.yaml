@@ -1,6 +1,6 @@
 ### Tools #####
 maven: apache-maven-3.6.3
-jdk: JDK_8
+jdk: JDK_17
 
 ### Source code properties ###
 signtools-checkout: true
