@@ -9,10 +9,13 @@ public class CDRRegistrationPayload {
 
     private String scannerId;
     private String apiPassword;
-    private String productUuid;
     private String distributionServer;
     private String distributionLogin;
     private String distributionPassword;
     private String nocHostServer;
     private String jobdServer;
+    private DeploymentState deploymentState;
+    private String productUuid;
+    private Boolean isConnected;
+
 }
