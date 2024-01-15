@@ -110,4 +110,11 @@ public class NACCommonErrorCode extends ErrorCode {
 
     public static NACCommonErrorCode DUPLICATE_DATA = new NACCommonErrorCode("112233",
             "Duplicate value found for {}. Please provide unique value.");
+
+    public static NACCommonErrorCode UNABLE_TO_READ_FROM_ORACLE_DB = new NACCommonErrorCode("112234",
+            "Could not read data from oracle db. Message :{}, Error message: {}");
+
+    public static NACCommonErrorCode UNABLE_TO_UPDATE_ORACLE_DB = new NACCommonErrorCode("112235",
+            "Could not write data to oracle db.Message :{}, Error Message: {}");
+
 }
