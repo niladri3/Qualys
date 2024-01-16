@@ -192,4 +192,6 @@ public class NACConstants {
     public static final String CDR_DEPLOYMENT_TABLE = "cdr_deployment";
     public static final String CDR_SENSOR_TABLE = "cdr_sensor";
 
+    public static final String SCHEDULE_BATCH_ASSET_DELETE_TRIGGER_GROUP = "schedule-batch-asset-delete";
+
 }

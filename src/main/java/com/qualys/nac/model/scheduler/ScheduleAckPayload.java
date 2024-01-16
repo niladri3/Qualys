@@ -9,6 +9,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Set;
+
 @Data
 @Builder
 @AllArgsConstructor
@@ -23,6 +25,9 @@ public class ScheduleAckPayload {
     private ScheduleStatus status;
     private String message;
     private Long timestamp;
+    private String topic;
+    private String triggerMetadata1;
+    private Set<String> metadata;
 
     @Override
     public String toString() {
