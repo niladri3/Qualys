@@ -17,6 +17,7 @@ import java.util.UUID;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @AllArgsConstructor
+@NoArgsConstructor
 public class FileMetadataPayload {
 
     private String customerUuid;

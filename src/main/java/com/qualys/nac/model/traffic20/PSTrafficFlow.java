@@ -12,6 +12,7 @@ import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.Map;
 import java.util.Objects;
@@ -28,6 +29,7 @@ import static com.qualys.nac.util.NACConstants.ASSET_MAP_KEY_SEPARATOR;
 @Data
 @Builder
 @AllArgsConstructor
+@NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class PSTrafficFlow {
