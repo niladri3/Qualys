@@ -5,6 +5,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.*;
 
+import java.util.Set;
+
 @Data
 @Builder
 @AllArgsConstructor
@@ -43,6 +45,8 @@ public class SchedulePayload {
 
     @NonNull
     private Long timestamp;
+
+    private Set<String> metadata;
 
     @Override
     public String toString() {

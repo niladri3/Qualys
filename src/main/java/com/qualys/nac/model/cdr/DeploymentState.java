@@ -4,6 +4,5 @@ public enum DeploymentState {
 
     LICENSED,
     INACTIVE,
-    ERROR,
     ACTIVE
 }

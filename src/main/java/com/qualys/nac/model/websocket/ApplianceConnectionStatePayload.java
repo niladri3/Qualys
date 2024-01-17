@@ -16,8 +16,14 @@ import java.io.Serializable;
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ApplianceConnectionStatePayload implements Serializable {
+    private SensorType sensorType;
     private String customerUuid;
     private String activationCode;
+    private String leId;
+
+    //ProductUuid only applicable for CDR Sensor
+    private String productUuid;
+
     private Boolean isConnected;
     private Long timestamp;
 
