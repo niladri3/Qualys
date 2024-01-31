@@ -8,6 +8,11 @@ import lombok.Data;
 public class CDRRegistrationResponsePayload {
 
     private Integer status;
+    private String cloudType;
+    private String accountId;
+    private String podName;
+    private String customerUuid;
+    private String logFileUploadUrl;
     private PersonalizeResponse personalize;
     private IScanBindResponse iscan_bind;
     private String message;
