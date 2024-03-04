@@ -9,6 +9,9 @@ public class MonitoringConstants {
     public static final String SCANNER_DEREGISTRATION_FAILURE = "scanner" + NAME_SEPARATOR + "deregistration"
             + NAME_SEPARATOR + "failure";
 
+    public static final String CDR_REGISTRATION_FAILURE = "CDR" + NAME_SEPARATOR + "registration"
+            + NAME_SEPARATOR + "failure";
+
 
     public static final String MANAGEMENT_SERVICE_API_FAILURE = "api" + NAME_SEPARATOR + "management"
             + NAME_SEPARATOR + "failure";
