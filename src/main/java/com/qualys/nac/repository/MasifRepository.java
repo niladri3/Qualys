@@ -12,6 +12,8 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.retry.support.RetryTemplate;
 import org.springframework.stereotype.Repository;
 import software.amazon.awssdk.core.ResponseBytes;
+import software.amazon.awssdk.core.exception.SdkClientException;
+import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.model.*;
 
 import java.io.InputStream;
@@ -61,6 +63,45 @@ public class MasifRepository {
                             .build())
                     .build();
             qs3Client.createBucket(createBucketRequest);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void ensureBucket(String bucketName, Integer ttl) {
+        HeadBucketRequest headBucketRequest = HeadBucketRequest.builder()
+                .bucket(bucketName)
+                .build();
+        try {
+            qs3Client.headBucket(headBucketRequest).sdkHttpResponse().statusCode();
+            //If bucket not present Qqs3Client throws NoSuchBucket Exception
+        } catch (NoSuchBucketException e) {
+            CreateBucketRequest createBucketRequest = CreateBucketRequest
+                    .builder()
+                    .bucket(bucketName)
+                    .createBucketConfiguration(CreateBucketConfiguration.builder()
+                            .locationConstraint("")
+                            .build())
+                    .build();
+            qs3Client.createBucket(createBucketRequest);
+            LifecycleRule rule = LifecycleRule.builder()
+                    .id(bucketName)
+                    .expiration(LifecycleExpiration.builder().days(ttl).build())
+                    .prefix("")
+                    .status(ExpirationStatus.ENABLED)
+                    .build();
+
+            BucketLifecycleConfiguration bucketLifecycleConfiguration = BucketLifecycleConfiguration.builder().rules(rule).build();
+            try {
+                qs3Client.putBucketLifecycleConfiguration(PutBucketLifecycleConfigurationRequest.builder()
+                        .bucket(bucketName)
+                        .lifecycleConfiguration(bucketLifecycleConfiguration)
+                        .build());
+                logger.info("Bucket: {} has been setup with {} days of expiration.", bucketName, ttl);
+            } catch (SdkClientException sce) {
+                logger.error(NACCommonErrorCode.CEPH_WRITE_EXCEPTION, "Cannot set bucket: " + bucketName + " expiration time in ceph.", sce.getMessage(), sce);
+                throw sce;
+            }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -126,5 +167,28 @@ public class MasifRepository {
                 .endpoint(URI.create(qs3Client.getS3ClientProperties().getEndpoint())).build());
         logger.info("Download URL: {} has been generated for the file: {} in the bucket: {}", url, fileName, bucketName);
         return url;
+    }
+
+    /**
+     * @param bucketName
+     * @param bytes
+     * @param fileName
+     */
+    public void uploadFileToCeph(String bucketName, byte[] bytes, String fileName) {
+        try {
+            PutObjectRequest putObjectRequest = PutObjectRequest.builder().bucket(bucketName).key(fileName)
+                    .acl(ObjectCannedACL.PUBLIC_READ).build();
+            qs3Client.putObject(putObjectRequest, RequestBody.fromBytes(bytes));
+
+            logger.info("File:{} has been saved in the bucket : {}", fileName, bucketName);
+        } catch (SdkClientException sce) {
+            logger.error(NACCommonErrorCode.CEPH_WRITE_EXCEPTION,
+                    "Cannot upload file: " + fileName + " in bucket : " + bucketName + " in ceph.", sce.getMessage(),
+                    sce);
+            throw sce;
+        } catch (Exception e) {
+            logger.error(NACCommonErrorCode.OPERATION_FAILED_ERROR, e);
+            throw e;
+        }
     }
 }

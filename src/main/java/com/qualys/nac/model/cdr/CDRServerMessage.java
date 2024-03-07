@@ -1,5 +1,6 @@
 package com.qualys.nac.model.cdr;
 
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
@@ -16,8 +17,8 @@ import java.util.Set;
 public class CDRServerMessage {
 
     private Action action;
-    private String activationCode;
-    private Set<String> productUuid;
+    private Long timestamp;
+
 
     @Override
     public String toString() {

@@ -4,12 +4,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.common.logging.service.Logger;
 import com.qualys.common.logging.service.LoggingService;
 import com.qualys.nac.error.NACCommonErrorCode;
+import com.qualys.nac.model.cdr.CDRDeploymentServerMessage;
 import com.qualys.nac.util.SpringContextUtil;
 import org.apache.kafka.common.serialization.Deserializer;
 
 import java.util.Map;
 
-public class CDRServerMessageDeserializer implements Deserializer<CDRServerMessageDeserializer> {
+public class CDRServerMessageDeserializer implements Deserializer<CDRDeploymentServerMessage> {
 
     private ObjectMapper objectMapper;
     private Logger logger;
@@ -23,9 +24,9 @@ public class CDRServerMessageDeserializer implements Deserializer<CDRServerMessa
     }
 
     @Override
-    public CDRServerMessageDeserializer deserialize(String s, byte[] bytes) {
+    public CDRDeploymentServerMessage deserialize(String s, byte[] bytes) {
         try {
-            return objectMapper.readValue(bytes, CDRServerMessageDeserializer.class);
+            return objectMapper.readValue(bytes, CDRDeploymentServerMessage.class);
         } catch (Exception ex) {
             logger.error(NACCommonErrorCode.UNABLE_TO_DESERIALIZE_MESSAGE, ex);
             return null;
