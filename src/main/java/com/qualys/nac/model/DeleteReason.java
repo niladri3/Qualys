@@ -13,5 +13,6 @@ public enum DeleteReason {
     USER_DELETE,
     MERGED_ASSET,
     MANAGED_ASSET_DELETE,
-    RULE_BASED_DELETE
+    RULE_BASED_DELETE,
+    HARD_DELETE
 }
