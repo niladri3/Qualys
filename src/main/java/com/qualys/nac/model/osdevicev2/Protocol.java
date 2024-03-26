@@ -73,6 +73,9 @@ public enum Protocol {
     DHCP,
     HTTP,
     TELNET_SELDATA,
-    TELNET_BANNERDATA
+    TELNET_BANNERDATA,
+    WSD_RESPONSE,
+    WSD_PROBE,
+    WSD_HELLO
 
 }
