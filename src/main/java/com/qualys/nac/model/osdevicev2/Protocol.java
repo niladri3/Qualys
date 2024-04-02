@@ -75,7 +75,7 @@ public enum Protocol {
     TELNET_SELDATA,
     TELNET_BANNERDATA,
     WSD_RESPONSE,
-    WSD_PROBE,
+    WSD_PROBE_MATCH,
     WSD_HELLO
 
 }
