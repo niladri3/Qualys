@@ -42,6 +42,8 @@ public class CAPSAsset extends BaseAsset {
 
     private Set<String> assetIds;
     private String oldAssetUuid;
+    private Long timestamp;
+    private String binaryVersion;
 
     @JsonIgnore
     private boolean isDeleted;
