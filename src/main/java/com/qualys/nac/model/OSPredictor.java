@@ -65,8 +65,10 @@ public enum OSPredictor {
     UPNP_SA,
     UPNP_UA,
     MDNS,
-    NETBIOS
-
+    NETBIOS,
+    WSD_RESPONSE,
+    WSD_PROBE_MATCH,
+    WSD_HELLO
 
 
 }
