@@ -2,13 +2,14 @@ package com.qualys.nac.model.osdevicev2.assetfeed;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.qualys.nac.model.discovery.*;
+import com.qualys.nac.model.AssetFingerprint;
+import com.qualys.nac.model.discovery.AMS;
+import com.qualys.nac.model.discovery.AssetAttribute;
+import com.qualys.nac.model.discovery.Snmp;
 import com.qualys.nac.model.osdevicev2.protocol.DHCP;
 import com.qualys.nac.model.osdevicev2.protocol.NetBIOS;
 import com.qualys.nac.model.traffic20.*;
-import com.qualys.nac.model.traffic20.otprotocol.*;
-import com.qualys.nac.model.traffic20.otprotocol.srtp.SRTP;
-import com.qualys.nac.model.traffic20.protocol.CDP;
+import com.qualys.nac.model.traffic20.otprotocol.Telnet;
 import com.qualys.nac.util.JSONUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -61,6 +62,12 @@ public class ProtocolAttribute {
     private String qcaCorrelationId;
 
     private Map<String, AssetAttribute> mdns;
+
+    private Map<String, AssetFingerprint> wsdResponse;
+
+    private Map<String, AssetFingerprint> wsdProbeMatch;
+
+    private Map<String, AssetFingerprint> wsdHello;
 
     @Override
     public String toString() {

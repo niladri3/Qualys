@@ -26,5 +26,8 @@ public enum SignaturePath {
     lldp_sysDescription,
     snmp_sysDescription,
     mdns_service_txt,
+    wsd_wsd_response,
+    wsd_wsd_hello,
+    wsd_wsd_probe_match
 
 }
