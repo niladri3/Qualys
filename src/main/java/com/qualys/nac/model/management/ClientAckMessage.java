@@ -16,6 +16,8 @@
 
 package com.qualys.nac.model.management;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.Action;
@@ -23,16 +25,20 @@ import lombok.*;
 
 import java.util.UUID;
 
-@Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@Getter
 public class ClientAckMessage {
 
     @NonNull
+    @Setter
     private UUID id;
 
     @NonNull
+    @Setter
     private Long timestamp;
 
     private String customerUuid;
@@ -43,6 +49,24 @@ public class ClientAckMessage {
     private String message;
 
     private Action action;
+
+    public void setCustomerUuid(String customerUuid) {
+        this.customerUuid = customerUuid;
+    }
+    public void setStatus( JobStatus status) {
+        if (null == status) {
+            throw new NullPointerException("status can't be null");
+        }
+        this.status = status;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public void setAction(Action action) {
+        this.action = action;
+    }
 
     @Override
     public String toString() {
