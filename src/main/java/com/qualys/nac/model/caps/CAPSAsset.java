@@ -3,6 +3,7 @@ package com.qualys.nac.model.caps;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.BaseAsset;
+import com.qualys.nac.model.asset.Asset;
 import com.qualys.nac.model.caps.protocol.DHCP;
 import com.qualys.nac.model.caps.protocol.NetBIOS;
 import com.qualys.nac.model.discovery.AssetAttribute;
@@ -39,9 +40,15 @@ public class CAPSAsset extends BaseAsset {
     private NetBIOS netbios;
     private Map<String, AssetAttribute> upnpData;
     private Map<String, AssetAttribute> mdns;
+    private Map<String, AssetAttribute> wsdResponse;
+    private Map<String,AssetAttribute> wsdHello;
+    private Map<String,AssetAttribute> wsdProbeMatch;
+    private Map<String,AssetAttribute> upnpResp;
 
     private Set<String> assetIds;
     private String oldAssetUuid;
+    private Long timestamp;
+    private String binaryVersion;
 
     @JsonIgnore
     private boolean isDeleted;

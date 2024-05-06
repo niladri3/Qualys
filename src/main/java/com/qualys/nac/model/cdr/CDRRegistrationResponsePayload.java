@@ -14,6 +14,7 @@ public class CDRRegistrationResponsePayload {
     private Integer status;
     private String cloudType;
     private String accountId;
+    private String region;
     private String podName;
     private String customerUuid;
     private String logFileUploadUrl;
