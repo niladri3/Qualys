@@ -23,7 +23,7 @@
         <libraries-common>2.0.0.0-1</libraries-common>
         <joda-time-version>2.12.7</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
-        <springboot-actuator-version>3.2.5</springboot-actuator-version>
+        <springboot-actuator-version>3.1.11</springboot-actuator-version>
         <logstash.logback.encoder>4.9</logstash.logback.encoder>
         <ch.qos.logback.version>1.2.13</ch.qos.logback.version>
         <consul-api.version>1.4.2</consul-api.version>
