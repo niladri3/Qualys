@@ -4,6 +4,7 @@ import com.qualys.common.logging.service.Logger;
 import com.qualys.common.logging.service.LoggingService;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.platform.libraries.s3client.client.QS3Client;
+import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +16,6 @@ import software.amazon.awssdk.core.exception.SdkClientException;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.model.*;
 
-import javax.annotation.PostConstruct;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URL;
