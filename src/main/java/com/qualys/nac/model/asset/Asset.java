@@ -89,9 +89,6 @@ public class Asset {
     @JsonIgnore
     private boolean isDeleted;
 
-    @JsonIgnore
-    private boolean isUnclean;
-
     private Long assetFirstSeen;
 
     private Feedback feedback;
@@ -173,10 +170,5 @@ public class Asset {
     @JsonIgnore
     public boolean isNonHostType() {
         return null != assetType && !"HOST".equalsIgnoreCase(assetType);
-    }
-
-    @JsonIgnore
-    public boolean isInValidAsset(){
-        return null == this.getIsInventoried() || !this.getIsInventoried() || this.isNonHostType() || this.isDeleted() || this.isUnclean();
     }
 }
