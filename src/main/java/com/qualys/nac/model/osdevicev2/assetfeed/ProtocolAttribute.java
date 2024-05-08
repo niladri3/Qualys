@@ -69,6 +69,8 @@ public class ProtocolAttribute {
 
     private Map<String, AssetFingerprint> wsdHello;
 
+    private Map<String, AssetFingerprint> upnpResponse;
+
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);
