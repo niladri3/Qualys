@@ -28,15 +28,12 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-@Getter
 public class ClientAckMessage {
 
     @NonNull
-    @Setter
     private UUID id;
 
     @NonNull
-    @Setter
     private Long timestamp;
 
     private String customerUuid;
