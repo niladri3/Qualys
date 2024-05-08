@@ -50,24 +50,6 @@ public class ClientAckMessage {
 
     private Action action;
 
-    public void setCustomerUuid(String customerUuid) {
-        this.customerUuid = customerUuid;
-    }
-    public void setStatus( JobStatus status) {
-        if (null == status) {
-            throw new NullPointerException("status can't be null");
-        }
-        this.status = status;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    public void setAction(Action action) {
-        this.action = action;
-    }
-
     @Override
     public String toString() {
         try {
