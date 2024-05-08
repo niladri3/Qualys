@@ -59,6 +59,7 @@ public enum Protocol {
     HTTP_SA,
     UPNP_UA,
     UPNP_SA,
+    UPNP_RESPONSE,
     SSH_SERVER,
     SSH_CLIENT,
     DHCP_REQUEST_OPTIONS,
