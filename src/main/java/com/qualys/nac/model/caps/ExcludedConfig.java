@@ -26,8 +26,6 @@ public class ExcludedConfig {
 
     private long[][] excludedIps;
 
-    private boolean isInventoryRandomizedMAC;
-
 
     public boolean isExcludedConfigEmpty() {
         return (null == excludedIps || excludedIps.length == 0) && CollectionUtils.isEmpty(excludedMacs);
