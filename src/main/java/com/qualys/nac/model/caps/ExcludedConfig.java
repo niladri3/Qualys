@@ -31,7 +31,7 @@ public class ExcludedConfig {
         return (null == excludedIps || excludedIps.length == 0) && CollectionUtils.isEmpty(excludedMacs);
     }
 
-    public Set<String> getExcludedMacs(){
+    public Set<String> getExcludedMacs() {
         if (CollectionUtils.isEmpty(excludedMacs))
             return excludedMacs;
 
