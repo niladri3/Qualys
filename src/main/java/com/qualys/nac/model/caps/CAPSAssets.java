@@ -27,6 +27,7 @@ public class CAPSAssets {
     private String traceRouteID;
     private String qMIP;
     private String hostname;
+    private String domainName;
     private String binaryVersion;
     private Long timestamp;
     private Set<String> subnets;
