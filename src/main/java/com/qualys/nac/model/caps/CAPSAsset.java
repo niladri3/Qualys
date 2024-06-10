@@ -40,9 +40,9 @@ public class CAPSAsset extends BaseAsset {
     private Map<String, AssetAttribute> upnpData;
     private Map<String, AssetAttribute> mdns;
     private Map<String, AssetAttribute> wsdResponse;
-    private Map<String,AssetAttribute> wsdHello;
-    private Map<String,AssetAttribute> wsdProbeMatch;
-    private Map<String,AssetAttribute> upnpResp;
+    private Map<String, AssetAttribute> wsdHello;
+    private Map<String, AssetAttribute> wsdProbeMatch;
+    private Map<String, AssetAttribute> upnpResp;
 
     private Set<String> assetIds;
     private String oldAssetUuid;

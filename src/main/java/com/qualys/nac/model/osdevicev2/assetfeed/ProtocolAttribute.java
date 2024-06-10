@@ -71,6 +71,10 @@ public class ProtocolAttribute {
 
     private Map<String, AssetFingerprint> upnpResponse;
 
+    private Map<String, AssetFingerprint> upnpDiscovery;
+
+    private Map<String,AssetFingerprint> upnpDiscoveryResponse;
+
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);

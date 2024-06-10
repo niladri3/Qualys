@@ -14,6 +14,8 @@ public enum SignaturePath {
     upnp_user_agent,
     upnp_server,
     upnp_response,
+    upnp_discovery,
+    upnp_discoveryResponse,
     sip_register_user_agent,
     sip_server,
     dhcp_vendor_class_identifier,

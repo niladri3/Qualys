@@ -42,7 +42,6 @@ public class AssetUpdate {
     private SSL ssl;
     // Key in following dns map is DNS Query
     private Map<String, DNS> dns;
-    private DHCP dhcp;
     private Kerberos krb;
     private SMTP smtp;
     /**

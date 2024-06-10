@@ -1,5 +1,6 @@
 package com.qualys.nac.model.signature;
 
+import com.qualys.nac.model.AssetFingerprint;
 import com.qualys.nac.model.OSPredictor;
 import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.util.JSONUtil;
@@ -27,6 +28,7 @@ public class SignaturePayload {
     private SignaturePath signaturePath;
     private Map<String, AssetAttribute> signatures;
     private Map<String, String> dhcp124OrDhcp125Signatures;
+    private Map<String, AssetFingerprint> upnpDiscoverySignatures;
     private Long discovered;
     private Long lastSeen;
     private Long timestamp;
