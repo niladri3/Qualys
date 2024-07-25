@@ -4,6 +4,7 @@ public enum CloudType {
 
     AWS,
 
-    AZURE
+    AZURE,
+    GCP
 
 }
