@@ -8,5 +8,6 @@ public enum EventType {
     FEEDBACK,
     DELETE_MAC,
     ASSET_LINK,
-    OS_UPDATE
+    OS_UPDATE,
+    PIM
 }
