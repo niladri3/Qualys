@@ -1,6 +1,7 @@
 package com.qualys.nac.model.caps;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.BaseAsset;
 import com.qualys.nac.model.caps.protocol.DHCP;
@@ -26,6 +27,7 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class CAPSAsset extends BaseAsset {
 
     private String key;
@@ -50,31 +52,10 @@ public class CAPSAsset extends BaseAsset {
     private String binaryVersion;
 
     private String agentDomainName;
+    private String dnsSuffix;
 
     @JsonIgnore
     private boolean isDeleted;
-
-
-    @Builder(builderMethodName = "CAPSAssetBuilder")
-    public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName,
-                     Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen,
-                     Long lastSeen, Boolean isManaged, Long assetFirstSeenLastSynced, boolean sendAssetFirstSeen, String key, String leAssetId, String agentUuid,
-                     EventType eventType, Set<String> type, List<String> dnsServers, DHCP dhcp, NetBIOS netbios, Map<String, AssetAttribute> upnpData, Set<String> assetIds,
-                     String oldAssetUuid, String agentDomainName) {
-        super(customerUuid, assetUuid, address, macAddress, qcaCorrelationId, hostname, domainName, networkInterfaces, gatewayIp, networkUuid, firstSeen, assetFirstSeen, lastSeen, isManaged, assetFirstSeenLastSynced, sendAssetFirstSeen);
-        this.key = key;
-        this.leAssetId = leAssetId;
-        this.agentUuid = agentUuid;
-        this.eventType = eventType;
-        this.type = type;
-        this.dnsServers = dnsServers;
-        this.dhcp = dhcp;
-        this.netbios = netbios;
-        this.upnpData = upnpData;
-        this.assetIds = assetIds;
-        this.oldAssetUuid = oldAssetUuid;
-        this.agentDomainName = agentDomainName;
-    }
 
     @JsonIgnore
     public Set<String> getAllAssetIds() {

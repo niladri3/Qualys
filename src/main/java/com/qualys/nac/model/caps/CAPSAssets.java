@@ -33,4 +33,5 @@ public class CAPSAssets {
     private Set<String> subnets;
     private List<CAPSAsset> assets;
     private AssetsEventType eventType;
+    private String dnsSuffix;
 }
