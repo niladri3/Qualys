@@ -57,6 +57,29 @@ public class CAPSAsset extends BaseAsset {
     @JsonIgnore
     private boolean isDeleted;
 
+
+    @Builder(builderMethodName = "CAPSAssetBuilder")
+    public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName,
+                     Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen,
+                     Long lastSeen, Boolean isManaged, Long assetFirstSeenLastSynced, boolean sendAssetFirstSeen, String key, String leAssetId, String agentUuid,
+                     EventType eventType, Set<String> type, List<String> dnsServers, DHCP dhcp, NetBIOS netbios, Map<String, AssetAttribute> upnpData, Set<String> assetIds,
+                     String oldAssetUuid, String agentDomainName, String dnsSuffix) {
+        super(customerUuid, assetUuid, address, macAddress, qcaCorrelationId, hostname, domainName, networkInterfaces, gatewayIp, networkUuid, firstSeen, assetFirstSeen, lastSeen, isManaged, assetFirstSeenLastSynced, sendAssetFirstSeen);
+        this.key = key;
+        this.leAssetId = leAssetId;
+        this.agentUuid = agentUuid;
+        this.eventType = eventType;
+        this.type = type;
+        this.dnsServers = dnsServers;
+        this.dhcp = dhcp;
+        this.netbios = netbios;
+        this.upnpData = upnpData;
+        this.assetIds = assetIds;
+        this.oldAssetUuid = oldAssetUuid;
+        this.agentDomainName = agentDomainName;
+        this.dnsSuffix = dnsSuffix;
+    }
+
     @JsonIgnore
     public Set<String> getAllAssetIds() {
         Set<String> assetIds = new HashSet<>();
