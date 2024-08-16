@@ -52,18 +52,18 @@ public class CAPSAsset extends BaseAsset {
     private String binaryVersion;
 
     private String agentDomainName;
+    private Map<String, Object> protocolInfo;
     private String dnsSuffix;
 
     @JsonIgnore
     private boolean isDeleted;
-
 
     @Builder(builderMethodName = "CAPSAssetBuilder")
     public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName,
                      Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen,
                      Long lastSeen, Boolean isManaged, Long assetFirstSeenLastSynced, boolean sendAssetFirstSeen, String key, String leAssetId, String agentUuid,
                      EventType eventType, Set<String> type, List<String> dnsServers, DHCP dhcp, NetBIOS netbios, Map<String, AssetAttribute> upnpData, Set<String> assetIds,
-                     String oldAssetUuid, String agentDomainName, String dnsSuffix) {
+                     String oldAssetUuid, String agentDomainName,String dnsSuffix, Map<String , Object> protocolInfo) {
         super(customerUuid, assetUuid, address, macAddress, qcaCorrelationId, hostname, domainName, networkInterfaces, gatewayIp, networkUuid, firstSeen, assetFirstSeen, lastSeen, isManaged, assetFirstSeenLastSynced, sendAssetFirstSeen);
         this.key = key;
         this.leAssetId = leAssetId;
@@ -78,6 +78,7 @@ public class CAPSAsset extends BaseAsset {
         this.oldAssetUuid = oldAssetUuid;
         this.agentDomainName = agentDomainName;
         this.dnsSuffix = dnsSuffix;
+        this.protocolInfo = protocolInfo;
     }
 
     @JsonIgnore
