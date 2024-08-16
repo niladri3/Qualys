@@ -62,6 +62,8 @@ public class Asset {
 
     private String domainName;
 
+    private String dnsSuffix;
+
     private String netbiosName;
 
     private Set<String> appProtocols;
