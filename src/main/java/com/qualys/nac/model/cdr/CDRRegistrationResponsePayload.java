@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -17,7 +19,7 @@ public class CDRRegistrationResponsePayload {
     private String region;
     private String podName;
     private String customerUuid;
-    private String logFileUploadUrl;
+    private List<LogFileUploadDetail> logFileUploadDetails;
     private PersonalizeResponse personalize;
     private IScanBindResponse iscan_bind;
     private String message;
