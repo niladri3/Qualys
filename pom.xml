@@ -25,7 +25,7 @@
         <cassandra.driver>3.7.1</cassandra.driver>
         <springboot-actuator-version>3.3.3</springboot-actuator-version>
         <logstash.logback.encoder>4.9</logstash.logback.encoder>
-        <ch.qos.logback.version>1.2.13</ch.qos.logback.version>
+        <ch.qos.logback.version>1.5.7</ch.qos.logback.version>
         <consul-api.version>1.4.2</consul-api.version>
         <apache.commons.collections.version>4.3</apache.commons.collections.version>
         <apache.commons.net.version>3.9.0</apache.commons.net.version>
@@ -40,8 +40,8 @@
         <jnr-posix.version>3.1.15</jnr-posix.version>
         <guava.version>32.0.0-jre</guava.version>
         <logback-core.version>1.2.13</logback-core.version>
-        <netty.version>4.1.109.Final</netty.version>
-        <spring.version>6.0.23</spring.version>
+        <netty.version>4.1.111.Final</netty.version>
+        <spring.version>6.1.12</spring.version>
         <snakeyaml.version>2.2</snakeyaml.version>
         <commons-codec.version>1.15</commons-codec.version>
         <http-client.version>4.5.13</http-client.version>
