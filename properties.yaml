@@ -16,7 +16,7 @@ refresh-m2-dependencies: true
 ### Blackduck scan properties ###
 is-blackduck-enabled: true
 blackduck-project-name: NAC_nac-common
-blackduck-additional-arguments: --detect.cleanup=true
+blackduck-artifacts-to-scan: /
 
 #build-additional-args: -Drelease.number="${BUILD_ID}"
 
