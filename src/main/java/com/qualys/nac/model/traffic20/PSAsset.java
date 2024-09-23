@@ -100,6 +100,11 @@ public class PSAsset {
      */
     private String qcaCorrelationId;
 
+    /**
+     * External/public ips reported by appliance in below attributes
+     */
+    private Map<String, AssetAttribute> trackedExternalIps;
+
     @Override
     public String toString() {
         return JSONUtil.convertToJson(this);

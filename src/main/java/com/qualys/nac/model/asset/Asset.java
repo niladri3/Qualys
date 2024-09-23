@@ -169,6 +169,11 @@ public class Asset {
     private FileParsedAttr fileParsedAttrs;
     private String assetType;
 
+    /**
+     * External/public ips reported by appliance in below attributes
+     */
+    private Map<String, AssetAttribute> trackedExternalIps;
+
     @JsonIgnore
     public boolean isNonHostType() {
         return null != assetType && !"HOST".equalsIgnoreCase(assetType);
