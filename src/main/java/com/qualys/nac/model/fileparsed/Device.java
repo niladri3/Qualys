@@ -38,6 +38,7 @@ public class Device {
     private String subnetMask1;
     private String subnetMask2;
     private String serialNumber;
+    private String macAddress;
 
     public String getIpAddress() {
         return setNullIPForAllZeros(ipAddress);
