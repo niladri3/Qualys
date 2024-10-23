@@ -36,6 +36,8 @@ public class NPSCloudConfigPayload {
 
     private String customerUuid;
 
+    private String msgType;
+
     @Override
     public String toString() {
         try {

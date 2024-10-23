@@ -24,6 +24,8 @@ public class InitPayload {
 
     private String customerUuid;
 
+    private String msgType;
+
     @NonNull
     private Init init;
 

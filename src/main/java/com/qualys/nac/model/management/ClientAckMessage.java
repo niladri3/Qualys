@@ -46,6 +46,8 @@ public class ClientAckMessage {
 
     private Action action;
 
+    private String msgType;
+
     @Override
     public String toString() {
         try {
