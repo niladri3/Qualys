@@ -13,6 +13,12 @@ is-coverity-enabled: true
 cov-project-name: NAC
 refresh-m2-dependencies: true
 
+### Blackduck scan properties ###
+is-blackduck-enabled: true
+blackduck-project-name: NAC_nac-common
+blackduck-additional-arguments:
+blackduck-artifacts-to-scan: /
+
 #build-additional-args: -Drelease.number="${BUILD_ID}"
 
 ## Notification Properties ## 

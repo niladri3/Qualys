@@ -62,6 +62,8 @@ public class Asset {
 
     private String domainName;
 
+    private String dnsSuffix;
+
     private String netbiosName;
 
     private Set<String> appProtocols;
@@ -166,6 +168,11 @@ public class Asset {
     private Set<Source> sources;
     private FileParsedAttr fileParsedAttrs;
     private String assetType;
+
+    /**
+     * External/public ips reported by appliance in below attributes
+     */
+    private Map<String, AssetAttribute> trackedExternalIps;
 
     @JsonIgnore
     public boolean isNonHostType() {

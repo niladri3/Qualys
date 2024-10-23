@@ -97,12 +97,12 @@ public class IPAddressValidator {
 
             //Check for allowed cidr value. Now allowed below /1 or above /32 for IPv4.
             if (cidrMask < NACConstants.LEAST_VALID_IPv4_CIDR || cidrMask > NACConstants.MAX_VALID_IPv4_CIDR) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR, NACConstants.LEAST_VALID_IPv4_CIDR);
             }
         } else if (inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
             //Check for allowed cidr value. Now allowed below /1 or above /128 for IPv6.
             if (cidrMask < NACConstants.LEAST_VALID_IPv6_CIDR || cidrMask > NACConstants.MAX_VALID_IPv6_CIDR) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR, NACConstants.LEAST_VALID_IPv4_CIDR);
             }
         } else {
             throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
@@ -129,14 +129,14 @@ public class IPAddressValidator {
         InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
         if (inetAddressValidator.isValidInet4Address(ipWithoutSubnetMask)) {
 
-            //Check for allowed cidr value. Now allowed below /1 or above /32 for IPv4.
+            //Check for allowed cidr value. Now allowed below /8 or above /32 for IPv4.
             if (cidrMask < NACConstants.LEAST_ALLOWED_IPv4_CIDR || cidrMask > NACConstants.MAX_ALLOWED_IPv4_CIDR) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR, NACConstants.LEAST_ALLOWED_IPv4_CIDR);
             }
         } else if (inetAddressValidator.isValidInet6Address(ipWithoutSubnetMask)) {
             //Check for allowed cidr value. Now allowed below /1 or above /128 for IPv6.
             if (cidrMask < NACConstants.LEAST_VALID_IPv6_CIDR || cidrMask > NACConstants.MAX_VALID_IPv6_CIDR) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR);
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR, NACConstants.LEAST_ALLOWED_IPv4_CIDR);
             }
         } else {
             throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
