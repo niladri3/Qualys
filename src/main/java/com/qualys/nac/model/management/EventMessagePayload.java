@@ -23,6 +23,8 @@ public class EventMessagePayload {
 
     private Long timestamp;
 
+    private String msgType;
+
     private List<Event> events;
 
 

@@ -23,6 +23,8 @@ public class HealthPayload {
 
     private Long timestamp;
 
+    private String msgType;
+
     private PassiveScannerHealth health;
 
 
