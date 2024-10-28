@@ -1,7 +1,9 @@
 package com.qualys.nac.model;
 
 import com.qualys.nac.model.discovery.AssetAttribute;
+import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.NetworkInterface;
+import com.qualys.nac.model.discovery.OperatingSystem;
 import com.qualys.nac.model.osdevicev2.OSDeviceDetails;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -29,6 +31,8 @@ public class AssetToInvestigatePayload {
     private Source source;
     private Set<String> appProtocols;
     private Map<Predictor, Set<String>> predictor;
+    private OperatingSystem operatingSystem;
+    private Device device;
 
     private Map<String, AssetAttribute> sslSignatures;
     private Map<String, AssetAttribute> ipTcpUdpSynAckSignatures;
