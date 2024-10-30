@@ -3,6 +3,7 @@ package com.qualys.nac.model.management;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.MsgType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,7 +24,7 @@ public class HealthPayload {
 
     private Long timestamp;
 
-    private String msgType;
+    private MsgType msgType;
 
     private PassiveScannerHealth health;
 

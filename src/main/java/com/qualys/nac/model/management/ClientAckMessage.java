@@ -21,6 +21,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qualys.nac.model.Action;
+import com.qualys.nac.model.MsgType;
 import lombok.*;
 
 import java.util.UUID;
@@ -48,7 +49,7 @@ public class ClientAckMessage {
 
     private Action action;
 
-    private String msgType;
+    private MsgType msgType;
 
     @Override
     public String toString() {
