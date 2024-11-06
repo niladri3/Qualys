@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qualys.nac.model.MsgType;
 import lombok.*;
 
 import java.util.UUID;
@@ -23,6 +24,8 @@ public class InitPayload {
     private Long timestamp;
 
     private String customerUuid;
+
+    private MsgType msgType;
 
     @NonNull
     private Init init;
