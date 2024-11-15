@@ -3,10 +3,10 @@ package com.qualys.nac.config;
 public class MonitoringConstants {
     public static final String NAME_SEPARATOR = "_";
 
-    public static final String SCANNER_REGISTRATION_FAILURE = "scanner" + NAME_SEPARATOR + "registration"
+    public static final String SCANNER_REGISTRATION_FAILURE = "sensor" + NAME_SEPARATOR + "registration"
             + NAME_SEPARATOR + "failure";
 
-    public static final String SCANNER_DEREGISTRATION_FAILURE = "scanner" + NAME_SEPARATOR + "deregistration"
+    public static final String SCANNER_DEREGISTRATION_FAILURE = "sensor" + NAME_SEPARATOR + "deregistration"
             + NAME_SEPARATOR + "failure";
 
     public static final String CDR_REGISTRATION_FAILURE = "CDR" + NAME_SEPARATOR + "registration"
