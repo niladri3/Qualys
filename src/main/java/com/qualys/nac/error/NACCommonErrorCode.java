@@ -17,8 +17,8 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode ASSET_DISCOVERY_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112102", "Invalid input - Asset Discovery Payload cannot be null or empty.");
     public static NACCommonErrorCode WEBSOCKET_ACK_CANNOT_BE_NULL = new NACCommonErrorCode("112103", "Invalid input - Ack Message cannot be null or empty.");
     public static NACCommonErrorCode WEBSOCKET_PAYLOAD_CANNOT_BE_NULL = new NACCommonErrorCode("112104", "Invalid input - Payload cannot be null or empty.");
-    public static NACCommonErrorCode NO_IP_RELEASE_MESSAGES_PROVIDED = new NACCommonErrorCode("112105", "No list of IPs to release is provided from scanner {}");
-    public static NACCommonErrorCode IP_RELEASE_TIMESTAMP_NOT_PROVIDED = new NACCommonErrorCode("112106", "No timestamp provided in IP Release message from scanner {}");
+    public static NACCommonErrorCode NO_IP_RELEASE_MESSAGES_PROVIDED = new NACCommonErrorCode("112105", "No list of IPs to release is provided from sensor {}");
+    public static NACCommonErrorCode IP_RELEASE_TIMESTAMP_NOT_PROVIDED = new NACCommonErrorCode("112106", "No timestamp provided in IP Release message from sensor {}");
     public static NACCommonErrorCode UNABLE_TO_COMMIT_DATA_TO_KAFKA = new NACCommonErrorCode("112107", "Unable to commit the {} data on topic: {} consumerRecordList: {}, size: {} ,thread : {}, ErrorMessage: ");
     public static NACCommonErrorCode TOTAL_TIME_TAKEN_BY_CONSUMER_GREATER_THAN_MAX_CONFIGURED_BATCH_PROCESSING_TIME
             = new NACCommonErrorCode("112108", "Time taken by the consumer greater than max configured batch processing time for thread :{} " +
@@ -41,7 +41,7 @@ public class NACCommonErrorCode extends ErrorCode {
      *************************************************************************/
     public static NACCommonErrorCode ASSET_DATA_CAN_NOT_BE_NULL = new NACCommonErrorCode("112201", "No asset data to publish to Kafka.");
     public static NACCommonErrorCode LEID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112202",
-            "No Scanner ID provided in asset-discovery payload, can't publish to Kafka.");
+            "No Sensor ID provided in asset-discovery payload, can't publish to Kafka.");
     public static NACCommonErrorCode CUSTOMERUUID_CANNOT_BE_NULL_IN_ASSET_DISCOVERY_PAYLOAD = new NACCommonErrorCode("112203",
             "No Customer ID provided in asset-discovery payload, can't publish to Kafka.");
     public static NACCommonErrorCode SCANNER_ID_NOT_PROVIDED = new NACCommonErrorCode("112204",
