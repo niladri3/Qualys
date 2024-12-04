@@ -23,7 +23,7 @@
         <libraries-common>2.0.0.0-1</libraries-common>
         <joda-time-version>2.12.7</joda-time-version>
         <cassandra.driver>3.7.1</cassandra.driver>
-        <springboot-actuator-version>3.3.3</springboot-actuator-version>
+        <springboot-actuator-version>3.3.6</springboot-actuator-version>
         <logstash.logback.encoder>4.9</logstash.logback.encoder>
         <ch.qos.logback.version>1.5.7</ch.qos.logback.version>
         <consul-api.version>1.4.2</consul-api.version>
@@ -31,7 +31,7 @@
         <apache.commons.net.version>3.9.0</apache.commons.net.version>
         <com.googlecode.java-ipv6.version>0.17</com.googlecode.java-ipv6.version>
         <commons-validator.version>1.7</commons-validator.version>
-        <apache.avro.version>1.11.3</apache.avro.version>
+        <apache.avro.version>1.11.4</apache.avro.version>
         <commons.io.version>2.16.1</commons.io.version>
         <libraries-qredis>1.2.6-2</libraries-qredis>
         <jedis.version>3.8.0</jedis.version>
@@ -40,8 +40,8 @@
         <jnr-posix.version>3.1.15</jnr-posix.version>
         <guava.version>32.0.0-jre</guava.version>
         <logback-core.version>1.2.13</logback-core.version>
-        <netty.version>4.1.111.Final</netty.version>
-        <spring.version>6.1.12</spring.version>
+        <netty.version>4.1.115.Final</netty.version>
+        <spring.version>6.1.15</spring.version>
         <snakeyaml.version>2.2</snakeyaml.version>
         <commons-codec.version>1.15</commons-codec.version>
         <http-client.version>4.5.13</http-client.version>
@@ -49,7 +49,7 @@
         <spring-qs3client-version>2.3.1-9</spring-qs3client-version>
         <spring-retry-version>1.3.4</spring-retry-version>
         <resilience4j.version>1.7.1</resilience4j.version>
-        <cloud.version>4.1.4</cloud.version>
+        <cloud.version>4.1.5</cloud.version>
         <jaxb-api.version>2.3.1</jaxb-api.version>
         <jaxb.version>4.0.4</jaxb.version>
     </properties>
