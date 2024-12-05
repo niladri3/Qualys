@@ -1,5 +1,7 @@
 package com.qualys.nac.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.qualys.nac.model.discovery.AssetAttribute;
 import com.qualys.nac.model.discovery.Device;
 import com.qualys.nac.model.discovery.NetworkInterface;
@@ -18,6 +20,8 @@ import java.util.Set;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class AssetToInvestigatePayload {
 
     private String customerUuid;
