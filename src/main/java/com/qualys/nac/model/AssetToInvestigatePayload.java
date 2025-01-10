@@ -31,6 +31,7 @@ public class AssetToInvestigatePayload {
     private String hostname;
     private Boolean isBulky;
     private Boolean isManaged;
+    private String podInfo;
     private Map<String, NetworkInterface> networkInterfaces;
     private Source source;
     private Set<String> appProtocols;
