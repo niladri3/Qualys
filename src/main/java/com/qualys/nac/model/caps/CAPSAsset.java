@@ -58,6 +58,12 @@ public class CAPSAsset extends BaseAsset {
     @JsonIgnore
     private boolean isDeleted;
 
+    @JsonIgnore
+    private boolean isAssetGettingProcessed;
+
+    @JsonIgnore
+    private boolean isFirstTimeAssetUuidGotCreated;
+
     @Builder(builderMethodName = "CAPSAssetBuilder")
     public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName,
                      Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen,
