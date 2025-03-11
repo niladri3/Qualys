@@ -21,4 +21,5 @@ public class Device {
     private ScannerState state;
     private Integer maxThroughput;
     private String serialNumber;
+    private String platformVersion;
 }
