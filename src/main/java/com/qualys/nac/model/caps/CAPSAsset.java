@@ -62,7 +62,7 @@ public class CAPSAsset extends BaseAsset {
     private boolean isAssetGettingProcessed;
 
     @JsonIgnore
-    private boolean isFirstTimeAssetUuidGotCreated;
+    private boolean isAssetUuidGotCreated;
 
     @Builder(builderMethodName = "CAPSAssetBuilder")
     public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName,
