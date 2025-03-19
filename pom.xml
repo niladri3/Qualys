@@ -40,7 +40,7 @@
         <jnr-posix.version>3.1.15</jnr-posix.version>
         <guava.version>32.0.0-jre</guava.version>
         <logback-core.version>1.5.16</logback-core.version>
-        <netty.version>4.1.115.Final</netty.version>
+        <netty.version>4.1.119.Final</netty.version>
         <spring.version>6.1.15</spring.version>
         <snakeyaml.version>2.2</snakeyaml.version>
         <commons-codec.version>1.15</commons-codec.version>
