@@ -20,4 +20,5 @@ public class HostnameLearnt implements Serializable {
     public Long firstSeen;
     public String protocol;
     public Source source;
+
 }
