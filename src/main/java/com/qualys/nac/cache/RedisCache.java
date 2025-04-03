@@ -259,7 +259,12 @@ public class RedisCache implements Cache {
     @Override
     public Boolean exists(String k) throws RedisException {
         try {
-            return command.exists((KEY_PREFIX + k).trim());
+            Boolean doesKeyExists = command.exists((KEY_PREFIX + k).trim());
+            if (null == doesKeyExists) {
+                log.error("null is not expected for exists command for key {}", KEY_PREFIX + k);
+                return false;
+            }
+            return doesKeyExists;
         } catch (Exception e) {
             throw new RedisException(RedisErrorCode.REDIS_READ_EXCEPTION, e);
         }
