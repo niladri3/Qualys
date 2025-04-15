@@ -28,6 +28,8 @@ import java.util.Set;
 public class AssetTraffic {
 
     private String leId;
+    //Whenever merge event comes between NPS and CAPS at that time agent
+    private String agentUuid;
     private String customerUuid;
     private String protocol;
     private Long txBytes;

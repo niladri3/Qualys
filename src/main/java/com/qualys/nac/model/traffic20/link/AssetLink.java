@@ -8,6 +8,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Set;
+
 @Data
 @Builder
 @AllArgsConstructor
@@ -21,4 +23,5 @@ public class AssetLink {
     private String linkValue;
     private Boolean isManaged;
     private Source source;
+    private Set<Source> sources;
 }

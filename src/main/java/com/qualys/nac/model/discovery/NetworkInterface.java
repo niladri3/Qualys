@@ -6,6 +6,7 @@ import com.qualys.nac.model.management.network.Network;
 import lombok.*;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Set;
 
@@ -16,7 +17,7 @@ import java.util.Set;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class NetworkInterface {
+public class NetworkInterface implements Serializable {
     private String address;
     private String macAddress;
     private Boolean seenByArp;

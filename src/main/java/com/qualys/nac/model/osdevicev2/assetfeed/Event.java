@@ -4,6 +4,7 @@ public enum Event {
 
     UPDATE,
     LINK,
+    AIS_MERGE,
     LINK_MERGE,
     DELETE,
     MIGRATED,

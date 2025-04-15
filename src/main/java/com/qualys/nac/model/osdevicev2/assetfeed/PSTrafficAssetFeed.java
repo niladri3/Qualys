@@ -12,6 +12,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -29,6 +30,7 @@ public class PSTrafficAssetFeed {
     private UUID id;
 
     private Source source;
+    private Set<Source> sources;
     /**
      * For source NPS leId,leAssetId will be present
      */

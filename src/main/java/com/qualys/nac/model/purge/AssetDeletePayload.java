@@ -22,6 +22,7 @@ public class AssetDeletePayload {
 
     private UUID id;
     private String leId;
+    private String agentUuid;
     private String assetUuid;
     private Event event;
     private Long timestamp;
