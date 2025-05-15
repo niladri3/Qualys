@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * @author prokade
@@ -23,6 +24,7 @@ public class Domain {
     Long lastSeen;
     Long mergeCount;
     Boolean isSelected;
+    Set<String> learntProtocols;
 
     public Domain(String name) {
         this.name = name;
