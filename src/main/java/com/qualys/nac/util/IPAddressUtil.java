@@ -924,12 +924,20 @@ public class IPAddressUtil {
             if (!IPAddressValidator.isValidIpRange(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
+            if (inetAddressValidator.isValidInet6Address(ipAddress)) {
+                isLinkLocalIPv6(ipAddress);
+            }
             ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
+
         } else if (ipAddress.contains("/")) {
             if (!IPAddressValidator.validateCIDRMaskForPS(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
+            if (inetAddressValidator.isValidInet6Address(ipAddress)) {
+                isLinkLocalIPv6(ipAddress);
+            }
             ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
+
         } else {
             InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
             if (inetAddressValidator.isValidInet4Address(ipAddress)) {
@@ -939,17 +947,9 @@ public class IPAddressUtil {
                     throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
                 } else {
                     // Validate whether the given ipv6 address is not a link local address.
-                    try {
-                        if (isLinkLocalIPv6(ipAddress)) {
-                            throw new NACIllegalArgumentException(NACCommonErrorCode.LINK_LOCAL_IPV6, ipAddress);
-                        }
-                    } catch (UnknownHostException e) {
-                        log.error("Cannot determine the IP address {}.",ipAddress,e);
-                    }
+                    isLinkLocalIPv6(ipAddress);
                 }
             }
-
-
         }
         return ipAddressCount;
     }
@@ -1123,8 +1123,14 @@ public class IPAddressUtil {
      * @return
      * @throws UnknownHostException
      */
-    public static boolean isLinkLocalIPv6(String ip) throws UnknownHostException {
-        InetAddress address = InetAddress.getByName(ip);
-        return address instanceof Inet6Address && address.isLinkLocalAddress();
+    public static void isLinkLocalIPv6(String ip)  {
+        try {
+            InetAddress address = InetAddress.getByName(ip);
+            if (address instanceof Inet6Address && address.isLinkLocalAddress()) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.LINK_LOCAL_IPV6, ip);
+            }
+        } catch (UnknownHostException e) {
+            log.error("Cannot determine the IP address {}.",ip,e);
+        }
     }
 }
