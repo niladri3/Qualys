@@ -10,11 +10,18 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.qualys.nac.util.NACConstants.*;
@@ -23,6 +30,7 @@ import static com.qualys.nac.util.NACConstants.*;
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
  */
 public class IPAddressUtil {
+    private static final Logger log = LoggerFactory.getLogger(IPAddressUtil.class);
     private static InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
 
     /**
@@ -931,8 +939,19 @@ public class IPAddressUtil {
             } else {
                 if (!inetAddressValidator.isValidInet6Address(ipAddress)) {
                     throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+                } else {
+                    // Validate whether the given ipv6 address is not a link local address.
+                    try {
+                        if (isLinkLocalIPv6(ipAddress)) {
+                            throw new NACIllegalArgumentException(NACCommonErrorCode.LINK_LOCAL_IPV6, ipAddress);
+                        }
+                    } catch (UnknownHostException e) {
+                        log.error("Cannot determine the IP address {}.",ipAddress,e);
+                    }
                 }
             }
+
+
         }
         return ipAddressCount;
     }
@@ -1097,5 +1116,17 @@ public class IPAddressUtil {
                 .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
         return nonOverlappingIPRanges.stream().map(range -> new long[]{range[0], range[1]})
                 .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
+    }
+
+    /**
+     * Checks whether the given ipv6 address is a link local address or not
+     *
+     * @param ip
+     * @return
+     * @throws UnknownHostException
+     */
+    public static boolean isLinkLocalIPv6(String ip) throws UnknownHostException {
+        InetAddress address = InetAddress.getByName(ip);
+        return address instanceof Inet6Address && address.isLinkLocalAddress();
     }
 }
