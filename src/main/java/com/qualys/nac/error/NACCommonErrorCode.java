@@ -118,6 +118,6 @@ public class NACCommonErrorCode extends ErrorCode {
             "Could not write data to oracle db.Message :{}, Error Message: {}");
 
     public static NACCommonErrorCode LINK_LOCAL_IPV6 = new NACCommonErrorCode("112236",
-            "Link local ipv6 {} is not supported.");
+            "Configuring Link Local {} in this placeholder is not supported. Please enable the reporting of the Link Local Address from Sensor → General Settings.");
 
 }

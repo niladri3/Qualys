@@ -5,9 +5,17 @@ import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.nac.exception.NACIllegalArgumentException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 
 public class IPAddressValidator {
 
+
+    private static final Logger log = LoggerFactory.getLogger(IPAddressValidator.class);
 
     public static boolean isValidIpRange(String ipAddress) {
         if (StringUtils.isEmpty(ipAddress)) {
@@ -36,6 +44,11 @@ public class IPAddressValidator {
             // Check if iPv6AddressStart is greater than iPv6AddressEnd.
             if (iPv6AddressStart.compareTo(iPv6AddressEnd) > 0)
                 return false;
+
+            // Check whether starting range or ending range is a Link Local address
+            isLinkLocalIPv6(startIp);
+            isLinkLocalIPv6(endIp);
+
         } else {
             // If ipAddress range is neither IPv4 nor IPv6.
             return false;
@@ -138,6 +151,8 @@ public class IPAddressValidator {
             if (cidrMask < NACConstants.LEAST_VALID_IPv6_CIDR || cidrMask > NACConstants.MAX_VALID_IPv6_CIDR) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_CIDR, NACConstants.LEAST_ALLOWED_IPv4_CIDR);
             }
+            // Check whether the IP without subnet mask is a Link Local address
+            isLinkLocalIPv6(ipWithoutSubnetMask);
         } else {
             throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
         }
@@ -186,4 +201,22 @@ public class IPAddressValidator {
 
         return true;
     }
+
+    /**
+     * Checks whether the given ipv6 address is a link local address or not
+     *
+     * @param ip
+     * @return
+     */
+    public static void isLinkLocalIPv6(String ip)  {
+        try {
+            InetAddress address = InetAddress.getByName(ip);
+            if (address instanceof Inet6Address && address.isLinkLocalAddress()) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.LINK_LOCAL_IPV6, ip);
+            }
+        } catch (UnknownHostException e) {
+            log.error("Cannot determine the IP address {}.",ip,e);
+        }
+    }
+
 }

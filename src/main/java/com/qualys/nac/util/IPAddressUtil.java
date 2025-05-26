@@ -15,9 +15,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
@@ -924,17 +921,11 @@ public class IPAddressUtil {
             if (!IPAddressValidator.isValidIpRange(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
-            if (inetAddressValidator.isValidInet6Address(ipAddress)) {
-                isLinkLocalIPv6(ipAddress);
-            }
             ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
 
         } else if (ipAddress.contains("/")) {
             if (!IPAddressValidator.validateCIDRMaskForPS(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
-            }
-            if (inetAddressValidator.isValidInet6Address(ipAddress)) {
-                isLinkLocalIPv6(ipAddress);
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
 
@@ -947,7 +938,7 @@ public class IPAddressUtil {
                     throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
                 } else {
                     // Validate whether the given ipv6 address is not a link local address.
-                    isLinkLocalIPv6(ipAddress);
+                    IPAddressValidator.isLinkLocalIPv6(ipAddress);
                 }
             }
         }
@@ -1116,21 +1107,4 @@ public class IPAddressUtil {
                 .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
     }
 
-    /**
-     * Checks whether the given ipv6 address is a link local address or not
-     *
-     * @param ip
-     * @return
-     * @throws UnknownHostException
-     */
-    public static void isLinkLocalIPv6(String ip)  {
-        try {
-            InetAddress address = InetAddress.getByName(ip);
-            if (address instanceof Inet6Address && address.isLinkLocalAddress()) {
-                throw new NACIllegalArgumentException(NACCommonErrorCode.LINK_LOCAL_IPV6, ip);
-            }
-        } catch (UnknownHostException e) {
-            log.error("Cannot determine the IP address {}.",ip,e);
-        }
-    }
 }
