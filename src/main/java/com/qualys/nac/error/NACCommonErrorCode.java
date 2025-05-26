@@ -117,4 +117,7 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode UNABLE_TO_UPDATE_ORACLE_DB = new NACCommonErrorCode("112235",
             "Could not write data to oracle db.Message :{}, Error Message: {}");
 
+    public static NACCommonErrorCode LINK_LOCAL_IPV6 = new NACCommonErrorCode("112236",
+            "Configuring Link Local {} in this placeholder is not supported. Please enable the reporting of the Link Local Address from Sensor → General Settings.");
+
 }

@@ -10,6 +10,8 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
@@ -23,6 +25,7 @@ import static com.qualys.nac.util.NACConstants.*;
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
  */
 public class IPAddressUtil {
+    private static final Logger log = LoggerFactory.getLogger(IPAddressUtil.class);
     private static InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
 
     /**
@@ -919,11 +922,13 @@ public class IPAddressUtil {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
+
         } else if (ipAddress.contains("/")) {
             if (!IPAddressValidator.validateCIDRMaskForPS(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
+
         } else {
             InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
             if (inetAddressValidator.isValidInet4Address(ipAddress)) {
@@ -931,6 +936,9 @@ public class IPAddressUtil {
             } else {
                 if (!inetAddressValidator.isValidInet6Address(ipAddress)) {
                     throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+                } else {
+                    // Validate whether the given ipv6 address is not a link local address.
+                    IPAddressValidator.isLinkLocalIPv6(ipAddress);
                 }
             }
         }
@@ -1098,4 +1106,5 @@ public class IPAddressUtil {
         return nonOverlappingIPRanges.stream().map(range -> new long[]{range[0], range[1]})
                 .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
     }
+
 }
