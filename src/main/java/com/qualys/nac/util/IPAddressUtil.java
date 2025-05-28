@@ -918,7 +918,7 @@ public class IPAddressUtil {
         }
         ipAddress = ipAddress.trim();
         if (ipAddress.contains("-")) {
-            if (!IPAddressValidator.isValidIpRange(ipAddress)) {
+            if (!IPAddressValidator.isValidIpRangeForPS(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
@@ -940,6 +940,31 @@ public class IPAddressUtil {
                     // Validate whether the given ipv6 address is not a link local address.
                     IPAddressValidator.isLinkLocalIPv6(ipAddress);
                 }
+            }
+        }
+        return ipAddressCount;
+    }
+
+
+    public static BigInteger getAddressCountFromIPForExcludedAG(String ipAddress) {
+        BigInteger ipAddressCount = BigInteger.ZERO;
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
+        }
+        ipAddress = ipAddress.trim();
+        if (ipAddress.contains("-")) {
+            if (!IPAddressValidator.isValidIpRangeForExcludedAG(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+            ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
+        } else if (ipAddress.contains("/")) {
+            if (!IPAddressValidator.validateCIDRMaskForExcludedAG(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+            ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
+        } else {
+            if (!inetAddressValidator.isValidInet6Address(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
         }
         return ipAddressCount;
