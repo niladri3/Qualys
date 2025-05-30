@@ -393,7 +393,7 @@ public class IPAddressUtil {
         Set<long[]> overlappingRanges = new TreeSet<>(new IPV4RangeComparator());
 
         // sort those IPs first to achieve better complexity while checking for overlaps
-        Collections.sort(ipRanges, new IPV4RangeComparator());
+        ipRanges.sort(new IPV4RangeComparator());
         /*Set<long[]> sortedIpRangesToCheck = ipRanges.stream()
                 .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
 */
@@ -1132,4 +1132,62 @@ public class IPAddressUtil {
                 .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
     }
 
+    public static List<long[]> mergeIpv4Ranges(List<long[]> ranges) {
+        if (ranges.isEmpty()) return Collections.emptyList();
+        List<long[]> merged = new ArrayList<>();
+        long[] prev = ranges.get(0);
+
+        for (int i = 1; i < ranges.size(); i++) {
+            long[] curr = ranges.get(i);
+            if (prev[1] + 1 >= curr[0]) {
+                // Overlapping or adjacent: merge
+                prev[1] = Math.max(prev[1], curr[1]);
+            } else {
+                merged.add(prev);
+                prev = curr;
+            }
+        }
+
+        merged.add(prev);
+        return merged;
+    }
+
+    public static List<BigInteger[]> mergeIpv6Ranges(List<BigInteger[]> ranges) {
+        if (ranges.isEmpty()) return Collections.emptyList();
+        List<BigInteger[]> merged = new ArrayList<>();
+        BigInteger[] prev = ranges.get(0);
+
+        for (int i = 1; i < ranges.size(); i++) {
+            BigInteger[] curr = ranges.get(i);
+            if (prev[1].add(BigInteger.ONE).compareTo(curr[0]) >= 0) {
+                // Overlapping or adjacent: merge
+                prev[1] = prev[1].max(curr[1]);
+            } else {
+                merged.add(prev);
+                prev = curr;
+            }
+        }
+
+        merged.add(prev);
+        return merged;
+    }
+
+    public static long[][] toIPv4Arr(List<long[]> ranges) {
+        long [][] ipv4Arr = new long[ranges.size()][2];
+        for (int i=0; i<ranges.size();i++) {
+            ipv4Arr[i][0] = ranges.get(i)[0];
+            ipv4Arr[i][1] = ranges.get(i)[1];
+        }
+        return ipv4Arr;
+
+    }
+    public static BigInteger[][] toIPv6Arr(List<BigInteger[]> ranges) {
+        BigInteger [][] ipv6Arr = new BigInteger[ranges.size()][2];
+        for (int i=0; i<ranges.size();i++) {
+            ipv6Arr[i][0] = ranges.get(i)[0];
+            ipv6Arr[i][1] = ranges.get(i)[1];
+        }
+        return ipv6Arr;
+
+    }
 }
