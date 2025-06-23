@@ -1148,4 +1148,11 @@ public class IPAddressUtil {
         return inetAddress.getAddress();
     }
 
+    public static String getHexFromIpAddress(byte[] addressBytes) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : addressBytes) {
+            sb.append(String.format("%02X", b & 0xFF));
+        }
+        return sb.toString();
+    }
 }
