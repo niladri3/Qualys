@@ -15,6 +15,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
@@ -1130,6 +1133,19 @@ public class IPAddressUtil {
                 .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
         return nonOverlappingIPRanges.stream().map(range -> new long[]{range[0], range[1]})
                 .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
+    }
+
+    public static String getFullIPV6Address(String address) throws UnknownHostException {
+
+        Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
+        return inet6Address.getHostAddress();
+
+    }
+
+    public static byte[] getAddressBytes(String address) throws UnknownHostException {
+
+        InetAddress inetAddress = InetAddress.getByName(address);
+        return inetAddress.getAddress();
     }
 
 }
