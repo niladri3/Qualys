@@ -27,4 +27,13 @@ public class NetworkInterface implements Serializable {
     private Set<String> dnsServers;
     private Network network;
     private String subnetMask;
+
+    /**
+     * Follow details are only requred by asset traffic consumer of asset service
+     */
+    private String ipv4Address;
+    private byte[] ipv4AddressBytes;
+    private String ipv6Address;
+    private byte[] ipv6AddressBytes;
+
 }
