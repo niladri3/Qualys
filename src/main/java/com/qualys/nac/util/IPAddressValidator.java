@@ -12,6 +12,10 @@ import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+
 public class IPAddressValidator {
 
 
@@ -234,4 +238,27 @@ public class IPAddressValidator {
         }
     }
 
+
+    public static boolean isIpV4(String address){
+        InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
+        return inetAddressValidator.isValidInet4Address(address);
+    }
+
+    public static boolean isIpV6(String address){
+        InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
+        return inetAddressValidator.isValidInet6Address(address);
+    }
+
+    public static String getFullIPV6Address(String address) throws UnknownHostException {
+
+        Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
+        return inet6Address.getHostAddress();
+
+    }
+
+    public static byte[] getAddressBytes(String address) throws UnknownHostException {
+
+        InetAddress inetAddress = InetAddress.getByName(address);
+        return inetAddress.getAddress();
+    }
 }
