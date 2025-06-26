@@ -1094,7 +1094,7 @@ public class IPAddressUtil {
                 //new subnet started - after saving reset subnet, start IP
                 startIP = subnetEnd + 1;
                 breakIP = getSlash16Subnet(longToIp(startIP));
-              //  subnet = getSlash16SubnetStart(breakIP);
+                //  subnet = getSlash16SubnetStart(breakIP);
                 subnetEnd = ipToLong(getSlash16SubnetEnd(breakIP));
                 rangesOfSubnet = new HashSet<>();
             }
@@ -1135,16 +1135,25 @@ public class IPAddressUtil {
                 .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
     }
 
-    public static String getFullIPV6Address(String address) throws UnknownHostException {
-
-        Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
-        return inet6Address.getHostAddress();
-
+    public static String getFullIPV6Address(String address) {
+        try {
+            Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
+            return inet6Address.getHostAddress();
+        } catch (UnknownHostException exc) {
+            throw new NACIllegalArgumentException("Exception caught at the time of converting following ipv6 address : " + address +
+                    " into full address. Exception :" + exc.getMessage());
+        }
     }
 
-    public static byte[] getAddressBytes(String address) throws UnknownHostException {
+    public static byte[] getAddressBytes(String address) {
 
-        InetAddress inetAddress = InetAddress.getByName(address);
+        InetAddress inetAddress = null;
+        try {
+            inetAddress = InetAddress.getByName(address);
+        } catch (UnknownHostException e) {
+            throw new NACIllegalArgumentException("Following ipAddress cannot be converted to bytes" + address +
+                    ".Error message :" + e.getMessage());
+        }
         return inetAddress.getAddress();
     }
 
