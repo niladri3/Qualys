@@ -88,6 +88,10 @@ public class Asset {
 
     private Boolean isManaged;
 
+    private String qcaCorrelationId;
+
+    private String leAssetId;
+
     @JsonIgnore
     private boolean isDeleted;
 

@@ -10,9 +10,14 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
 import org.apache.commons.validator.routines.InetAddressValidator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
@@ -23,6 +28,7 @@ import static com.qualys.nac.util.NACConstants.*;
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
  */
 public class IPAddressUtil {
+    private static final Logger log = LoggerFactory.getLogger(IPAddressUtil.class);
     private static InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
 
     /**
@@ -915,15 +921,17 @@ public class IPAddressUtil {
         }
         ipAddress = ipAddress.trim();
         if (ipAddress.contains("-")) {
-            if (!IPAddressValidator.isValidIpRange(ipAddress)) {
+            if (!IPAddressValidator.isValidIpRangeForPS(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
+
         } else if (ipAddress.contains("/")) {
             if (!IPAddressValidator.validateCIDRMaskForPS(ipAddress)) {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
+
         } else {
             InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
             if (inetAddressValidator.isValidInet4Address(ipAddress)) {
@@ -931,7 +939,35 @@ public class IPAddressUtil {
             } else {
                 if (!inetAddressValidator.isValidInet6Address(ipAddress)) {
                     throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+                } else {
+                    // Validate whether the given ipv6 address is not a link local address.
+                    IPAddressValidator.isLinkLocalIPv6(ipAddress);
                 }
+            }
+        }
+        return ipAddressCount;
+    }
+
+
+    public static BigInteger getAddressCountFromIPForExcludedAG(String ipAddress) {
+        BigInteger ipAddressCount = BigInteger.ZERO;
+        if (StringUtils.isEmpty(ipAddress)) {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INPUT_CANNOT_BE_NULL_OR_BLANK, "IPAddress");
+        }
+        ipAddress = ipAddress.trim();
+        if (ipAddress.contains("-")) {
+            if (!IPAddressValidator.isValidIpRangeForExcludedAG(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+            ipAddressCount = ipAddressCount.add(getAddressCountFromIpRange(ipAddress));
+        } else if (ipAddress.contains("/")) {
+            if (!IPAddressValidator.validateCIDRMaskForExcludedAG(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
+            }
+            ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
+        } else {
+            if (!inetAddressValidator.isValidInet6Address(ipAddress)) {
+                throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
         }
         return ipAddressCount;
@@ -1058,7 +1094,7 @@ public class IPAddressUtil {
                 //new subnet started - after saving reset subnet, start IP
                 startIP = subnetEnd + 1;
                 breakIP = getSlash16Subnet(longToIp(startIP));
-              //  subnet = getSlash16SubnetStart(breakIP);
+                //  subnet = getSlash16SubnetStart(breakIP);
                 subnetEnd = ipToLong(getSlash16SubnetEnd(breakIP));
                 rangesOfSubnet = new HashSet<>();
             }
@@ -1097,5 +1133,35 @@ public class IPAddressUtil {
                 .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
         return nonOverlappingIPRanges.stream().map(range -> new long[]{range[0], range[1]})
                 .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
+    }
+
+    public static String getFullIPV6Address(String address) {
+        try {
+            Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
+            return inet6Address.getHostAddress();
+        } catch (UnknownHostException exc) {
+            throw new NACIllegalArgumentException("Exception caught at the time of converting following ipv6 address : " + address +
+                    " into full address. Exception :" + exc.getMessage());
+        }
+    }
+
+    public static byte[] getAddressBytes(String address) {
+
+        InetAddress inetAddress = null;
+        try {
+            inetAddress = InetAddress.getByName(address);
+        } catch (UnknownHostException e) {
+            throw new NACIllegalArgumentException("Following ipAddress cannot be converted to bytes" + address +
+                    ".Error message :" + e.getMessage());
+        }
+        return inetAddress.getAddress();
+    }
+
+    public static String getHexFromIpAddress(byte[] addressBytes) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : addressBytes) {
+            sb.append(String.format("%02X", b & 0xFF));
+        }
+        return sb.toString();
     }
 }
