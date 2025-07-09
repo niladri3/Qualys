@@ -1171,35 +1171,6 @@ public class IPAddressUtil {
         return inetAddress.getAddress();
     }
 
-    public static String getHexFromIpAddress(byte[] addressBytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : addressBytes) {
-            sb.append(String.format("%02X", b & 0xFF));
-        }
-        return sb.toString();
-    }
-    public static String getFullIPV6Address(String address) {
-        try {
-            Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
-            return inet6Address.getHostAddress();
-        } catch (UnknownHostException exc) {
-            throw new NACIllegalArgumentException("Exception caught at the time of converting following ipv6 address : " + address +
-                    " into full address. Exception :" + exc.getMessage());
-        }
-    }
-
-    public static byte[] getAddressBytes(String address) {
-
-        InetAddress inetAddress = null;
-        try {
-            inetAddress = InetAddress.getByName(address);
-        } catch (UnknownHostException e) {
-            throw new NACIllegalArgumentException("Following ipAddress cannot be converted to bytes" + address +
-                    ".Error message :" + e.getMessage());
-        }
-        return inetAddress.getAddress();
-    }
-
     public static List<long[]> mergeIpv4Ranges(List<long[]> ranges) {
         if (ranges.isEmpty()) return Collections.emptyList();
         List<long[]> merged = new ArrayList<>();
@@ -1258,13 +1229,5 @@ public class IPAddressUtil {
         }
         return ipv6Arr;
 
-    }
-
-    public static String getHexFromIpAddress(byte[] addressBytes) {
-        StringBuilder sb = new StringBuilder();
-        for (byte b : addressBytes) {
-            sb.append(String.format("%02X", b & 0xFF));
-        }
-        return sb.toString();
     }
 }
