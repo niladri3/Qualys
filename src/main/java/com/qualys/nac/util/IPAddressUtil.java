@@ -15,11 +15,28 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
-import java.util.*;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-import static com.qualys.nac.util.NACConstants.*;
+import static com.qualys.nac.util.NACConstants.ADD;
+import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS;
+import static com.qualys.nac.util.NACConstants.IPV4;
+import static com.qualys.nac.util.NACConstants.IPV6;
+import static com.qualys.nac.util.NACConstants.REMOVE;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
@@ -1091,7 +1108,7 @@ public class IPAddressUtil {
                 //new subnet started - after saving reset subnet, start IP
                 startIP = subnetEnd + 1;
                 breakIP = getSlash16Subnet(longToIp(startIP));
-              //  subnet = getSlash16SubnetStart(breakIP);
+                //  subnet = getSlash16SubnetStart(breakIP);
                 subnetEnd = ipToLong(getSlash16SubnetEnd(breakIP));
                 rangesOfSubnet = new HashSet<>();
             }
@@ -1130,6 +1147,28 @@ public class IPAddressUtil {
                 .collect(Collectors.toCollection(() -> new TreeSet<>(new IPV4RangeComparator())));
         return nonOverlappingIPRanges.stream().map(range -> new long[]{range[0], range[1]})
                 .toArray(f -> new long[nonOverlappingIPRanges.size()][2]);
+    }
+
+    public static String getFullIPV6Address(String address) {
+        try {
+            Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
+            return inet6Address.getHostAddress();
+        } catch (UnknownHostException exc) {
+            throw new NACIllegalArgumentException("Exception caught at the time of converting following ipv6 address : " + address +
+                    " into full address. Exception :" + exc.getMessage());
+        }
+    }
+
+    public static byte[] getAddressBytes(String address) {
+
+        InetAddress inetAddress = null;
+        try {
+            inetAddress = InetAddress.getByName(address);
+        } catch (UnknownHostException e) {
+            throw new NACIllegalArgumentException("Following ipAddress cannot be converted to bytes" + address +
+                    ".Error message :" + e.getMessage());
+        }
+        return inetAddress.getAddress();
     }
 
     public static List<long[]> mergeIpv4Ranges(List<long[]> ranges) {
@@ -1173,21 +1212,30 @@ public class IPAddressUtil {
     }
 
     public static long[][] toIPv4Arr(List<long[]> ranges) {
-        long [][] ipv4Arr = new long[ranges.size()][2];
-        for (int i=0; i<ranges.size();i++) {
+        long[][] ipv4Arr = new long[ranges.size()][2];
+        for (int i = 0; i < ranges.size(); i++) {
             ipv4Arr[i][0] = ranges.get(i)[0];
             ipv4Arr[i][1] = ranges.get(i)[1];
         }
         return ipv4Arr;
 
     }
+
     public static BigInteger[][] toIPv6Arr(List<BigInteger[]> ranges) {
-        BigInteger [][] ipv6Arr = new BigInteger[ranges.size()][2];
-        for (int i=0; i<ranges.size();i++) {
+        BigInteger[][] ipv6Arr = new BigInteger[ranges.size()][2];
+        for (int i = 0; i < ranges.size(); i++) {
             ipv6Arr[i][0] = ranges.get(i)[0];
             ipv6Arr[i][1] = ranges.get(i)[1];
         }
         return ipv6Arr;
 
+    }
+
+    public static String getHexFromIpAddress(byte[] addressBytes) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : addressBytes) {
+            sb.append(String.format("%02X", b & 0xFF));
+        }
+        return sb.toString();
     }
 }

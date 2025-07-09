@@ -23,6 +23,7 @@ public class NACCommonErrorCode extends ErrorCode {
     public static NACCommonErrorCode TOTAL_TIME_TAKEN_BY_CONSUMER_GREATER_THAN_MAX_CONFIGURED_BATCH_PROCESSING_TIME
             = new NACCommonErrorCode("112108", "Time taken by the consumer greater than max configured batch processing time for thread :{} " +
             "to commit the batch of size :{} is :{} millis and batch:{}");
+    public static NACCommonErrorCode ERROR_MESSAGE = new NACCommonErrorCode("112109", "Message : {}");
 
     public static String INTERNAL_SERVER_ERROR = "Internal Server Error.";
     /*************************************************************************
