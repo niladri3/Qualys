@@ -248,35 +248,5 @@ public class IPAddressValidator {
         return inetAddressValidator.isValidInet6Address(address);
     }
 
-    /**
-     *
-     * @param address
-     * @return byte[]
-     * @throws UnknownHostException
-     *
-     * Function used to convert string-format ipAddress to byte array
-     */
-    public static byte[] getAddressBytes(String address) throws UnknownHostException {
-        InetAddress inetAddress = InetAddress.getByName(address);
-        return inetAddress.getAddress();
-    }
-
-    /**
-     *
-     * @param rawAddress
-     * @return String
-     *
-     * Function used to convert raw address in bytes form to readable string
-     */
-    public static String convertRawAddressToIp(String rawAddress) {
-        String[] parts = rawAddress.split(",");
-        return Arrays.stream(parts)
-                .map(String::trim)
-                .mapToInt(Integer::parseInt)
-                .map(i -> i & 0xFF)  // handle negative values
-                .mapToObj(String::valueOf)
-                .collect(Collectors.joining("."));
-    }
-
 
 }
