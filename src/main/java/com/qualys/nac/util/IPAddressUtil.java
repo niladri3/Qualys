@@ -1230,4 +1230,20 @@ public class IPAddressUtil {
         return ipv6Arr;
 
     }
+
+    /**
+     * @param rawAddress
+     * @return String
+     *
+     * Function used to convert raw address(in form comma-delimited byte values) form to readable ip address string
+     */
+    public static String convertRawAddressToIp(String rawAddress) {
+        String[] parts = rawAddress.split(",");
+        return Arrays.stream(parts)
+                .map(String::trim)
+                .mapToInt(Integer::parseInt)
+                .map(i -> i & 0xFF)  // handle negative values
+                .mapToObj(String::valueOf)
+                .collect(Collectors.joining("."));
+    }
 }
