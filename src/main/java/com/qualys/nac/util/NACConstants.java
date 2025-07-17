@@ -95,6 +95,11 @@ public class NACConstants {
     public static final String IS_DELETED = "isDeleted";
     public static final String RESET_CACHE_TIMESTAMP = "resetCacheTimestamp";
 
+    public static final String CUSTOMER_BASELINE_COMPLETED = "baselineCompleted";
+    public static final String CUSTOMER_BASELINE_START_TIME = "startTimestamp";
+    public static final String CUSTOMER_BASELINE_END_TIME = "completionTimestamp";
+    public static final String CUSTOMER_BASELINE_FAILED_CUSTOMER = "failedCustomer";
+
     //Ceph Bucket
     public static final String PASSIVE_SENSOR_FEEDBACK = "passive-sensor-feedback";
     public static final String PASSIVE_SENSOR_TECHSUPPORT = "passive-sensor-techsupport";

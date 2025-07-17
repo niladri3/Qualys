@@ -12,9 +12,8 @@ import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 public class IPAddressValidator {
 
@@ -248,5 +247,6 @@ public class IPAddressValidator {
         InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();
         return inetAddressValidator.isValidInet6Address(address);
     }
+
 
 }
