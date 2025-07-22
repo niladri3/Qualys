@@ -60,6 +60,8 @@ public class Asset {
 
     private String hostname;
 
+    private String hostnameSource;
+
     private String domainName;
 
     private String dnsSuffix;

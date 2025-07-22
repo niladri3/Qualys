@@ -1154,8 +1154,9 @@ public class IPAddressUtil {
             Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
             return inet6Address.getHostAddress();
         } catch (UnknownHostException exc) {
-            throw new NACIllegalArgumentException("Exception caught at the time of converting following ipv6 address : " + address +
-                    " into full address. Exception :" + exc.getMessage());
+            log.warn("Exception caught at the time of converting following ipv6 address : " + address +
+                    "into full address. Exception :" + exc.getMessage());
+            return address;
         }
     }
 
@@ -1234,7 +1235,7 @@ public class IPAddressUtil {
     /**
      * @param rawAddress
      * @return String
-     *
+     * <p>
      * Function used to convert raw address(in form comma-delimited byte values) form to readable ip address string
      */
     public static String convertRawAddressToIp(String rawAddress) {
