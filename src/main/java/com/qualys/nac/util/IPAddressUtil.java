@@ -1153,7 +1153,7 @@ public class IPAddressUtil {
         try {
             Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
             return inet6Address.getHostAddress();
-        } catch (UnknownHostException exc) {
+        } catch (Exception exc) {
             log.warn("Exception caught at the time of converting following ipv6 address : " + address +
                     "into full address. Exception :" + exc.getMessage());
             return address;
