@@ -6,6 +6,8 @@ import com.qualys.nac.comparator.IPV4RangeComparator;
 import com.qualys.nac.comparator.IPV6RangeComparator;
 import com.qualys.nac.error.NACCommonErrorCode;
 import com.qualys.nac.exception.NACIllegalArgumentException;
+import inet.ipaddr.IPAddress;
+import inet.ipaddr.IPAddressString;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.net.util.SubnetUtils;
@@ -854,6 +856,9 @@ public class IPAddressUtil {
      * @return
      */
     public static boolean binarySearchIPV6(BigInteger key, BigInteger[][] arr) {
+        if (ArrayUtils.isEmpty(arr) || null == key)
+            return false;
+
         return binarySearchIPV6(key, arr, 0, arr.length - 1);
     }
 
@@ -1151,8 +1156,8 @@ public class IPAddressUtil {
 
     public static String getFullIPV6Address(String address) {
         try {
-            Inet6Address inet6Address = (Inet6Address) Inet6Address.getByName(address);
-            return inet6Address.getHostAddress();
+            IPAddress addr = new IPAddressString(address).toAddress();
+            return addr.toFullString();
         } catch (Exception exc) {
             log.warn("Exception caught at the time of converting following ipv6 address : " + address +
                     "into full address. Exception :" + exc.getMessage());
