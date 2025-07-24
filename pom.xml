@@ -30,6 +30,7 @@
         <apache.commons.collections.version>4.3</apache.commons.collections.version>
         <apache.commons.net.version>3.9.0</apache.commons.net.version>
         <com.googlecode.java-ipv6.version>0.17</com.googlecode.java-ipv6.version>
+        <seancfoley.ipaddress>5.5.1</seancfoley.ipaddress>
         <commons-validator.version>1.7</commons-validator.version>
         <apache.avro.version>1.11.4</apache.avro.version>
         <commons.io.version>2.16.1</commons.io.version>
@@ -363,6 +364,13 @@
             <groupId>com.googlecode.java-ipv6</groupId>
             <artifactId>java-ipv6</artifactId>
             <version>${com.googlecode.java-ipv6.version}</version>
+        </dependency>
+
+        <!-- Followining library exposes a method that converts shorts ipv6 into a full ipv6 address        -->
+        <dependency>
+            <groupId>com.github.seancfoley</groupId>
+            <artifactId>ipaddress</artifactId>
+            <version>${seancfoley.ipaddress}</version>
         </dependency>
 
         <dependency>
