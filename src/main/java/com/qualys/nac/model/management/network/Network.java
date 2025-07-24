@@ -3,7 +3,9 @@ package com.qualys.nac.model.management.network;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.qualys.nac.model.Tag;
+import com.qualys.nac.util.SpringContextUtil;
 import lombok.*;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
@@ -68,6 +70,14 @@ public class Network {
 
     }
 
+    @Override
+    public String toString() {
+        try {
+            return SpringContextUtil.getObjectMapper().writeValueAsString(this);
+        } catch (JsonProcessingException jpe) {
+            return null;
+        }
+    }
 
     @Override
     public boolean equals(Object o) {

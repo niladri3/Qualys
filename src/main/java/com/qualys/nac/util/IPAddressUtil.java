@@ -856,6 +856,9 @@ public class IPAddressUtil {
      * @return
      */
     public static boolean binarySearchIPV6(BigInteger key, BigInteger[][] arr) {
+        if (ArrayUtils.isEmpty(arr) || null == key)
+            return false;
+
         return binarySearchIPV6(key, arr, 0, arr.length - 1);
     }
 
