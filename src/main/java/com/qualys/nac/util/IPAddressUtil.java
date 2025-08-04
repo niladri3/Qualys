@@ -985,7 +985,9 @@ public class IPAddressUtil {
             }
             ipAddressCount = ipAddressCount.add(getAddressCountFromCidrRange(ipAddress));
         } else {
-            if (!inetAddressValidator.isValidInet6Address(ipAddress)) {
+            if (inetAddressValidator.isValidInet4Address(ipAddress) || inetAddressValidator.isValidInet6Address(ipAddress)) {
+                ipAddressCount = ipAddressCount.add(BigInteger.ONE);
+            } else {
                 throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, ipAddress);
             }
         }
