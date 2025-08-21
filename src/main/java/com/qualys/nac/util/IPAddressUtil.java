@@ -17,7 +17,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
-import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
@@ -34,11 +33,7 @@ import java.util.TreeSet;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-import static com.qualys.nac.util.NACConstants.ADD;
-import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS;
-import static com.qualys.nac.util.NACConstants.IPV4;
-import static com.qualys.nac.util.NACConstants.IPV6;
-import static com.qualys.nac.util.NACConstants.REMOVE;
+import static com.qualys.nac.util.NACConstants.*;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
@@ -918,6 +913,19 @@ public class IPAddressUtil {
         return ipAddress;
     }
 
+    /**
+     * returns IP address as null if 0000:0000:0000:0000:0000:0000:0000:0000
+     *
+     * @param ipv6Address
+     * @return
+     */
+    public static String setNullIPForAllZerosForIpV6(String ipv6Address) {
+        if (StringUtils.isNotEmpty(ipv6Address) && EXTERNAL_ASSET_IP_ADDRESS_FOR_8_OCTETS.equals(ipv6Address))
+            return null;
+
+        return ipv6Address;
+    }
+
     private static BigInteger getAddressCountFromCidrRange(String ipAddress) {
 
         String cidrAddress = IPAddressUtil.parseNetworkAddress(ipAddress);
@@ -1242,16 +1250,33 @@ public class IPAddressUtil {
     /**
      * @param rawAddress
      * @return String
-     * <p>
+     *
      * Function used to convert raw address(in form comma-delimited byte values) form to readable ip address string
      */
     public static String convertRawAddressToIp(String rawAddress) {
         String[] parts = rawAddress.split(",");
-        return Arrays.stream(parts)
-                .map(String::trim)
-                .mapToInt(Integer::parseInt)
-                .map(i -> i & 0xFF)  // handle negative values
-                .mapToObj(String::valueOf)
-                .collect(Collectors.joining("."));
+
+        if (parts.length == 4) {
+            // for ipv4 conversion
+            return Arrays.stream(parts)
+                    .map(String::trim)
+                    .mapToInt(Integer::parseInt)
+                    .map(i -> i & 0xFF)  // handle negative values
+                    .mapToObj(String::valueOf)
+                    .collect(Collectors.joining("."));
+
+        } else if (parts.length == 16) {
+            // for ipv6 conversion
+            return java.util.stream.IntStream.range(0, 8)
+                    .mapToObj(i -> {
+                        int high = Integer.parseInt(parts[i * 2].trim()) & 0xFF;
+                        int low = Integer.parseInt(parts[i * 2 + 1].trim()) & 0xFF;
+                        int group = (high << 8) | low;
+                        return String.format("%04x", group);
+                    })
+                    .collect(java.util.stream.Collectors.joining(":"));
+        } else {
+            throw new IllegalArgumentException("Unsupported raw address length: " + parts.length + " for raw address : " + rawAddress);
+        }
     }
 }
