@@ -33,8 +33,12 @@ import java.util.TreeSet;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-import static com.qualys.nac.util.NACConstants.*;
-
+import static com.qualys.nac.util.NACConstants.ADD;
+import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS;
+import static com.qualys.nac.util.NACConstants.IPV4;
+import static com.qualys.nac.util.NACConstants.IPV6;
+import static com.qualys.nac.util.NACConstants.REMOVE;
+import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS_FOR_8_OCTETS;
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
  */
