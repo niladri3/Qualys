@@ -38,7 +38,7 @@ import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS;
 import static com.qualys.nac.util.NACConstants.IPV4;
 import static com.qualys.nac.util.NACConstants.IPV6;
 import static com.qualys.nac.util.NACConstants.REMOVE;
-import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS_FOR_8_OCTETS;
+
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
  */
@@ -915,19 +915,6 @@ public class IPAddressUtil {
             return null;
 
         return ipAddress;
-    }
-
-    /**
-     * returns IP address as null if 0000:0000:0000:0000:0000:0000:0000:0000
-     *
-     * @param ipv6Address
-     * @return
-     */
-    public static String setNullIPForAllZerosForIpV6(String ipv6Address) {
-        if (StringUtils.isNotEmpty(ipv6Address) && EXTERNAL_ASSET_IP_ADDRESS_FOR_8_OCTETS.equals(ipv6Address))
-            return null;
-
-        return ipv6Address;
     }
 
     private static BigInteger getAddressCountFromCidrRange(String ipAddress) {
