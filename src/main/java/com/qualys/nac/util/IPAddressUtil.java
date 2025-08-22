@@ -1265,20 +1265,31 @@ public class IPAddressUtil {
             return Arrays.stream(parts)
                     .map(String::trim)
                     .mapToInt(Integer::parseInt)
-                    .map(i -> i & 0xFF)  // handle negative values
+                    .map(i -> i & 0xFF)  // handle negative values in byte string
                     .mapToObj(String::valueOf)
                     .collect(Collectors.joining("."));
 
         } else if (parts.length == 16) {
-            // for ipv6 conversion
-            return java.util.stream.IntStream.range(0, 8)
-                    .mapToObj(i -> {
-                        int high = Integer.parseInt(parts[i * 2].trim()) & 0xFF;
-                        int low = Integer.parseInt(parts[i * 2 + 1].trim()) & 0xFF;
-                        int group = (high << 8) | low;
-                        return String.format("%04x", group);
-                    })
-                    .collect(java.util.stream.Collectors.joining(":"));
+            // For ipv6 conversion
+            String[] groupedBits = new String[8];
+            // Convert to unsigned integer
+            for (int i = 0; i < parts.length; i++) {
+                int dec = Integer.parseInt(parts[i]);
+                dec = dec & 0xFF;
+                parts[i] = String.valueOf(dec);
+            }
+
+            // Group into 8 octets of 16 bits
+            int index = 0;
+            for (int i = 0; i <= parts.length - 2; i += 2) {
+                // 16 bits form one octet, hence move the first 8 bits to higher position as it is most significant
+                // and keep the remaining 8 bits as least significant
+                // 16 bit Octet = (MSB * 2^8) + LSB
+                int group = (Integer.parseInt(parts[i]) * 256) + Integer.parseInt(parts[i + 1]);
+                groupedBits[index] = Integer.toHexString(group);
+                index++;
+            }
+            return String.join(":", groupedBits);
         } else {
             throw new IllegalArgumentException("Unsupported raw address length: " + parts.length + " for raw address : " + rawAddress);
         }
