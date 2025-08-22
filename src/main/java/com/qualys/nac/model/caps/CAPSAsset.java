@@ -75,6 +75,9 @@ public class CAPSAsset extends BaseAsset {
     @JsonIgnore
     protected Map<String, NetworkInterface> cacheAllNetworkInterfaces;
 
+    @JsonIgnore
+    protected List<String> ipv6Addresses;
+
     @Builder(builderMethodName = "CAPSAssetBuilder")
     public CAPSAsset(String customerUuid, String assetUuid, String address, String macAddress, String qcaCorrelationId, String hostname, String domainName,
                      Map<String, NetworkInterface> networkInterfaces, Set<String> gatewayIp, String networkUuid, Long firstSeen, Long assetFirstSeen,
