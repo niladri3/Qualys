@@ -17,7 +17,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigInteger;
-import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
@@ -1242,16 +1241,44 @@ public class IPAddressUtil {
     /**
      * @param rawAddress
      * @return String
-     * <p>
+     *
      * Function used to convert raw address(in form comma-delimited byte values) form to readable ip address string
      */
     public static String convertRawAddressToIp(String rawAddress) {
         String[] parts = rawAddress.split(",");
-        return Arrays.stream(parts)
-                .map(String::trim)
-                .mapToInt(Integer::parseInt)
-                .map(i -> i & 0xFF)  // handle negative values
-                .mapToObj(String::valueOf)
-                .collect(Collectors.joining("."));
+
+        if (parts.length == 4) {
+            // for ipv4 conversion
+            return Arrays.stream(parts)
+                    .map(String::trim)
+                    .mapToInt(Integer::parseInt)
+                    .map(i -> i & 0xFF)  // handle negative values in byte string
+                    .mapToObj(String::valueOf)
+                    .collect(Collectors.joining("."));
+
+        } else if (parts.length == 16) {
+            // For ipv6 conversion
+            String[] groupedBits = new String[8];
+            // Convert to unsigned integer
+            for (int i = 0; i < parts.length; i++) {
+                int dec = Integer.parseInt(parts[i]);
+                dec = dec & 0xFF;
+                parts[i] = String.valueOf(dec);
+            }
+
+            // Group into 8 octets of 16 bits
+            int index = 0;
+            for (int i = 0; i <= parts.length - 2; i += 2) {
+                // 16 bits form one octet, hence move the first 8 bits to higher position as it is most significant
+                // and keep the remaining 8 bits as least significant
+                // 16 bit Octet = (MSB * 2^8) + LSB
+                int group = (Integer.parseInt(parts[i]) * 256) + Integer.parseInt(parts[i + 1]);
+                groupedBits[index] = Integer.toHexString(group);
+                index++;
+            }
+            return String.join(":", groupedBits);
+        } else {
+            throw new IllegalArgumentException("Unsupported raw address length: " + parts.length + " for raw address : " + rawAddress);
+        }
     }
 }
