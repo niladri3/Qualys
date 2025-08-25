@@ -32,7 +32,7 @@ public class NACConstants {
 
     // Asset address to skip
     public static final String EXTERNAL_ASSET_IP_ADDRESS = "0.0.0.0";
-    
+
     //kafkatopic
     public static String NAC_PASSIVE_SCANNER_JOB_ACK_TOPIC_NAME = "nac-passive-scanner-job-ack-topic-producer";
 
