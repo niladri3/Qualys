@@ -35,7 +35,7 @@ public class GeneralSettings {
     private Long ipInactivityTime;
     private Boolean broLogging;
     private Boolean reportAutomaticPrivateIP = false;
-    private Boolean reportAutomaticPrivateIPV6 = false;
+    private Boolean reportAutomaticPrivateIPV6;
     private Set<Integer> upnpDiscPorts;
     private List<InfoUrl> infoUrls;
     private Set<Long> longLivedFlowPorts;
