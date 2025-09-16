@@ -19,25 +19,11 @@ import org.springframework.util.CollectionUtils;
 import java.math.BigInteger;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-import static com.qualys.nac.util.NACConstants.ADD;
-import static com.qualys.nac.util.NACConstants.EXTERNAL_ASSET_IP_ADDRESS;
-import static com.qualys.nac.util.NACConstants.IPV4;
-import static com.qualys.nac.util.NACConstants.IPV6;
-import static com.qualys.nac.util.NACConstants.REMOVE;
+import static com.qualys.nac.util.NACConstants.*;
 
 /**
  * IP Address Utility to process IPv4 and IPv6 Address ranges and subnet.
@@ -308,8 +294,11 @@ public class IPAddressUtil {
             if (StringUtils.isNotEmpty(detail)) {
                 if (isIPv4Detail(detail)) {
                     ipv4Details.add(detail);
-                } else {
+                } else if (isIPv6Detail(detail)) {
                     ipv6Details.add(detail);
+                } else {
+                    log.error("Provided address is not a ipv4/ipv6 address :{}", detail);
+                    return Collections.EMPTY_MAP;
                 }
             }
         }
@@ -320,13 +309,25 @@ public class IPAddressUtil {
     public static boolean isIPv4Detail(String detail) {
         if (detail.contains("-")) {
             String[] range = detail.split("-");
-            return isIPv4Address(range[0]) && isIPv4Address(range[1]);
+            return isIPv4Address(range[0].trim()) && isIPv4Address(range[1].trim());
         } else if (detail.contains("/")) {
-            return isIPv4Address(detail.substring(0, detail.lastIndexOf("/")));
+            return isIPv4Address(detail.substring(0, detail.lastIndexOf("/")).trim());
         } else {
-            return isIPv4Address(detail);
+            return isIPv4Address(detail.trim());
         }
     }
+
+    public static boolean isIPv6Detail(String detail) {
+        if (detail.contains("-")) {
+            String[] range = detail.split("-");
+            return isIPv6Address(range[0].trim()) && isIPv6Address(range[1].trim());
+        } else if (detail.contains("/")) {
+            return isIPv6Address(detail.substring(0, detail.lastIndexOf("/")).trim());
+        } else {
+            return isIPv6Address(detail.trim());
+        }
+    }
+
 
     /**
      * returns overlapping IP address ranges that are present in ipRangesToBeChecked & ipRangesToBeCheckedIn
@@ -591,6 +592,15 @@ public class IPAddressUtil {
 
         return nonOverlappingRanges;
     }
+
+    public static Set<BigInteger[]> removeOverlappedIPV6Ranges(Collection<String> ranges) {
+        if (CollectionUtils.isEmpty(ranges))
+            return Collections.EMPTY_SET;
+
+        return removeOverlappedIPV6Ranges
+                (ranges.stream().map(IPAddressUtil::toBigIntegerIPv6Range).collect(Collectors.toSet()));
+    }
+
 
     public static Set<BigInteger[]> removeOverlappedIPV6Ranges(Set<BigInteger[]> ranges) {
         if (CollectionUtils.isEmpty(ranges))
