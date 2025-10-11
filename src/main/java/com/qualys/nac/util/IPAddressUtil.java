@@ -1291,4 +1291,70 @@ public class IPAddressUtil {
             throw new IllegalArgumentException("Unsupported raw address length: " + parts.length + " for raw address : " + rawAddress);
         }
     }
+
+    public static BigInteger ipToBigInteger(String ip) throws UnknownHostException {
+        InetAddress inetAddress = InetAddress.getByName(ip);
+        byte[] bytes = inetAddress.getAddress();
+        return new BigInteger(1, bytes); // signum=1 → treat as unsigned
+    }
+
+    public static String bigIntegerToIP(BigInteger bigInt, boolean isIPv6) throws UnknownHostException {
+        int byteSize = isIPv6 ? 16 : 4; // IPv6 → 16 bytes, IPv4 → 4 bytes
+        byte[] ipBytes = bigInt.toByteArray();
+
+        // Ensure correct length (pad if needed)
+        if (ipBytes.length < byteSize) {
+            byte[] tmp = new byte[byteSize];
+            System.arraycopy(ipBytes, 0, tmp, byteSize - ipBytes.length, ipBytes.length);
+            ipBytes = tmp;
+        } else if (ipBytes.length > byteSize) {
+            // remove leading zero byte if BigInteger added one
+            byte[] tmp = new byte[byteSize];
+            System.arraycopy(ipBytes, ipBytes.length - byteSize, tmp, 0, byteSize);
+            ipBytes = tmp;
+        }
+
+        InetAddress inetAddress = InetAddress.getByAddress(ipBytes);
+        return inetAddress.getHostAddress();
+    }
+
+    public static BigInteger[] toBigIntegerRange(String detail) {
+        BigInteger[] rangeBigInteger = new BigInteger[2];
+
+        // Determine if IPv4 or IPv6 by presence of ":"
+        boolean isIPv6 = detail.contains(":");
+
+        if (isIPv6) {
+            // IPv6 handling
+            if (detail.contains("-")) {
+                String[] range = detail.split("-");
+                IPv6Network ipv6Network = getIPv6NetworkFromIP6Range(range[0], range[1]);
+                rangeBigInteger[0] = ipv6Network.getFirst().toBigInteger();
+                rangeBigInteger[1] = ipv6Network.getLast().toBigInteger();
+            } else if (detail.contains("/")) {
+                IPv6Network ipv6Network = getIPv6NetworkFromCidr(detail);
+                rangeBigInteger[0] = ipv6Network.getFirst().toBigInteger();
+                rangeBigInteger[1] = ipv6Network.getLast().toBigInteger();
+            } else {
+                rangeBigInteger[0] = IPv6Address.fromString(detail).toBigInteger();
+                rangeBigInteger[1] = rangeBigInteger[0];
+            }
+        } else {
+            // IPv4 handling
+            if (detail.contains("-")) {
+                String[] parts = detail.split("-");
+                rangeBigInteger[0] = BigInteger.valueOf(ipToLong(parts[0]));
+                rangeBigInteger[1] = BigInteger.valueOf(ipToLong(parts[1]));
+            } else if (detail.contains("/")) {
+                SubnetUtils.SubnetInfo subnet = getSubnetInfoForCidr(detail);
+                rangeBigInteger[0] = BigInteger.valueOf(ipToLong(subnet.getLowAddress()));
+                rangeBigInteger[1] = BigInteger.valueOf(ipToLong(subnet.getHighAddress()));
+            } else {
+                long ipLong = ipToLong(detail);
+                rangeBigInteger[0] = rangeBigInteger[1] = BigInteger.valueOf(ipLong);
+            }
+        }
+
+        return rangeBigInteger;
+    }
 }
