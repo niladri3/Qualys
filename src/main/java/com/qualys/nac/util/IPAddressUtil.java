@@ -1298,17 +1298,32 @@ public class IPAddressUtil {
         return new BigInteger(1, bytes); // signum=1 → treat as unsigned
     }
 
-    public static String bigIntegerToIP(BigInteger bigInt, boolean isIPv6) throws UnknownHostException {
-        int byteSize = isIPv6 ? 16 : 4; // IPv6 → 16 bytes, IPv4 → 4 bytes
-        byte[] ipBytes = bigInt.toByteArray();
+    public static String bigIntegerToIP(BigInteger bigInt) throws UnknownHostException {
+        if (bigInt == null) {
+            throw new IllegalArgumentException("IP BigInteger can't be null.");
+        }
 
-        // Ensure correct length (pad if needed)
+        BigInteger unsigned = bigInt.signum() < 0 ? bigInt.abs() : bigInt;
+        int bitLength = unsigned.bitLength();
+
+        // Auto-detect IP version by size (<=32 bits => IPv4, else IPv6 up to 128 bits)
+        final int byteSize;
+        if (bitLength <= 32) {
+            byteSize = 4;
+        } else if (bitLength <= 128) {
+            byteSize = 16;
+        } else {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, "BigInteger exceeds 128 bits for IP address conversion.");
+        }
+
+        byte[] ipBytes = unsigned.toByteArray();
+
+        // Ensure correct length (pad or trim leading sign/overflow bytes)
         if (ipBytes.length < byteSize) {
             byte[] tmp = new byte[byteSize];
             System.arraycopy(ipBytes, 0, tmp, byteSize - ipBytes.length, ipBytes.length);
             ipBytes = tmp;
         } else if (ipBytes.length > byteSize) {
-            // remove leading zero byte if BigInteger added one
             byte[] tmp = new byte[byteSize];
             System.arraycopy(ipBytes, ipBytes.length - byteSize, tmp, 0, byteSize);
             ipBytes = tmp;
@@ -1356,5 +1371,13 @@ public class IPAddressUtil {
         }
 
         return rangeBigInteger;
+    }
+
+    public static Set<BigInteger[]> removeOverlappedIPV4AndIPV6Ranges(Collection<String> ranges) {
+        if (CollectionUtils.isEmpty(ranges))
+            return Collections.EMPTY_SET;
+
+        return removeOverlappedIPV6Ranges
+                (ranges.stream().map(IPAddressUtil::toBigIntegerRange).collect(Collectors.toSet()));
     }
 }

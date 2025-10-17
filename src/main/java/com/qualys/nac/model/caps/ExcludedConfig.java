@@ -45,7 +45,7 @@ public class ExcludedConfig {
         return null == excludedIps ? null :
                 Arrays.stream(excludedIps).map(ipRange -> {
                             try {
-                                return bigIntegerToIP(ipRange[0], true) + "-" + bigIntegerToIP(ipRange[1], true);
+                                return bigIntegerToIP(ipRange[0]) + "-" + bigIntegerToIP(ipRange[1]);
                             } catch (UnknownHostException e) {
                                 throw new RuntimeException(e);
                             }
