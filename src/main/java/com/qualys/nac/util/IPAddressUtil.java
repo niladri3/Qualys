@@ -1343,15 +1343,22 @@ public class IPAddressUtil {
             // IPv6 handling
             if (detail.contains("-")) {
                 String[] range = detail.split("-");
-                IPv6Network ipv6Network = getIPv6NetworkFromIP6Range(range[0], range[1]);
-                rangeBigInteger[0] = ipv6Network.getFirst().toBigInteger();
-                rangeBigInteger[1] = ipv6Network.getLast().toBigInteger();
+                try {
+                    rangeBigInteger[0] = IPAddressUtil.ipToBigInteger(range[0]);
+                    rangeBigInteger[1] = IPAddressUtil.ipToBigInteger(range[1]);
+                } catch (UnknownHostException e) {
+                    throw new RuntimeException(e);
+                }
             } else if (detail.contains("/")) {
                 IPv6Network ipv6Network = getIPv6NetworkFromCidr(detail);
                 rangeBigInteger[0] = ipv6Network.getFirst().toBigInteger();
                 rangeBigInteger[1] = ipv6Network.getLast().toBigInteger();
             } else {
-                rangeBigInteger[0] = IPv6Address.fromString(detail).toBigInteger();
+                try {
+                    rangeBigInteger[0] = IPAddressUtil.ipToBigInteger(detail);
+                } catch (UnknownHostException e) {
+                    throw new RuntimeException(e);
+                }
                 rangeBigInteger[1] = rangeBigInteger[0];
             }
         } else {
