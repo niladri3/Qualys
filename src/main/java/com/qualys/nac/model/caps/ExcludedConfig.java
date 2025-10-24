@@ -7,10 +7,13 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.util.CollectionUtils;
 
+import java.math.BigInteger;
+import java.net.UnknownHostException;
 import java.util.Arrays;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.qualys.nac.util.IPAddressUtil.bigIntegerToIP;
 import static com.qualys.nac.util.IPAddressUtil.longToIp;
 
 /**
@@ -24,7 +27,7 @@ import static com.qualys.nac.util.IPAddressUtil.longToIp;
 public class ExcludedConfig {
     private Set<String> excludedMacs;
 
-    private long[][] excludedIps;
+    private BigInteger[][] excludedIps;
 
 
     public boolean isExcludedConfigEmpty() {
@@ -40,7 +43,13 @@ public class ExcludedConfig {
 
     public Set<String> getExcludedIpsString() {
         return null == excludedIps ? null :
-                Arrays.stream(excludedIps).map(ipRange -> longToIp(ipRange[0]) + "-" + longToIp(ipRange[1]))
+                Arrays.stream(excludedIps).map(ipRange -> {
+                            try {
+                                return bigIntegerToIP(ipRange[0]) + "-" + bigIntegerToIP(ipRange[1]);
+                            } catch (UnknownHostException e) {
+                                throw new RuntimeException(e);
+                            }
+                        })
                         .collect(Collectors.toSet());
     }
 }

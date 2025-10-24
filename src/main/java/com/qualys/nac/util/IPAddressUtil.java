@@ -1291,4 +1291,100 @@ public class IPAddressUtil {
             throw new IllegalArgumentException("Unsupported raw address length: " + parts.length + " for raw address : " + rawAddress);
         }
     }
+
+    public static BigInteger ipToBigInteger(String ip) throws UnknownHostException {
+        InetAddress inetAddress = InetAddress.getByName(ip);
+        byte[] bytes = inetAddress.getAddress();
+        return new BigInteger(1, bytes); // signum=1 → treat as unsigned
+    }
+
+    public static String bigIntegerToIP(BigInteger bigInt) throws UnknownHostException {
+        if (bigInt == null) {
+            throw new IllegalArgumentException("IP BigInteger can't be null.");
+        }
+
+        BigInteger unsigned = bigInt.signum() < 0 ? bigInt.abs() : bigInt;
+        int bitLength = unsigned.bitLength();
+
+        // Auto-detect IP version by size (<=32 bits => IPv4, else IPv6 up to 128 bits)
+        final int byteSize;
+        if (bitLength <= 32) {
+            byteSize = 4;
+        } else if (bitLength <= 128) {
+            byteSize = 16;
+        } else {
+            throw new NACIllegalArgumentException(NACCommonErrorCode.INVALID_IP_ADDRESS, "BigInteger exceeds 128 bits for IP address conversion.");
+        }
+
+        byte[] ipBytes = unsigned.toByteArray();
+
+        // Ensure correct length (pad or trim leading sign/overflow bytes)
+        if (ipBytes.length < byteSize) {
+            byte[] tmp = new byte[byteSize];
+            System.arraycopy(ipBytes, 0, tmp, byteSize - ipBytes.length, ipBytes.length);
+            ipBytes = tmp;
+        } else if (ipBytes.length > byteSize) {
+            byte[] tmp = new byte[byteSize];
+            System.arraycopy(ipBytes, ipBytes.length - byteSize, tmp, 0, byteSize);
+            ipBytes = tmp;
+        }
+
+        InetAddress inetAddress = InetAddress.getByAddress(ipBytes);
+        return inetAddress.getHostAddress();
+    }
+
+    public static BigInteger[] toBigIntegerRange(String detail) {
+        BigInteger[] rangeBigInteger = new BigInteger[2];
+
+        // Determine if IPv4 or IPv6 by presence of ":"
+        boolean isIPv6 = detail.contains(":");
+
+        if (isIPv6) {
+            // IPv6 handling
+            if (detail.contains("-")) {
+                String[] range = detail.split("-");
+                try {
+                    rangeBigInteger[0] = IPAddressUtil.ipToBigInteger(range[0]);
+                    rangeBigInteger[1] = IPAddressUtil.ipToBigInteger(range[1]);
+                } catch (UnknownHostException e) {
+                    throw new RuntimeException(e);
+                }
+            } else if (detail.contains("/")) {
+                IPv6Network ipv6Network = getIPv6NetworkFromCidr(detail);
+                rangeBigInteger[0] = ipv6Network.getFirst().toBigInteger();
+                rangeBigInteger[1] = ipv6Network.getLast().toBigInteger();
+            } else {
+                try {
+                    rangeBigInteger[0] = IPAddressUtil.ipToBigInteger(detail);
+                } catch (UnknownHostException e) {
+                    throw new RuntimeException(e);
+                }
+                rangeBigInteger[1] = rangeBigInteger[0];
+            }
+        } else {
+            // IPv4 handling
+            if (detail.contains("-")) {
+                String[] parts = detail.split("-");
+                rangeBigInteger[0] = BigInteger.valueOf(ipToLong(parts[0]));
+                rangeBigInteger[1] = BigInteger.valueOf(ipToLong(parts[1]));
+            } else if (detail.contains("/")) {
+                SubnetUtils.SubnetInfo subnet = getSubnetInfoForCidr(detail);
+                rangeBigInteger[0] = BigInteger.valueOf(ipToLong(subnet.getLowAddress()));
+                rangeBigInteger[1] = BigInteger.valueOf(ipToLong(subnet.getHighAddress()));
+            } else {
+                long ipLong = ipToLong(detail);
+                rangeBigInteger[0] = rangeBigInteger[1] = BigInteger.valueOf(ipLong);
+            }
+        }
+
+        return rangeBigInteger;
+    }
+
+    public static Set<BigInteger[]> removeOverlappedIPV4AndIPV6Ranges(Collection<String> ranges) {
+        if (CollectionUtils.isEmpty(ranges))
+            return Collections.EMPTY_SET;
+
+        return removeOverlappedIPV6Ranges
+                (ranges.stream().map(IPAddressUtil::toBigIntegerRange).collect(Collectors.toSet()));
+    }
 }
