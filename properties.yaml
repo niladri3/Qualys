@@ -14,7 +14,7 @@ cov-project-name: NAC
 refresh-m2-dependencies: true
 
 ### Blackduck scan properties ###
-is-blackduck-enabled: false
+is-blackduck-enabled: true
 blackduck-project-name: NAC_nac-common
 blackduck-additional-arguments:
 blackduck-artifacts-to-scan: /
